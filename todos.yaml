@@ -12,7 +12,7 @@ todos:
     files: [backend/app/models/account.py, backend/app/schemas/playback.py, backend/app/services/session_store.py, backend/app/services/resume_store.py, backend/app/services/playback_service.py, backend/app/routers/playback.py, backend/tests/test_playback_service.py, backend/tests/test_playback_initialize_api.py, frontend/src/api/playback.ts, frontend/src/hooks/usePlaybackSession.ts, frontend/src/components/playback/PlaybackPanel.tsx, frontend/src/pages/PlaybackPage.tsx, frontend/src/pages/PlaybackPage.test.tsx, e2e/playback.spec.ts]
     acceptance: [Initialize response uses LLD fields, Mature content and stream limit return 403 errors, Playback UI shows session response or rejection]
     verify: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_playback_initialize_api.py -q
-    status: pending
+    status: done
   - id: playback-heartbeat
     content: Deliver LLD heartbeat, lock refresh, resume update, and telemetry controls.
     scope: M
