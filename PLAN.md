@@ -43,7 +43,7 @@ Build a runnable local web application where a viewer browses a seeded streaming
 - `frontend/src/types.ts` - shared frontend API/domain types.
 
 ### Slice 1: Catalog discovery
-- `backend/app/models/catalog.py` - SQLAlchemy title and episode models aligned to LLD catalog fields.
+- `backend/app/models/catalog.py` - SQLAlchemy title model aligned to the local LLD catalog read scope.
 - `backend/app/schemas/catalog.py` - typed catalog read schemas and pagination envelope.
 - `backend/app/repositories/catalog_repository.py` - bounded published-title queries.
 - `backend/app/services/catalog_service.py` - catalog business rules and mapping.
@@ -56,7 +56,7 @@ Build a runnable local web application where a viewer browses a seeded streaming
 - `frontend/src/components/catalog/CatalogRail.tsx` - responsive catalog rail.
 - `frontend/src/pages/CatalogPage.tsx` - catalog browsing page and states.
 - `frontend/src/pages/CatalogPage.test.tsx` - component workflow test.
-- `e2e/catalog.spec.ts` - post-slice browser catalog journey.
+- `frontend/e2e/catalog.spec.ts` - post-slice browser catalog journey.
 
 ### Slice 2: Playback session initialization
 - `backend/app/models/account.py` - account, subscription, and profile models aligned to required LLD fields.
@@ -72,7 +72,7 @@ Build a runnable local web application where a viewer browses a seeded streaming
 - `frontend/src/components/playback/PlaybackPanel.tsx` - session initialization controls and response display.
 - `frontend/src/pages/PlaybackPage.tsx` - title-specific playback page.
 - `frontend/src/pages/PlaybackPage.test.tsx` - UI handling for success and server rejection.
-- `e2e/playback.spec.ts` - post-slice initialization browser flow.
+- `frontend/e2e/playback.spec.ts` - post-slice initialization browser flow.
 
 ### Slice 3: Telemetry heartbeat and resume integration
 - `backend/app/services/playback_service.py` - heartbeat handling, lock refresh, and resume write behavior.
@@ -81,13 +81,14 @@ Build a runnable local web application where a viewer browses a seeded streaming
 - `frontend/src/components/playback/HeartbeatControls.tsx` - telemetry form and acknowledgement state.
 - `frontend/src/pages/PlaybackPage.tsx` - heartbeat integration into the initialized player state.
 - `frontend/src/pages/HeartbeatControls.test.tsx` - heartbeat UI workflow test.
-- `e2e/heartbeat.spec.ts` - post-slice browser heartbeat journey.
+- `frontend/e2e/heartbeat.spec.ts` - post-slice browser heartbeat journey.
 - `backend/tests/test_playback_integration.py` - catalog-to-playback resume/concurrency cross-feature integration test.
 
 ### Cross-feature verification and delivery
+- `frontend/e2e/states.spec.ts` - browser loading, empty-state, and unauthorized UI coverage.
 - `frontend/playwright.config.ts` - browser runner and live-server configuration.
 - `frontend/vitest.config.ts` - frontend component-test configuration.
-- `frontend/src/test/setup.ts` - DOM test setup.
+- `frontend/src/test-setup.ts` - DOM test setup.
 - `README.md` - setup, environment, dev, Docker, and test instructions.
 - `test_report.yaml` - executed unit, API, integration, E2E, build, and compose results.
 - `developer_metadata.json` - downstream outcome projection written after Git push.
