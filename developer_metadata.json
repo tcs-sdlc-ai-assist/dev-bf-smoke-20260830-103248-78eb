@@ -1,7 +1,7 @@
 {
   "tech_stack": "FastAPI + React/Vite TypeScript + PostgreSQL",
   "codebase_path": ".",
-  "git_link": "https://github.com/tcs-sdlc-ai-assist/dev-smoke-20260830-075959-ccda",
+  "git_link": "https://github.com/tcs-sdlc-ai-assist/dev-bf-smoke-20260830-103248-78eb",
   "readme_path": "README.md",
   "test_report_path": "test_report.yaml",
   "tests_ran": true,
@@ -9,7 +9,7 @@
   "integration_tests_ran": true,
   "api_tests_ran": true,
   "e2e_tests_ran": true,
-  "commits_count": 10,
+  "commits_count": 13,
   "run_mode": "brownfield",
   "changelog_path": "CHANGELOG.md",
   "existing_tree_used": true,

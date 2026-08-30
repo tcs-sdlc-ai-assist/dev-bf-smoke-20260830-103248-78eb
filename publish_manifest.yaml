@@ -1,5 +1,5 @@
 status: ready_to_publish
-git_link: https://github.com/tcs-sdlc-ai-assist/dev-smoke-20260830-075959-ccda
+git_link: https://github.com/tcs-sdlc-ai-assist/dev-bf-smoke-20260830-103248-78eb
 artifacts:
   master_plan: PLAN.md
   readme: README.md
