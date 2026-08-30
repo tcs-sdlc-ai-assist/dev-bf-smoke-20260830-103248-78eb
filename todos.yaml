@@ -1,0 +1,22 @@
+todos:
+  - id: catalog-discovery
+    content: Deliver seeded, bounded catalog discovery through FastAPI and React.
+    scope: L
+    files: [backend/app/models/catalog.py, backend/app/schemas/catalog.py, backend/app/repositories/catalog_repository.py, backend/app/services/catalog_service.py, backend/app/routers/catalog.py, backend/tests/test_catalog_service.py, backend/tests/test_catalog_api.py, frontend/src/api/catalog.ts, frontend/src/hooks/useCatalog.ts, frontend/src/components/catalog/TitleCard.tsx, frontend/src/components/catalog/CatalogRail.tsx, frontend/src/pages/CatalogPage.tsx, frontend/src/pages/CatalogPage.test.tsx, e2e/catalog.spec.ts]
+    acceptance: [Published titles are returned in a bounded envelope, Unknown title returns 404, Catalog page displays seeded titles and navigates to detail]
+    verify: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_catalog_api.py -q
+    status: pending
+  - id: playback-initialize
+    content: Deliver LLD-compliant playback session initialization and viewer controls.
+    scope: L
+    files: [backend/app/models/account.py, backend/app/schemas/playback.py, backend/app/services/session_store.py, backend/app/services/resume_store.py, backend/app/services/playback_service.py, backend/app/routers/playback.py, backend/tests/test_playback_service.py, backend/tests/test_playback_initialize_api.py, frontend/src/api/playback.ts, frontend/src/hooks/usePlaybackSession.ts, frontend/src/components/playback/PlaybackPanel.tsx, frontend/src/pages/PlaybackPage.tsx, frontend/src/pages/PlaybackPage.test.tsx, e2e/playback.spec.ts]
+    acceptance: [Initialize response uses LLD fields, Mature content and stream limit return 403 errors, Playback UI shows session response or rejection]
+    verify: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_playback_initialize_api.py -q
+    status: pending
+  - id: playback-heartbeat
+    content: Deliver LLD heartbeat, lock refresh, resume update, and telemetry controls.
+    scope: M
+    files: [backend/app/services/playback_service.py, backend/app/routers/playback.py, backend/tests/test_playback_heartbeat_api.py, backend/tests/test_playback_integration.py, frontend/src/components/playback/HeartbeatControls.tsx, frontend/src/pages/PlaybackPage.tsx, frontend/src/pages/HeartbeatControls.test.tsx, e2e/heartbeat.spec.ts]
+    acceptance: [Heartbeat returns ACK and persists resume state, Unknown session returns 404, Viewer can send heartbeat and view acknowledgement]
+    verify: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_playback_heartbeat_api.py -q
+    status: pending
