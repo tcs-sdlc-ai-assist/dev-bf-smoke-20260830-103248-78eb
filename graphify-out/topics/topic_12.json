@@ -1,0 +1,117 @@
+{
+  "id": "topic_12",
+  "title": "Community 12",
+  "community_id": 12,
+  "summary": "This area owns retrieval of catalog title pages through the catalog service. It shall provide title results using caller-supplied pagination inputs and return the CatalogTitlePage contract for downstream consumers.",
+  "narrative": "",
+  "diagrams": [
+    {
+      "title": "Slice relationships",
+      "mermaid": "flowchart TD\n  backend_app_services_catalog_service_catalogservice_list_titles[\".list_titles#40;#41;\"] -->|references| backend_app_services_catalog_service_py_catalogtitlepage[\"backend_app_services_catalog_service_py_catalogtitlepage\"]\n  backend_app_services_catalog_service_catalogservice_list_titles[\".list_titles#40;#41;\"] -->|rationale_for| backend_app_services_catalog_service_rationale_19[\"backend_app_services_catalog_service_rationale_19\"]"
+    }
+  ],
+  "subtopics": [
+    {
+      "id": "backend_app_services_catalog_service_catalogservice_list_titles",
+      "title": "Paginated Catalog Title Retrieval",
+      "kind": "function",
+      "business_requirement": "The system shall provide a bounded, paginated retrieval capability for published catalog titles so that catalog discovery consumers receive only public metadata, can request a defined result window, and can determine the total number of published titles available.",
+      "functional_requirements": [
+        {
+          "id": "FR-12.1",
+          "name": "Accept Pagination Parameters",
+          "priority": "High",
+          "description": "The system shall accept a maximum result count and a record-skip offset when retrieving catalog titles through the asynchronous list_titles method. backend/app/services/catalog_service.py:18"
+        },
+        {
+          "id": "FR-12.2",
+          "name": "Retrieve Published Titles Only",
+          "priority": "Critical",
+          "description": "The system shall delegate title retrieval to the repository's list_published operation using the supplied limit and offset so that the returned title set is restricted to published catalog records. backend/app/services/catalog_service.py:25"
+        },
+        {
+          "id": "FR-12.3",
+          "name": "Preserve Repository Total",
+          "priority": "High",
+          "description": "The system shall return the total count supplied by the published-title repository query in the CatalogTitlePage response, independent of the number of items in the requested page. backend/app/services/catalog_service.py:25-28"
+        },
+        {
+          "id": "FR-12.4",
+          "name": "Validate Returned Title Metadata",
+          "priority": "High",
+          "description": "The system shall validate every repository title record as a CatalogTitle model before including it in the paginated response. backend/app/services/catalog_service.py:27"
+        },
+        {
+          "id": "FR-12.5",
+          "name": "Return a Paginated Title Page",
+          "priority": "High",
+          "description": "The system shall package the validated title items and total count into a CatalogTitlePage result for the caller. backend/app/services/catalog_service.py:26-28"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [
+        {
+          "name": "Published Catalog Title Page",
+          "language": "json",
+          "body": "{\n  \"items\": [],\n  \"total\": 0\n}"
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "category": "Performance",
+          "constraint": "The system shall bound each retrieval result set by the caller-provided limit parameter, which represents the maximum result count for the page.",
+          "source": "backend/app/services/catalog_service.py:18"
+        }
+      ],
+      "business_rules": [
+        {
+          "id": "BR-12.1",
+          "description": "Only titles returned by the published-title repository operation are eligible for inclusion in the catalog title page."
+        },
+        {
+          "id": "BR-12.2",
+          "description": "The total in the page represents the repository-reported count of published titles rather than the count of items in the current page."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive Pagination Window",
+          "description": "The capability receives the requested maximum result count and the number of records to skip."
+        },
+        {
+          "title": "Retrieve Published Records",
+          "description": "The capability asynchronously requests published titles and their total count from the catalog repository using the supplied pagination values."
+        },
+        {
+          "title": "Validate Title Records",
+          "description": "The capability converts each returned repository record into a validated CatalogTitle model."
+        },
+        {
+          "title": "Construct Page Response",
+          "description": "The capability returns a CatalogTitlePage containing the validated items and the repository-reported total."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a bounded, paginated retrieval capability for published catalog titles so that catalog discovery consumers receive only public metadata, can request a defined result window, and can determine the total number of published titles available.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-12.1 | The system shall accept a maximum result count and a record-skip offset when retrieving catalog titles through the asynchronous list_titles method. backend/app/services/catalog_service.py:18 | High |\n| FR-12.2 | The system shall delegate title retrieval to the repository's list_published operation using the supplied limit and offset so that the returned title set is restricted to published catalog records. backend/app/services/catalog_service.py:25 | Critical |\n| FR-12.3 | The system shall return the total count supplied by the published-title repository query in the CatalogTitlePage response, independent of the number of items in the requested page. backend/app/services/catalog_service.py:25-28 | High |\n| FR-12.4 | The system shall validate every repository title record as a CatalogTitle model before including it in the paginated response. backend/app/services/catalog_service.py:27 | High |\n| FR-12.5 | The system shall package the validated title items and total count into a CatalogTitlePage result for the caller. backend/app/services/catalog_service.py:26-28 | High |\n\n### Data Contract Examples\n\n**Published Catalog Title Page:**\n\n```json\n{\n  \"items\": [],\n  \"total\": 0\n}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Performance | The system shall bound each retrieval result set by the caller-provided limit parameter, which represents the maximum result count for the page. | backend/app/services/catalog_service.py:18 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-12.1 | Only titles returned by the published-title repository operation are eligible for inclusion in the catalog title page. |\n| BR-12.2 | The total in the page represents the repository-reported count of published titles rather than the count of items in the current page. |\n\n### Process Flow\n\n1. **Receive Pagination Window**: The capability receives the requested maximum result count and the number of records to skip.\n2. **Retrieve Published Records**: The capability asynchronously requests published titles and their total count from the catalog repository using the supplied pagination values.\n3. **Validate Title Records**: The capability converts each returned repository record into a validated CatalogTitle model.\n4. **Construct Page Response**: The capability returns a CatalogTitlePage containing the validated items and the repository-reported total.\n",
+      "point_of_truth": {
+        "node_id": "backend_app_services_catalog_service_catalogservice_list_titles",
+        "file": "backend/app/services/catalog_service.py",
+        "line_start": 18,
+        "line_end": 18,
+        "snippet": "async def list_titles(self, limit: int, offset: int) -> CatalogTitlePage:"
+      }
+    }
+  ],
+  "related": [
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "method",
+      "source_node_id": "backend_app_services_catalog_service_catalogservice",
+      "target_node_id": "backend_app_services_catalog_service_catalogservice_list_titles",
+      "file": "backend/app/services/catalog_service.py",
+      "line_start": 18
+    }
+  ],
+  "markdown": "# Community 12\n\n## Contents\n\n- [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval)\n- [Related topics](#related-topics)\n- [Slice relationships](#slice-relationships)\n- [Appendix A — Requirement ID index](#appendix-a-requirement-id-index)\n- [Appendix B — Source citations](#appendix-b-source-citations)\n\nThis area owns retrieval of catalog title pages through the catalog service. It shall provide title results using caller-supplied pagination inputs and return the CatalogTitlePage contract for downstream consumers.\n\n### Slice relationships\n\n```mermaid\nflowchart TD\n  backend_app_services_catalog_service_catalogservice_list_titles[\".list_titles#40;#41;\"] -->|references| backend_app_services_catalog_service_py_catalogtitlepage[\"backend_app_services_catalog_service_py_catalogtitlepage\"]\n  backend_app_services_catalog_service_catalogservice_list_titles[\".list_titles#40;#41;\"] -->|rationale_for| backend_app_services_catalog_service_rationale_19[\"backend_app_services_catalog_service_rationale_19\"]\n```\n\n## 1. Paginated Catalog Title Retrieval\n\n### Business Requirement\n\nThe system shall provide a bounded, paginated retrieval capability for published catalog titles so that catalog discovery consumers receive only public metadata, can request a defined result window, and can determine the total number of published titles available.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-12.1 | The system shall accept a maximum result count and a record-skip offset when retrieving catalog titles through the asynchronous list_titles method. backend/app/services/catalog_service.py:18 | High |\n| FR-12.2 | The system shall delegate title retrieval to the repository's list_published operation using the supplied limit and offset so that the returned title set is restricted to published catalog records. backend/app/services/catalog_service.py:25 | Critical |\n| FR-12.3 | The system shall return the total count supplied by the published-title repository query in the CatalogTitlePage response, independent of the number of items in the requested page. backend/app/services/catalog_service.py:25-28 | High |\n| FR-12.4 | The system shall validate every repository title record as a CatalogTitle model before including it in the paginated response. backend/app/services/catalog_service.py:27 | High |\n| FR-12.5 | The system shall package the validated title items and total count into a CatalogTitlePage result for the caller. backend/app/services/catalog_service.py:26-28 | High |\n\n### Data Contract Examples\n\n**Published Catalog Title Page:**\n\n```json\n{\n  \"items\": [],\n  \"total\": 0\n}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Performance | The system shall bound each retrieval result set by the caller-provided limit parameter, which represents the maximum result count for the page. | backend/app/services/catalog_service.py:18 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-12.1 | Only titles returned by the published-title repository operation are eligible for inclusion in the catalog title page. |\n| BR-12.2 | The total in the page represents the repository-reported count of published titles rather than the count of items in the current page. |\n\n### Process Flow\n\n1. **Receive Pagination Window**: The capability receives the requested maximum result count and the number of records to skip.\n2. **Retrieve Published Records**: The capability asynchronously requests published titles and their total count from the catalog repository using the supplied pagination values.\n3. **Validate Title Records**: The capability converts each returned repository record into a validated CatalogTitle model.\n4. **Construct Page Response**: The capability returns a CatalogTitlePage containing the validated items and the repository-reported total.\n\n## Related topics\n\n| Other topic | Relation | This symbol | Other symbol | Path |\n|:---|:---|:---|:---|:---|\n| Community 0 | method | backend_app_services_catalog_service_catalogservice | backend_app_services_catalog_service_catalogservice_list_titles | backend/app/services/catalog_service.py:18 |\n\n## Appendix A — Requirement ID index\n\n| ID | Name | Priority | Section |\n|:---|:---|:---|:---|\n| FR-12.1 | Accept Pagination Parameters | High | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n| FR-12.2 | Retrieve Published Titles Only | Critical | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n| FR-12.3 | Preserve Repository Total | High | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n| FR-12.4 | Validate Returned Title Metadata | High | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n| FR-12.5 | Return a Paginated Title Page | High | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n| BR-12.1 | Only titles returned by the published-title repository operation are eligible for inclusion in the catalog title page. |  | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n| BR-12.2 | The total in the page represents the repository-reported count of published titles rather than the count of items in the current page. |  | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n\n## Appendix B — Source citations\n\n| Symbol / node | Path | Lines | Section |\n|:---|:---|:---|:---|\n| backend_app_services_catalog_service_catalogservice_list_titles | backend/app/services/catalog_service.py | 18 | [1. Paginated Catalog Title Retrieval](#1-paginated-catalog-title-retrieval) |\n",
+  "generation": "llm"
+}

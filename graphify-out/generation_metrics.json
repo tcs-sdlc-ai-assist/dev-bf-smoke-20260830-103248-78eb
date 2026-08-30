@@ -1,0 +1,1913 @@
+{
+  "generated_at": "2026-08-30T09:34:47.177652+00:00",
+  "model": "gpt-5.6-terra",
+  "provider": "azure_openai",
+  "duration_seconds": 532.352,
+  "llm_calls": 111,
+  "topics": {
+    "count": 14,
+    "partial": 0
+  },
+  "tokens": {
+    "input": 259059,
+    "output": 144991,
+    "cached_input": 0,
+    "reasoning_output": 42843,
+    "total": 404050
+  },
+  "cost_usd": {
+    "input": 0.518118,
+    "output": 1.739892,
+    "total": 2.25801,
+    "source": "registry"
+  },
+  "calls": [
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_0",
+      "duration_seconds": 7.768,
+      "ok": true,
+      "tokens": {
+        "input": 16255,
+        "output": 851,
+        "total": 17106
+      },
+      "cost_usd": {
+        "input": 0.03251,
+        "output": 0.010212,
+        "total": 0.042722,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 13.364,
+      "ok": true,
+      "tokens": {
+        "input": 2867,
+        "output": 1485,
+        "total": 4352
+      },
+      "cost_usd": {
+        "input": 0.005734,
+        "output": 0.01782,
+        "total": 0.023554,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 17.562,
+      "ok": true,
+      "tokens": {
+        "input": 4145,
+        "output": 2080,
+        "total": 6225
+      },
+      "cost_usd": {
+        "input": 0.00829,
+        "output": 0.02496,
+        "total": 0.03325,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 19.931,
+      "ok": true,
+      "tokens": {
+        "input": 3243,
+        "output": 2165,
+        "total": 5408
+      },
+      "cost_usd": {
+        "input": 0.006486,
+        "output": 0.02598,
+        "total": 0.032466,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 32.853,
+      "ok": true,
+      "tokens": {
+        "input": 3732,
+        "output": 3598,
+        "total": 7330
+      },
+      "cost_usd": {
+        "input": 0.007464,
+        "output": 0.043176,
+        "total": 0.05064,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 19.762,
+      "ok": true,
+      "tokens": {
+        "input": 3436,
+        "output": 2262,
+        "total": 5698
+      },
+      "cost_usd": {
+        "input": 0.006872,
+        "output": 0.027144,
+        "total": 0.034016,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 29.793,
+      "ok": true,
+      "tokens": {
+        "input": 3733,
+        "output": 3378,
+        "total": 7111
+      },
+      "cost_usd": {
+        "input": 0.007466,
+        "output": 0.040536,
+        "total": 0.048002,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 33.294,
+      "ok": true,
+      "tokens": {
+        "input": 3736,
+        "output": 3636,
+        "total": 7372
+      },
+      "cost_usd": {
+        "input": 0.007472,
+        "output": 0.043632,
+        "total": 0.051104,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 19.25,
+      "ok": true,
+      "tokens": {
+        "input": 2993,
+        "output": 2131,
+        "total": 5124
+      },
+      "cost_usd": {
+        "input": 0.005986,
+        "output": 0.025572,
+        "total": 0.031558,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 11.942,
+      "ok": true,
+      "tokens": {
+        "input": 2584,
+        "output": 1277,
+        "total": 3861
+      },
+      "cost_usd": {
+        "input": 0.005168,
+        "output": 0.015324,
+        "total": 0.020492,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 17.46,
+      "ok": true,
+      "tokens": {
+        "input": 3460,
+        "output": 1706,
+        "total": 5166
+      },
+      "cost_usd": {
+        "input": 0.00692,
+        "output": 0.020472,
+        "total": 0.027392,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 15.705,
+      "ok": true,
+      "tokens": {
+        "input": 3088,
+        "output": 1797,
+        "total": 4885
+      },
+      "cost_usd": {
+        "input": 0.006176,
+        "output": 0.021564,
+        "total": 0.02774,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 15.401,
+      "ok": true,
+      "tokens": {
+        "input": 3089,
+        "output": 1728,
+        "total": 4817
+      },
+      "cost_usd": {
+        "input": 0.006178,
+        "output": 0.020736,
+        "total": 0.026914,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 14.131,
+      "ok": true,
+      "tokens": {
+        "input": 2543,
+        "output": 1371,
+        "total": 3914
+      },
+      "cost_usd": {
+        "input": 0.005086,
+        "output": 0.016452,
+        "total": 0.021538,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 22.8,
+      "ok": true,
+      "tokens": {
+        "input": 2663,
+        "output": 2430,
+        "total": 5093
+      },
+      "cost_usd": {
+        "input": 0.005326,
+        "output": 0.02916,
+        "total": 0.034486,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_0",
+      "duration_seconds": 22.762,
+      "ok": true,
+      "tokens": {
+        "input": 3436,
+        "output": 2535,
+        "total": 5971
+      },
+      "cost_usd": {
+        "input": 0.006872,
+        "output": 0.03042,
+        "total": 0.037292,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_1",
+      "duration_seconds": 7.353,
+      "ok": true,
+      "tokens": {
+        "input": 3112,
+        "output": 766,
+        "total": 3878
+      },
+      "cost_usd": {
+        "input": 0.006224,
+        "output": 0.009192,
+        "total": 0.015416,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 10.675,
+      "ok": true,
+      "tokens": {
+        "input": 2486,
+        "output": 1046,
+        "total": 3532
+      },
+      "cost_usd": {
+        "input": 0.004972,
+        "output": 0.012552,
+        "total": 0.017524,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 12.07,
+      "ok": true,
+      "tokens": {
+        "input": 2423,
+        "output": 1303,
+        "total": 3726
+      },
+      "cost_usd": {
+        "input": 0.004846,
+        "output": 0.015636,
+        "total": 0.020482,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 12.666,
+      "ok": true,
+      "tokens": {
+        "input": 2479,
+        "output": 1356,
+        "total": 3835
+      },
+      "cost_usd": {
+        "input": 0.004958,
+        "output": 0.016272,
+        "total": 0.02123,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 14.679,
+      "ok": true,
+      "tokens": {
+        "input": 2485,
+        "output": 1558,
+        "total": 4043
+      },
+      "cost_usd": {
+        "input": 0.00497,
+        "output": 0.018696,
+        "total": 0.023666,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 9.04,
+      "ok": true,
+      "tokens": {
+        "input": 2165,
+        "output": 924,
+        "total": 3089
+      },
+      "cost_usd": {
+        "input": 0.00433,
+        "output": 0.011088,
+        "total": 0.015418,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 13.918,
+      "ok": true,
+      "tokens": {
+        "input": 2784,
+        "output": 1612,
+        "total": 4396
+      },
+      "cost_usd": {
+        "input": 0.005568,
+        "output": 0.019344,
+        "total": 0.024912,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 11.666,
+      "ok": true,
+      "tokens": {
+        "input": 2798,
+        "output": 1158,
+        "total": 3956
+      },
+      "cost_usd": {
+        "input": 0.005596,
+        "output": 0.013896,
+        "total": 0.019492,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 17.837,
+      "ok": true,
+      "tokens": {
+        "input": 3372,
+        "output": 1979,
+        "total": 5351
+      },
+      "cost_usd": {
+        "input": 0.006744,
+        "output": 0.023748,
+        "total": 0.030492,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 8.248,
+      "ok": true,
+      "tokens": {
+        "input": 2449,
+        "output": 898,
+        "total": 3347
+      },
+      "cost_usd": {
+        "input": 0.004898,
+        "output": 0.010776,
+        "total": 0.015674,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 17.279,
+      "ok": true,
+      "tokens": {
+        "input": 2801,
+        "output": 1859,
+        "total": 4660
+      },
+      "cost_usd": {
+        "input": 0.005602,
+        "output": 0.022308,
+        "total": 0.02791,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 14.105,
+      "ok": true,
+      "tokens": {
+        "input": 2799,
+        "output": 1498,
+        "total": 4297
+      },
+      "cost_usd": {
+        "input": 0.005598,
+        "output": 0.017976,
+        "total": 0.023574,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_1",
+      "duration_seconds": 13.34,
+      "ok": true,
+      "tokens": {
+        "input": 2457,
+        "output": 1424,
+        "total": 3881
+      },
+      "cost_usd": {
+        "input": 0.004914,
+        "output": 0.017088,
+        "total": 0.022002,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "retry",
+      "topic_id": "topic_1",
+      "duration_seconds": 11.954,
+      "ok": true,
+      "tokens": {
+        "input": 2530,
+        "output": 1220,
+        "total": 3750
+      },
+      "cost_usd": {
+        "input": 0.00506,
+        "output": 0.01464,
+        "total": 0.0197,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_2",
+      "duration_seconds": 7.902,
+      "ok": true,
+      "tokens": {
+        "input": 3118,
+        "output": 867,
+        "total": 3985
+      },
+      "cost_usd": {
+        "input": 0.006236,
+        "output": 0.010404,
+        "total": 0.01664,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 11.372,
+      "ok": true,
+      "tokens": {
+        "input": 2266,
+        "output": 1292,
+        "total": 3558
+      },
+      "cost_usd": {
+        "input": 0.004532,
+        "output": 0.015504,
+        "total": 0.020036,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 15.358,
+      "ok": true,
+      "tokens": {
+        "input": 2158,
+        "output": 1664,
+        "total": 3822
+      },
+      "cost_usd": {
+        "input": 0.004316,
+        "output": 0.019968,
+        "total": 0.024284,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 15.593,
+      "ok": true,
+      "tokens": {
+        "input": 2283,
+        "output": 1759,
+        "total": 4042
+      },
+      "cost_usd": {
+        "input": 0.004566,
+        "output": 0.021108,
+        "total": 0.025674,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 16.016,
+      "ok": true,
+      "tokens": {
+        "input": 2270,
+        "output": 1955,
+        "total": 4225
+      },
+      "cost_usd": {
+        "input": 0.00454,
+        "output": 0.02346,
+        "total": 0.028,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 10.246,
+      "ok": true,
+      "tokens": {
+        "input": 2136,
+        "output": 1054,
+        "total": 3190
+      },
+      "cost_usd": {
+        "input": 0.004272,
+        "output": 0.012648,
+        "total": 0.01692,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 8.404,
+      "ok": true,
+      "tokens": {
+        "input": 1995,
+        "output": 884,
+        "total": 2879
+      },
+      "cost_usd": {
+        "input": 0.00399,
+        "output": 0.010608,
+        "total": 0.014598,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 13.247,
+      "ok": true,
+      "tokens": {
+        "input": 2487,
+        "output": 1412,
+        "total": 3899
+      },
+      "cost_usd": {
+        "input": 0.004974,
+        "output": 0.016944,
+        "total": 0.021918,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 8.415,
+      "ok": true,
+      "tokens": {
+        "input": 2105,
+        "output": 778,
+        "total": 2883
+      },
+      "cost_usd": {
+        "input": 0.00421,
+        "output": 0.009336,
+        "total": 0.013546,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 15.984,
+      "ok": true,
+      "tokens": {
+        "input": 2285,
+        "output": 1647,
+        "total": 3932
+      },
+      "cost_usd": {
+        "input": 0.00457,
+        "output": 0.019764,
+        "total": 0.024334,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 15.671,
+      "ok": true,
+      "tokens": {
+        "input": 2179,
+        "output": 1585,
+        "total": 3764
+      },
+      "cost_usd": {
+        "input": 0.004358,
+        "output": 0.01902,
+        "total": 0.023378,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 12.64,
+      "ok": true,
+      "tokens": {
+        "input": 2484,
+        "output": 1476,
+        "total": 3960
+      },
+      "cost_usd": {
+        "input": 0.004968,
+        "output": 0.017712,
+        "total": 0.02268,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 18.698,
+      "ok": true,
+      "tokens": {
+        "input": 2174,
+        "output": 1830,
+        "total": 4004
+      },
+      "cost_usd": {
+        "input": 0.004348,
+        "output": 0.02196,
+        "total": 0.026308,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 15.835,
+      "ok": true,
+      "tokens": {
+        "input": 2159,
+        "output": 1524,
+        "total": 3683
+      },
+      "cost_usd": {
+        "input": 0.004318,
+        "output": 0.018288,
+        "total": 0.022606,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 11.289,
+      "ok": true,
+      "tokens": {
+        "input": 2516,
+        "output": 1423,
+        "total": 3939
+      },
+      "cost_usd": {
+        "input": 0.005032,
+        "output": 0.017076,
+        "total": 0.022108,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_2",
+      "duration_seconds": 13.421,
+      "ok": true,
+      "tokens": {
+        "input": 2169,
+        "output": 1325,
+        "total": 3494
+      },
+      "cost_usd": {
+        "input": 0.004338,
+        "output": 0.0159,
+        "total": 0.020238,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "retry",
+      "topic_id": "topic_2",
+      "duration_seconds": 19.194,
+      "ok": true,
+      "tokens": {
+        "input": 2247,
+        "output": 2001,
+        "total": 4248
+      },
+      "cost_usd": {
+        "input": 0.004494,
+        "output": 0.024012,
+        "total": 0.028506,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_3",
+      "duration_seconds": 4.72,
+      "ok": true,
+      "tokens": {
+        "input": 1626,
+        "output": 341,
+        "total": 1967
+      },
+      "cost_usd": {
+        "input": 0.003252,
+        "output": 0.004092,
+        "total": 0.007344,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_3",
+      "duration_seconds": 11.198,
+      "ok": true,
+      "tokens": {
+        "input": 1541,
+        "output": 1239,
+        "total": 2780
+      },
+      "cost_usd": {
+        "input": 0.003082,
+        "output": 0.014868,
+        "total": 0.01795,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_3",
+      "duration_seconds": 12.261,
+      "ok": true,
+      "tokens": {
+        "input": 1543,
+        "output": 1252,
+        "total": 2795
+      },
+      "cost_usd": {
+        "input": 0.003086,
+        "output": 0.015024,
+        "total": 0.01811,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_3",
+      "duration_seconds": 17.63,
+      "ok": true,
+      "tokens": {
+        "input": 1525,
+        "output": 1431,
+        "total": 2956
+      },
+      "cost_usd": {
+        "input": 0.00305,
+        "output": 0.017172,
+        "total": 0.020222,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_4",
+      "duration_seconds": 5.37,
+      "ok": true,
+      "tokens": {
+        "input": 2416,
+        "output": 564,
+        "total": 2980
+      },
+      "cost_usd": {
+        "input": 0.004832,
+        "output": 0.006768,
+        "total": 0.0116,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 14.284,
+      "ok": true,
+      "tokens": {
+        "input": 2360,
+        "output": 1431,
+        "total": 3791
+      },
+      "cost_usd": {
+        "input": 0.00472,
+        "output": 0.017172,
+        "total": 0.021892,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 16.179,
+      "ok": true,
+      "tokens": {
+        "input": 2236,
+        "output": 1802,
+        "total": 4038
+      },
+      "cost_usd": {
+        "input": 0.004472,
+        "output": 0.021624,
+        "total": 0.026096,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 16.652,
+      "ok": true,
+      "tokens": {
+        "input": 3315,
+        "output": 1784,
+        "total": 5099
+      },
+      "cost_usd": {
+        "input": 0.00663,
+        "output": 0.021408,
+        "total": 0.028038,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 18.432,
+      "ok": true,
+      "tokens": {
+        "input": 2326,
+        "output": 1874,
+        "total": 4200
+      },
+      "cost_usd": {
+        "input": 0.004652,
+        "output": 0.022488,
+        "total": 0.02714,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 8.267,
+      "ok": true,
+      "tokens": {
+        "input": 2365,
+        "output": 840,
+        "total": 3205
+      },
+      "cost_usd": {
+        "input": 0.00473,
+        "output": 0.01008,
+        "total": 0.01481,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 8.646,
+      "ok": true,
+      "tokens": {
+        "input": 2328,
+        "output": 876,
+        "total": 3204
+      },
+      "cost_usd": {
+        "input": 0.004656,
+        "output": 0.010512,
+        "total": 0.015168,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 11.053,
+      "ok": true,
+      "tokens": {
+        "input": 2370,
+        "output": 1075,
+        "total": 3445
+      },
+      "cost_usd": {
+        "input": 0.00474,
+        "output": 0.0129,
+        "total": 0.01764,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_4",
+      "duration_seconds": 14.211,
+      "ok": true,
+      "tokens": {
+        "input": 2338,
+        "output": 1414,
+        "total": 3752
+      },
+      "cost_usd": {
+        "input": 0.004676,
+        "output": 0.016968,
+        "total": 0.021644,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_5",
+      "duration_seconds": 5.088,
+      "ok": true,
+      "tokens": {
+        "input": 1420,
+        "output": 214,
+        "total": 1634
+      },
+      "cost_usd": {
+        "input": 0.00284,
+        "output": 0.002568,
+        "total": 0.005408,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_5",
+      "duration_seconds": 13.719,
+      "ok": true,
+      "tokens": {
+        "input": 1747,
+        "output": 1534,
+        "total": 3281
+      },
+      "cost_usd": {
+        "input": 0.003494,
+        "output": 0.018408,
+        "total": 0.021902,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_6",
+      "duration_seconds": 10.501,
+      "ok": true,
+      "tokens": {
+        "input": 2047,
+        "output": 1057,
+        "total": 3104
+      },
+      "cost_usd": {
+        "input": 0.004094,
+        "output": 0.012684,
+        "total": 0.016778,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 9.404,
+      "ok": true,
+      "tokens": {
+        "input": 1700,
+        "output": 937,
+        "total": 2637
+      },
+      "cost_usd": {
+        "input": 0.0034,
+        "output": 0.011244,
+        "total": 0.014644,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 11.414,
+      "ok": true,
+      "tokens": {
+        "input": 1698,
+        "output": 1134,
+        "total": 2832
+      },
+      "cost_usd": {
+        "input": 0.003396,
+        "output": 0.013608,
+        "total": 0.017004,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 13.589,
+      "ok": true,
+      "tokens": {
+        "input": 1689,
+        "output": 1350,
+        "total": 3039
+      },
+      "cost_usd": {
+        "input": 0.003378,
+        "output": 0.0162,
+        "total": 0.019578,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 25.22,
+      "ok": true,
+      "tokens": {
+        "input": 1710,
+        "output": 1607,
+        "total": 3317
+      },
+      "cost_usd": {
+        "input": 0.00342,
+        "output": 0.019284,
+        "total": 0.022704,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 12.202,
+      "ok": true,
+      "tokens": {
+        "input": 1699,
+        "output": 835,
+        "total": 2534
+      },
+      "cost_usd": {
+        "input": 0.003398,
+        "output": 0.01002,
+        "total": 0.013418,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 14.335,
+      "ok": true,
+      "tokens": {
+        "input": 1705,
+        "output": 1042,
+        "total": 2747
+      },
+      "cost_usd": {
+        "input": 0.00341,
+        "output": 0.012504,
+        "total": 0.015914,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 15.991,
+      "ok": true,
+      "tokens": {
+        "input": 1703,
+        "output": 1121,
+        "total": 2824
+      },
+      "cost_usd": {
+        "input": 0.003406,
+        "output": 0.013452,
+        "total": 0.016858,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 9.977,
+      "ok": true,
+      "tokens": {
+        "input": 1696,
+        "output": 939,
+        "total": 2635
+      },
+      "cost_usd": {
+        "input": 0.003392,
+        "output": 0.011268,
+        "total": 0.01466,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 10.498,
+      "ok": true,
+      "tokens": {
+        "input": 1687,
+        "output": 857,
+        "total": 2544
+      },
+      "cost_usd": {
+        "input": 0.003374,
+        "output": 0.010284,
+        "total": 0.013658,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 10.754,
+      "ok": true,
+      "tokens": {
+        "input": 1694,
+        "output": 928,
+        "total": 2622
+      },
+      "cost_usd": {
+        "input": 0.003388,
+        "output": 0.011136,
+        "total": 0.014524,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 11.64,
+      "ok": true,
+      "tokens": {
+        "input": 1704,
+        "output": 1031,
+        "total": 2735
+      },
+      "cost_usd": {
+        "input": 0.003408,
+        "output": 0.012372,
+        "total": 0.01578,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 10.221,
+      "ok": true,
+      "tokens": {
+        "input": 1692,
+        "output": 978,
+        "total": 2670
+      },
+      "cost_usd": {
+        "input": 0.003384,
+        "output": 0.011736,
+        "total": 0.01512,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 11.812,
+      "ok": true,
+      "tokens": {
+        "input": 1694,
+        "output": 1139,
+        "total": 2833
+      },
+      "cost_usd": {
+        "input": 0.003388,
+        "output": 0.013668,
+        "total": 0.017056,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 12.238,
+      "ok": true,
+      "tokens": {
+        "input": 1700,
+        "output": 1204,
+        "total": 2904
+      },
+      "cost_usd": {
+        "input": 0.0034,
+        "output": 0.014448,
+        "total": 0.017848,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_6",
+      "duration_seconds": 14.186,
+      "ok": true,
+      "tokens": {
+        "input": 1697,
+        "output": 1301,
+        "total": 2998
+      },
+      "cost_usd": {
+        "input": 0.003394,
+        "output": 0.015612,
+        "total": 0.019006,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_7",
+      "duration_seconds": 5.577,
+      "ok": true,
+      "tokens": {
+        "input": 2295,
+        "output": 537,
+        "total": 2832
+      },
+      "cost_usd": {
+        "input": 0.00459,
+        "output": 0.006444,
+        "total": 0.011034,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_7",
+      "duration_seconds": 9.388,
+      "ok": true,
+      "tokens": {
+        "input": 2465,
+        "output": 990,
+        "total": 3455
+      },
+      "cost_usd": {
+        "input": 0.00493,
+        "output": 0.01188,
+        "total": 0.01681,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_7",
+      "duration_seconds": 9.731,
+      "ok": true,
+      "tokens": {
+        "input": 2527,
+        "output": 1045,
+        "total": 3572
+      },
+      "cost_usd": {
+        "input": 0.005054,
+        "output": 0.01254,
+        "total": 0.017594,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_7",
+      "duration_seconds": 15.121,
+      "ok": true,
+      "tokens": {
+        "input": 2510,
+        "output": 1650,
+        "total": 4160
+      },
+      "cost_usd": {
+        "input": 0.00502,
+        "output": 0.0198,
+        "total": 0.02482,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_7",
+      "duration_seconds": 16.838,
+      "ok": true,
+      "tokens": {
+        "input": 2510,
+        "output": 1828,
+        "total": 4338
+      },
+      "cost_usd": {
+        "input": 0.00502,
+        "output": 0.021936,
+        "total": 0.026956,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_7",
+      "duration_seconds": 7.693,
+      "ok": true,
+      "tokens": {
+        "input": 2156,
+        "output": 830,
+        "total": 2986
+      },
+      "cost_usd": {
+        "input": 0.004312,
+        "output": 0.00996,
+        "total": 0.014272,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_7",
+      "duration_seconds": 8.721,
+      "ok": true,
+      "tokens": {
+        "input": 2528,
+        "output": 901,
+        "total": 3429
+      },
+      "cost_usd": {
+        "input": 0.005056,
+        "output": 0.010812,
+        "total": 0.015868,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_8",
+      "duration_seconds": 5.63,
+      "ok": true,
+      "tokens": {
+        "input": 1704,
+        "output": 442,
+        "total": 2146
+      },
+      "cost_usd": {
+        "input": 0.003408,
+        "output": 0.005304,
+        "total": 0.008712,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_8",
+      "duration_seconds": 8.802,
+      "ok": true,
+      "tokens": {
+        "input": 1762,
+        "output": 931,
+        "total": 2693
+      },
+      "cost_usd": {
+        "input": 0.003524,
+        "output": 0.011172,
+        "total": 0.014696,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_8",
+      "duration_seconds": 13.593,
+      "ok": true,
+      "tokens": {
+        "input": 1771,
+        "output": 1500,
+        "total": 3271
+      },
+      "cost_usd": {
+        "input": 0.003542,
+        "output": 0.018,
+        "total": 0.021542,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_8",
+      "duration_seconds": 14.056,
+      "ok": true,
+      "tokens": {
+        "input": 1764,
+        "output": 1425,
+        "total": 3189
+      },
+      "cost_usd": {
+        "input": 0.003528,
+        "output": 0.0171,
+        "total": 0.020628,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_8",
+      "duration_seconds": 14.702,
+      "ok": true,
+      "tokens": {
+        "input": 1731,
+        "output": 1540,
+        "total": 3271
+      },
+      "cost_usd": {
+        "input": 0.003462,
+        "output": 0.01848,
+        "total": 0.021942,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_8",
+      "duration_seconds": 8.732,
+      "ok": true,
+      "tokens": {
+        "input": 1754,
+        "output": 874,
+        "total": 2628
+      },
+      "cost_usd": {
+        "input": 0.003508,
+        "output": 0.010488,
+        "total": 0.013996,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_9",
+      "duration_seconds": 5.535,
+      "ok": true,
+      "tokens": {
+        "input": 1869,
+        "output": 483,
+        "total": 2352
+      },
+      "cost_usd": {
+        "input": 0.003738,
+        "output": 0.005796,
+        "total": 0.009534,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_9",
+      "duration_seconds": 7.966,
+      "ok": true,
+      "tokens": {
+        "input": 1859,
+        "output": 895,
+        "total": 2754
+      },
+      "cost_usd": {
+        "input": 0.003718,
+        "output": 0.01074,
+        "total": 0.014458,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_9",
+      "duration_seconds": 13.955,
+      "ok": true,
+      "tokens": {
+        "input": 1993,
+        "output": 1553,
+        "total": 3546
+      },
+      "cost_usd": {
+        "input": 0.003986,
+        "output": 0.018636,
+        "total": 0.022622,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_9",
+      "duration_seconds": 14.56,
+      "ok": true,
+      "tokens": {
+        "input": 1986,
+        "output": 1650,
+        "total": 3636
+      },
+      "cost_usd": {
+        "input": 0.003972,
+        "output": 0.0198,
+        "total": 0.023772,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_9",
+      "duration_seconds": 14.682,
+      "ok": true,
+      "tokens": {
+        "input": 1988,
+        "output": 1593,
+        "total": 3581
+      },
+      "cost_usd": {
+        "input": 0.003976,
+        "output": 0.019116,
+        "total": 0.023092,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_10",
+      "duration_seconds": 3.309,
+      "ok": true,
+      "tokens": {
+        "input": 1207,
+        "output": 175,
+        "total": 1382
+      },
+      "cost_usd": {
+        "input": 0.002414,
+        "output": 0.0021,
+        "total": 0.004514,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_10",
+      "duration_seconds": 12.561,
+      "ok": true,
+      "tokens": {
+        "input": 1744,
+        "output": 1292,
+        "total": 3036
+      },
+      "cost_usd": {
+        "input": 0.003488,
+        "output": 0.015504,
+        "total": 0.018992,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_11",
+      "duration_seconds": 3.753,
+      "ok": true,
+      "tokens": {
+        "input": 1204,
+        "output": 202,
+        "total": 1406
+      },
+      "cost_usd": {
+        "input": 0.002408,
+        "output": 0.002424,
+        "total": 0.004832,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_11",
+      "duration_seconds": 11.765,
+      "ok": true,
+      "tokens": {
+        "input": 1664,
+        "output": 1230,
+        "total": 2894
+      },
+      "cost_usd": {
+        "input": 0.003328,
+        "output": 0.01476,
+        "total": 0.018088,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_12",
+      "duration_seconds": 3.7,
+      "ok": true,
+      "tokens": {
+        "input": 1207,
+        "output": 184,
+        "total": 1391
+      },
+      "cost_usd": {
+        "input": 0.002414,
+        "output": 0.002208,
+        "total": 0.004622,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_12",
+      "duration_seconds": 12.387,
+      "ok": true,
+      "tokens": {
+        "input": 1668,
+        "output": 1251,
+        "total": 2919
+      },
+      "cost_usd": {
+        "input": 0.003336,
+        "output": 0.015012,
+        "total": 0.018348,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "retry",
+      "topic_id": "topic_12",
+      "duration_seconds": 13.162,
+      "ok": true,
+      "tokens": {
+        "input": 1741,
+        "output": 1326,
+        "total": 3067
+      },
+      "cost_usd": {
+        "input": 0.003482,
+        "output": 0.015912,
+        "total": 0.019394,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "skeleton",
+      "topic_id": "topic_external",
+      "duration_seconds": 5.07,
+      "ok": true,
+      "tokens": {
+        "input": 1351,
+        "output": 390,
+        "total": 1741
+      },
+      "cost_usd": {
+        "input": 0.002702,
+        "output": 0.00468,
+        "total": 0.007382,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_external",
+      "duration_seconds": 7.567,
+      "ok": true,
+      "tokens": {
+        "input": 1365,
+        "output": 669,
+        "total": 2034
+      },
+      "cost_usd": {
+        "input": 0.00273,
+        "output": 0.008028,
+        "total": 0.010758,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_external",
+      "duration_seconds": 7.849,
+      "ok": true,
+      "tokens": {
+        "input": 1398,
+        "output": 774,
+        "total": 2172
+      },
+      "cost_usd": {
+        "input": 0.002796,
+        "output": 0.009288,
+        "total": 0.012084,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_external",
+      "duration_seconds": 9.079,
+      "ok": true,
+      "tokens": {
+        "input": 1368,
+        "output": 727,
+        "total": 2095
+      },
+      "cost_usd": {
+        "input": 0.002736,
+        "output": 0.008724,
+        "total": 0.01146,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_external",
+      "duration_seconds": 9.945,
+      "ok": true,
+      "tokens": {
+        "input": 1375,
+        "output": 1009,
+        "total": 2384
+      },
+      "cost_usd": {
+        "input": 0.00275,
+        "output": 0.012108,
+        "total": 0.014858,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_external",
+      "duration_seconds": 10.295,
+      "ok": true,
+      "tokens": {
+        "input": 1466,
+        "output": 1009,
+        "total": 2475
+      },
+      "cost_usd": {
+        "input": 0.002932,
+        "output": 0.012108,
+        "total": 0.01504,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "subtopic",
+      "topic_id": "topic_external",
+      "duration_seconds": 9.87,
+      "ok": true,
+      "tokens": {
+        "input": 1446,
+        "output": 917,
+        "total": 2363
+      },
+      "cost_usd": {
+        "input": 0.002892,
+        "output": 0.011004,
+        "total": 0.013896,
+        "source": "registry"
+      }
+    },
+    {
+      "kind": "guide",
+      "topic_id": "",
+      "duration_seconds": 8.403,
+      "ok": true,
+      "tokens": {
+        "input": 1538,
+        "output": 531,
+        "total": 2069
+      },
+      "cost_usd": {
+        "input": 0.003076,
+        "output": 0.006372,
+        "total": 0.009448,
+        "source": "registry"
+      }
+    }
+  ]
+}

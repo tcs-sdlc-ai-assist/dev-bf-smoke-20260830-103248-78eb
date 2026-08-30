@@ -1,0 +1,95 @@
+{
+  "id": "topic_10",
+  "title": "Community 10",
+  "community_id": 10,
+  "summary": "This area owns initialization of the catalog repository with an asynchronous database session. The system shall establish the repository dependency required for catalog data operations and integration with the repository area documented in Community 0.",
+  "narrative": "",
+  "diagrams": [
+    {
+      "title": "Slice relationships",
+      "mermaid": "flowchart TD\n  backend_app_repositories_catalog_repository_catalogrepository_init[\".__init__#40;#41;\"] -->|references| backend_app_repositories_catalog_repository_py_asyncsession[\"backend_app_repositories_catalog_repository_py_asyncsession\"]\n  backend_app_repositories_catalog_repository_catalogrepository_init[\".__init__#40;#41;\"] -->|rationale_for| backend_app_repositories_catalog_repository_rationale_15[\"backend_app_repositories_catalog_repository_rationale_15\"]"
+    }
+  ],
+  "subtopics": [
+    {
+      "id": "backend_app_repositories_catalog_repository_catalogrepository_init",
+      "title": "Catalog Repository Session Initialization",
+      "kind": "function",
+      "business_requirement": "The system shall initialize each catalog repository with the active asynchronous, request-scoped database session so that published-title retrieval operations execute through the caller-provided persistence context and consistently apply catalog publication rules (backend/app/repositories/catalog_repository.py:14-20).",
+      "functional_requirements": [
+        {
+          "id": "FR-10.1",
+          "name": "Accept Asynchronous Database Session",
+          "priority": "Critical",
+          "description": "The system shall require an AsyncSession when constructing the catalog repository so that catalog persistence operations use asynchronous database access (backend/app/repositories/catalog_repository.py:14)."
+        },
+        {
+          "id": "FR-10.2",
+          "name": "Retain Request-Scoped Session",
+          "priority": "Critical",
+          "description": "The system shall retain the supplied request-scoped session in the repository private session attribute for subsequent catalog queries (backend/app/repositories/catalog_repository.py:20)."
+        },
+        {
+          "id": "FR-10.3",
+          "name": "Use Initialized Session for Published Catalog Pages",
+          "priority": "High",
+          "description": "The system shall use the initialized session to calculate the total number of published titles and retrieve an ordered, paginated published-title result set (backend/app/repositories/catalog_repository.py:29-33)."
+        },
+        {
+          "id": "FR-10.4",
+          "name": "Use Initialized Session for Published Title Lookup",
+          "priority": "High",
+          "description": "The system shall use the initialized session to retrieve a title only when its identifier matches and the title is marked as published (backend/app/repositories/catalog_repository.py:44-46)."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-10.1",
+          "description": "Only titles marked as published are eligible for catalog listing and individual retrieval (backend/app/repositories/catalog_repository.py:28-32, backend/app/repositories/catalog_repository.py:44-46)."
+        },
+        {
+          "id": "BR-10.2",
+          "description": "An invalid public title UUID string shall produce no catalog title result rather than a database lookup (backend/app/repositories/catalog_repository.py:40-42)."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive Repository Session",
+          "description": "A caller constructs the catalog repository and supplies the active asynchronous database session (backend/app/repositories/catalog_repository.py:14-18)."
+        },
+        {
+          "title": "Store Session Context",
+          "description": "The repository stores the supplied session as its private persistence context (backend/app/repositories/catalog_repository.py:20)."
+        },
+        {
+          "title": "Execute Published Catalog Queries",
+          "description": "Catalog retrieval methods use the stored session to query published titles for stable pages or individual title lookup (backend/app/repositories/catalog_repository.py:29-33, backend/app/repositories/catalog_repository.py:44-46)."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall initialize each catalog repository with the active asynchronous, request-scoped database session so that published-title retrieval operations execute through the caller-provided persistence context and consistently apply catalog publication rules (backend/app/repositories/catalog_repository.py:14-20).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-10.1 | The system shall require an AsyncSession when constructing the catalog repository so that catalog persistence operations use asynchronous database access (backend/app/repositories/catalog_repository.py:14). | Critical |\n| FR-10.2 | The system shall retain the supplied request-scoped session in the repository private session attribute for subsequent catalog queries (backend/app/repositories/catalog_repository.py:20). | Critical |\n| FR-10.3 | The system shall use the initialized session to calculate the total number of published titles and retrieve an ordered, paginated published-title result set (backend/app/repositories/catalog_repository.py:29-33). | High |\n| FR-10.4 | The system shall use the initialized session to retrieve a title only when its identifier matches and the title is marked as published (backend/app/repositories/catalog_repository.py:44-46). | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-10.1 | Only titles marked as published are eligible for catalog listing and individual retrieval (backend/app/repositories/catalog_repository.py:28-32, backend/app/repositories/catalog_repository.py:44-46). |\n| BR-10.2 | An invalid public title UUID string shall produce no catalog title result rather than a database lookup (backend/app/repositories/catalog_repository.py:40-42). |\n\n### Process Flow\n\n1. **Receive Repository Session**: A caller constructs the catalog repository and supplies the active asynchronous database session (backend/app/repositories/catalog_repository.py:14-18).\n2. **Store Session Context**: The repository stores the supplied session as its private persistence context (backend/app/repositories/catalog_repository.py:20).\n3. **Execute Published Catalog Queries**: Catalog retrieval methods use the stored session to query published titles for stable pages or individual title lookup (backend/app/repositories/catalog_repository.py:29-33, backend/app/repositories/catalog_repository.py:44-46).\n",
+      "point_of_truth": {
+        "node_id": "backend_app_repositories_catalog_repository_catalogrepository_init",
+        "file": "backend/app/repositories/catalog_repository.py",
+        "line_start": 14,
+        "line_end": 14,
+        "snippet": "def __init__(self, session: AsyncSession) -> None:"
+      }
+    }
+  ],
+  "related": [
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "method",
+      "source_node_id": "backend_app_repositories_catalog_repository_catalogrepository",
+      "target_node_id": "backend_app_repositories_catalog_repository_catalogrepository_init",
+      "file": "backend/app/repositories/catalog_repository.py",
+      "line_start": 14
+    }
+  ],
+  "markdown": "# Community 10\n\n## Contents\n\n- [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization)\n- [Related topics](#related-topics)\n- [Slice relationships](#slice-relationships)\n- [Appendix A — Requirement ID index](#appendix-a-requirement-id-index)\n- [Appendix B — Source citations](#appendix-b-source-citations)\n\nThis area owns initialization of the catalog repository with an asynchronous database session. The system shall establish the repository dependency required for catalog data operations and integration with the repository area documented in Community 0.\n\n### Slice relationships\n\n```mermaid\nflowchart TD\n  backend_app_repositories_catalog_repository_catalogrepository_init[\".__init__#40;#41;\"] -->|references| backend_app_repositories_catalog_repository_py_asyncsession[\"backend_app_repositories_catalog_repository_py_asyncsession\"]\n  backend_app_repositories_catalog_repository_catalogrepository_init[\".__init__#40;#41;\"] -->|rationale_for| backend_app_repositories_catalog_repository_rationale_15[\"backend_app_repositories_catalog_repository_rationale_15\"]\n```\n\n## 1. Catalog Repository Session Initialization\n\n### Business Requirement\n\nThe system shall initialize each catalog repository with the active asynchronous, request-scoped database session so that published-title retrieval operations execute through the caller-provided persistence context and consistently apply catalog publication rules (backend/app/repositories/catalog_repository.py:14-20).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-10.1 | The system shall require an AsyncSession when constructing the catalog repository so that catalog persistence operations use asynchronous database access (backend/app/repositories/catalog_repository.py:14). | Critical |\n| FR-10.2 | The system shall retain the supplied request-scoped session in the repository private session attribute for subsequent catalog queries (backend/app/repositories/catalog_repository.py:20). | Critical |\n| FR-10.3 | The system shall use the initialized session to calculate the total number of published titles and retrieve an ordered, paginated published-title result set (backend/app/repositories/catalog_repository.py:29-33). | High |\n| FR-10.4 | The system shall use the initialized session to retrieve a title only when its identifier matches and the title is marked as published (backend/app/repositories/catalog_repository.py:44-46). | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-10.1 | Only titles marked as published are eligible for catalog listing and individual retrieval (backend/app/repositories/catalog_repository.py:28-32, backend/app/repositories/catalog_repository.py:44-46). |\n| BR-10.2 | An invalid public title UUID string shall produce no catalog title result rather than a database lookup (backend/app/repositories/catalog_repository.py:40-42). |\n\n### Process Flow\n\n1. **Receive Repository Session**: A caller constructs the catalog repository and supplies the active asynchronous database session (backend/app/repositories/catalog_repository.py:14-18).\n2. **Store Session Context**: The repository stores the supplied session as its private persistence context (backend/app/repositories/catalog_repository.py:20).\n3. **Execute Published Catalog Queries**: Catalog retrieval methods use the stored session to query published titles for stable pages or individual title lookup (backend/app/repositories/catalog_repository.py:29-33, backend/app/repositories/catalog_repository.py:44-46).\n\n## Related topics\n\n| Other topic | Relation | This symbol | Other symbol | Path |\n|:---|:---|:---|:---|:---|\n| Community 0 | method | backend_app_repositories_catalog_repository_catalogrepository | backend_app_repositories_catalog_repository_catalogrepository_init | backend/app/repositories/catalog_repository.py:14 |\n\n## Appendix A — Requirement ID index\n\n| ID | Name | Priority | Section |\n|:---|:---|:---|:---|\n| FR-10.1 | Accept Asynchronous Database Session | Critical | [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization) |\n| FR-10.2 | Retain Request-Scoped Session | Critical | [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization) |\n| FR-10.3 | Use Initialized Session for Published Catalog Pages | High | [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization) |\n| FR-10.4 | Use Initialized Session for Published Title Lookup | High | [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization) |\n| BR-10.1 | Only titles marked as published are eligible for catalog listing and individual retrieval (backend/app/repositories/catalog_repository.py:28-32, backend/app/repositories/catalog_repository.py:44-46). |  | [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization) |\n| BR-10.2 | An invalid public title UUID string shall produce no catalog title result rather than a database lookup (backend/app/repositories/catalog_repository.py:40-42). |  | [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization) |\n\n## Appendix B — Source citations\n\n| Symbol / node | Path | Lines | Section |\n|:---|:---|:---|:---|\n| backend_app_repositories_catalog_repository_catalogrepository_init | backend/app/repositories/catalog_repository.py | 14 | [1. Catalog Repository Session Initialization](#1-catalog-repository-session-initialization) |\n",
+  "generation": "llm"
+}

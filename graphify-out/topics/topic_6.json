@@ -1,0 +1,1097 @@
+{
+  "id": "topic_6",
+  "title": "Community 6",
+  "community_id": 6,
+  "summary": "This topic defines the frontend development and testing toolchain declared in `frontend/package.json:20`. It covers browser automation, component testing, DOM assertions, user-interaction simulation, TypeScript compilation, React type definitions, and the DOM environment needed to execute frontend tests. The declarations support the frontend package described by Community 5.",
+  "narrative": "",
+  "diagrams": [
+    {
+      "title": "Slice relationships",
+      "mermaid": "flowchart TD\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_jsdom[\"jsdom\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_playwright_test[\"@playwright/test\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_testing_library_jest_dom[\"@testing-library/jest-dom\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_testing_library_react[\"@testing-library/react\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_testing_library_user_event[\"@testing-library/user-event\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_types_react[\"@types/react\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_types_react_dom[\"@types/react-dom\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_typescript[\"typescript\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_vitest[\"vitest\"]\n  frontend_package_devdependencies_playwright_test[\"@playwright/test\"] -->|imports| playwright_test[\"@playwright/test\"]\n  frontend_package_devdependencies_testing_library_jest_dom[\"@testing-library/jest-dom\"] -->|imports| testing_library_jest_dom[\"@testing-library/jest-dom\"]\n  frontend_package_devdependencies_testing_library_react[\"@testing-library/react\"] -->|imports| testing_library_react[\"@testing-library/react\"]\n  frontend_package_devdependencies_testing_library_user_event[\"@testing-library/user-event\"] -->|imports| testing_library_user_event[\"@testing-library/user-event\"]\n  frontend_package_devdependencies_types_react[\"@types/react\"] -->|imports| types_react[\"types_react\"]\n  frontend_package_devdependencies_types_react_dom[\"@types/react-dom\"] -->|imports| types_react_dom[\"types_react_dom\"]\n  frontend_package_devdependencies_jsdom[\"jsdom\"] -->|imports| jsdom[\"jsdom\"]\n  frontend_package_devdependencies_typescript[\"typescript\"] -->|imports| typescript[\"typescript\"]\n  frontend_package_devdependencies_vitest[\"vitest\"] -->|imports| vitest[\"vitest\"]"
+    },
+    {
+      "title": "Area flow",
+      "mermaid": "flowchart TD\n  frontend_package_devdependencies --> frontend_package_devdependencies_playwright_test\n  frontend_package_devdependencies --> frontend_package_devdependencies_testing_library_react\n  frontend_package_devdependencies --> frontend_package_devdependencies_testing_library_jest_dom\n  frontend_package_devdependencies --> frontend_package_devdependencies_testing_library_user_event\n  frontend_package_devdependencies --> frontend_package_devdependencies_jsdom\n  frontend_package_devdependencies --> frontend_package_devdependencies_typescript\n  frontend_package_devdependencies --> frontend_package_devdependencies_vitest\n  frontend_package_devdependencies_playwright_test --> playwright_test\n  frontend_package_devdependencies_testing_library_react --> testing_library_react\n  frontend_package_devdependencies_testing_library_jest_dom --> testing_library_jest_dom\n  frontend_package_devdependencies_testing_library_user_event --> testing_library_user_event\n  frontend_package_devdependencies_jsdom --> jsdom"
+    }
+  ],
+  "subtopics": [
+    {
+      "id": "frontend_package_devdependencies",
+      "title": "Frontend Development and Test Toolchain Declaration",
+      "kind": "concept",
+      "business_requirement": "The system shall declare a version-pinned frontend development and test toolchain so that developers and automated pipelines can type-check, unit-test, browser-test, and install the required Chromium browser consistently before delivering frontend changes. The declaration shall provide the testing libraries, DOM environment, TypeScript compiler, unit-test runner, and browser-test runner required by the frontend package.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare browser testing support",
+          "priority": "High",
+          "description": "The system shall declare @playwright/test version 1.49.1 as a development dependency to provide the browser-test runner used by the frontend test workflow. Cite frontend/package.json:21."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Declare unit testing runtime",
+          "priority": "High",
+          "description": "The system shall declare vitest version 2.1.8 as a development dependency so that the test command can execute frontend unit tests. Cite frontend/package.json:29."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Declare DOM test environment",
+          "priority": "High",
+          "description": "The system shall declare jsdom version 25.0.1 as a development dependency to provide a DOM-compatible environment for frontend tests. Cite frontend/package.json:27."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Declare React testing libraries",
+          "priority": "High",
+          "description": "The system shall declare @testing-library/react version 16.1.0 and @testing-library/user-event version 14.5.2 as development dependencies so that tests can render React components and exercise user interactions. Cite frontend/package.json:23 and frontend/package.json:24."
+        },
+        {
+          "id": "FR-6.5",
+          "name": "Declare TypeScript compiler and React type definitions",
+          "priority": "Critical",
+          "description": "The system shall declare typescript version 5.7.2 together with @types/react version 18.3.12 and @types/react-dom version 18.3.1 as development dependencies to support frontend type checking. Cite frontend/package.json:25, frontend/package.json:26, and frontend/package.json:28."
+        },
+        {
+          "id": "FR-6.6",
+          "name": "Provide DOM assertion matchers",
+          "priority": "Medium",
+          "description": "The system shall declare @testing-library/jest-dom version 6.6.3 as a development dependency to provide DOM-focused assertions for frontend tests. Cite frontend/package.json:22."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "Development and test tool versions shall be explicitly pinned in the frontend package declaration rather than left unspecified."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "Browser testing shall use the Chromium installation workflow associated with the declared Playwright test package."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Resolve development tooling",
+          "description": "Package installation resolves the version-pinned development dependencies, including the TypeScript compiler, Vitest, jsdom, React testing libraries, and Playwright."
+        },
+        {
+          "title": "Run type and unit checks",
+          "description": "The frontend build workflow invokes TypeScript without emitting output, and the test workflow runs Vitest against the declared unit-test tooling. Cite frontend/package.json:8 and frontend/package.json:9."
+        },
+        {
+          "title": "Install browser test runtime",
+          "description": "Before browser tests run, the browser installation workflow invokes the Playwright command-line interface to install Chromium. Cite frontend/package.json:11."
+        },
+        {
+          "title": "Execute browser tests",
+          "description": "The end-to-end test workflow invokes the Playwright command-line interface using the declared @playwright/test dependency. Cite frontend/package.json:10 and frontend/package.json:21."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall declare a version-pinned frontend development and test toolchain so that developers and automated pipelines can type-check, unit-test, browser-test, and install the required Chromium browser consistently before delivering frontend changes. The declaration shall provide the testing libraries, DOM environment, TypeScript compiler, unit-test runner, and browser-test runner required by the frontend package.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @playwright/test version 1.49.1 as a development dependency to provide the browser-test runner used by the frontend test workflow. Cite frontend/package.json:21. | High |\n| FR-6.2 | The system shall declare vitest version 2.1.8 as a development dependency so that the test command can execute frontend unit tests. Cite frontend/package.json:29. | High |\n| FR-6.3 | The system shall declare jsdom version 25.0.1 as a development dependency to provide a DOM-compatible environment for frontend tests. Cite frontend/package.json:27. | High |\n| FR-6.4 | The system shall declare @testing-library/react version 16.1.0 and @testing-library/user-event version 14.5.2 as development dependencies so that tests can render React components and exercise user interactions. Cite frontend/package.json:23 and frontend/package.json:24. | High |\n| FR-6.5 | The system shall declare typescript version 5.7.2 together with @types/react version 18.3.12 and @types/react-dom version 18.3.1 as development dependencies to support frontend type checking. Cite frontend/package.json:25, frontend/package.json:26, and frontend/package.json:28. | Critical |\n| FR-6.6 | The system shall declare @testing-library/jest-dom version 6.6.3 as a development dependency to provide DOM-focused assertions for frontend tests. Cite frontend/package.json:22. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Development and test tool versions shall be explicitly pinned in the frontend package declaration rather than left unspecified. |\n| BR-6.2 | Browser testing shall use the Chromium installation workflow associated with the declared Playwright test package. |\n\n### Process Flow\n\n1. **Resolve development tooling**: Package installation resolves the version-pinned development dependencies, including the TypeScript compiler, Vitest, jsdom, React testing libraries, and Playwright.\n2. **Run type and unit checks**: The frontend build workflow invokes TypeScript without emitting output, and the test workflow runs Vitest against the declared unit-test tooling. Cite frontend/package.json:8 and frontend/package.json:9.\n3. **Install browser test runtime**: Before browser tests run, the browser installation workflow invokes the Playwright command-line interface to install Chromium. Cite frontend/package.json:11.\n4. **Execute browser tests**: The end-to-end test workflow invokes the Playwright command-line interface using the declared @playwright/test dependency. Cite frontend/package.json:10 and frontend/package.json:21.\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies",
+        "file": "frontend/package.json",
+        "line_start": 20,
+        "line_end": 20,
+        "snippet": "\"devDependencies\": {"
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_jsdom",
+      "title": "DOM Environment for Frontend Test Execution",
+      "kind": "concept",
+      "business_requirement": "The system shall provide a version-pinned DOM implementation as a development-only dependency so that frontend tests can execute browser-like DOM interactions without making the DOM environment part of the production runtime package. This supports the frontend test workflow executed by Vitest while keeping test infrastructure scoped to development.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare the jsdom DOM Environment",
+          "priority": "High",
+          "description": "The system shall declare jsdom version 25.0.1 as the DOM environment dependency for frontend test execution in frontend/package.json:27."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Scope jsdom to Development Tooling",
+          "priority": "High",
+          "description": "The system shall place jsdom in devDependencies so that the DOM test environment is installed for development and test workflows rather than declared as a production dependency, as shown in frontend/package.json:20 and frontend/package.json:27."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Provide a Test Runner Entry Point",
+          "priority": "High",
+          "description": "The system shall provide the test command \"vitest run\" for non-interactive frontend test execution, enabling the installed DOM environment to be used by the frontend test workflow as defined in frontend/package.json:9."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Maintain DOM Test Library Compatibility",
+          "priority": "Medium",
+          "description": "The system shall retain React Testing Library as development tooling alongside jsdom so that frontend tests can exercise React user-interface behavior against an available DOM implementation, as declared in frontend/package.json:23 and frontend/package.json:27."
+        },
+        {
+          "id": "FR-6.5",
+          "name": "Maintain DOM Assertion Support",
+          "priority": "Medium",
+          "description": "The system shall retain jest-dom as development tooling alongside jsdom so that frontend tests can use DOM-oriented assertions during the Vitest test workflow, as declared in frontend/package.json:22, frontend/package.json:27, and frontend/package.json:9."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "jsdom shall remain a development dependency and shall not be moved into the production dependencies list."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "The DOM environment version shall be pinned to 25.0.1 unless the package manifest is intentionally updated."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Install Frontend Development Dependencies",
+          "description": "The frontend package installation resolves the jsdom development dependency at version 25.0.1 from frontend/package.json:27."
+        },
+        {
+          "title": "Invoke the Frontend Test Workflow",
+          "description": "A developer or automation process runs the configured \"test\" script, which invokes \"vitest run\" as defined in frontend/package.json:9."
+        },
+        {
+          "title": "Execute DOM-Oriented Tests",
+          "description": "The test tooling has jsdom, React Testing Library, and jest-dom available as declared development dependencies in frontend/package.json:22, frontend/package.json:23, and frontend/package.json:27."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a version-pinned DOM implementation as a development-only dependency so that frontend tests can execute browser-like DOM interactions without making the DOM environment part of the production runtime package. This supports the frontend test workflow executed by Vitest while keeping test infrastructure scoped to development.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare jsdom version 25.0.1 as the DOM environment dependency for frontend test execution in frontend/package.json:27. | High |\n| FR-6.2 | The system shall place jsdom in devDependencies so that the DOM test environment is installed for development and test workflows rather than declared as a production dependency, as shown in frontend/package.json:20 and frontend/package.json:27. | High |\n| FR-6.3 | The system shall provide the test command \"vitest run\" for non-interactive frontend test execution, enabling the installed DOM environment to be used by the frontend test workflow as defined in frontend/package.json:9. | High |\n| FR-6.4 | The system shall retain React Testing Library as development tooling alongside jsdom so that frontend tests can exercise React user-interface behavior against an available DOM implementation, as declared in frontend/package.json:23 and frontend/package.json:27. | Medium |\n| FR-6.5 | The system shall retain jest-dom as development tooling alongside jsdom so that frontend tests can use DOM-oriented assertions during the Vitest test workflow, as declared in frontend/package.json:22, frontend/package.json:27, and frontend/package.json:9. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | jsdom shall remain a development dependency and shall not be moved into the production dependencies list. |\n| BR-6.2 | The DOM environment version shall be pinned to 25.0.1 unless the package manifest is intentionally updated. |\n\n### Process Flow\n\n1. **Install Frontend Development Dependencies**: The frontend package installation resolves the jsdom development dependency at version 25.0.1 from frontend/package.json:27.\n2. **Invoke the Frontend Test Workflow**: A developer or automation process runs the configured \"test\" script, which invokes \"vitest run\" as defined in frontend/package.json:9.\n3. **Execute DOM-Oriented Tests**: The test tooling has jsdom, React Testing Library, and jest-dom available as declared development dependencies in frontend/package.json:22, frontend/package.json:23, and frontend/package.json:27.\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_jsdom",
+        "file": "frontend/package.json",
+        "line_start": 27,
+        "line_end": 27,
+        "snippet": "\"jsdom\": \"25.0.1\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_playwright_test",
+      "title": "Browser Automation Test Execution",
+      "kind": "concept",
+      "business_requirement": "The system shall provide a repeatable browser automation test capability through the @playwright/test development dependency so that end-to-end behavior can be executed separately from the standard Vitest test command. The capability shall provide an explicit Chromium browser installation command before browser-based tests are run, ensuring that required browser tooling is available for the configured test runner.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Provide Playwright Test Dependency",
+          "priority": "Critical",
+          "description": "The system shall declare @playwright/test version 1.49.1 as a development dependency to provide the browser automation test runner. frontend/package.json:21"
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Execute End-to-End Test Suite",
+          "priority": "Critical",
+          "description": "The system shall expose a test:e2e script that executes the Playwright test CLI with the test command. frontend/package.json:10"
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Install Chromium for Browser Tests",
+          "priority": "High",
+          "description": "The system shall expose an install:e2e-browser script that invokes the Playwright test CLI to install Chromium before browser automation tests require that browser. frontend/package.json:11"
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Keep Browser Tests Separate from Unit Tests",
+          "priority": "High",
+          "description": "The system shall maintain browser automation execution as the test:e2e script and shall maintain the standard test script as vitest run, allowing end-to-end tests to be invoked independently from the unit test suite. frontend/package.json:9; frontend/package.json:10"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "Browser automation tests require the Playwright-provisioned Chromium installation command to be available when Chromium is not already installed."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "The browser automation runner version shall remain pinned to @playwright/test 1.49.1 as declared by the development dependency."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Install Browser Runtime",
+          "description": "A developer or automation environment invokes install:e2e-browser, which runs the Playwright CLI install chromium command to provision Chromium for browser tests. frontend/package.json:11"
+        },
+        {
+          "title": "Invoke End-to-End Testing",
+          "description": "The test:e2e script invokes node with the installed @playwright/test CLI and passes the test command to start browser automation test execution. frontend/package.json:10"
+        },
+        {
+          "title": "Execute Tests Independently",
+          "description": "Browser automation tests run through test:e2e, while the standard test command continues to run vitest run, preserving separate invocation paths for end-to-end and unit testing. frontend/package.json:9; frontend/package.json:10"
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a repeatable browser automation test capability through the @playwright/test development dependency so that end-to-end behavior can be executed separately from the standard Vitest test command. The capability shall provide an explicit Chromium browser installation command before browser-based tests are run, ensuring that required browser tooling is available for the configured test runner.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @playwright/test version 1.49.1 as a development dependency to provide the browser automation test runner. frontend/package.json:21 | Critical |\n| FR-6.2 | The system shall expose a test:e2e script that executes the Playwright test CLI with the test command. frontend/package.json:10 | Critical |\n| FR-6.3 | The system shall expose an install:e2e-browser script that invokes the Playwright test CLI to install Chromium before browser automation tests require that browser. frontend/package.json:11 | High |\n| FR-6.4 | The system shall maintain browser automation execution as the test:e2e script and shall maintain the standard test script as vitest run, allowing end-to-end tests to be invoked independently from the unit test suite. frontend/package.json:9; frontend/package.json:10 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Browser automation tests require the Playwright-provisioned Chromium installation command to be available when Chromium is not already installed. |\n| BR-6.2 | The browser automation runner version shall remain pinned to @playwright/test 1.49.1 as declared by the development dependency. |\n\n### Process Flow\n\n1. **Install Browser Runtime**: A developer or automation environment invokes install:e2e-browser, which runs the Playwright CLI install chromium command to provision Chromium for browser tests. frontend/package.json:11\n2. **Invoke End-to-End Testing**: The test:e2e script invokes node with the installed @playwright/test CLI and passes the test command to start browser automation test execution. frontend/package.json:10\n3. **Execute Tests Independently**: Browser automation tests run through test:e2e, while the standard test command continues to run vitest run, preserving separate invocation paths for end-to-end and unit testing. frontend/package.json:9; frontend/package.json:10\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_playwright_test",
+        "file": "frontend/package.json",
+        "line_start": 21,
+        "line_end": 21,
+        "snippet": "\"@playwright/test\": \"1.49.1\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_testing_library_jest_dom",
+      "title": "DOM Assertion Support for Component Tests",
+      "kind": "concept",
+      "business_requirement": "The system shall provide the @testing-library/jest-dom development dependency so that frontend component tests can use DOM-oriented assertion support during test execution without adding this test-only library to the production dependency set. The declared dependency version shall remain reproducible for development and test environments as specified in frontend/package.json:22.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare DOM Assertion Library",
+          "priority": "High",
+          "description": "The system shall declare @testing-library/jest-dom as a frontend development dependency to make DOM assertion support available to component-test tooling, as specified in frontend/package.json:22."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Pin Assertion Library Version",
+          "priority": "High",
+          "description": "The system shall resolve @testing-library/jest-dom at version 6.6.3 to provide a reproducible declared assertion-library version across development and test installations, as specified in frontend/package.json:22."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Keep Test Library Development Scoped",
+          "priority": "Medium",
+          "description": "The system shall keep @testing-library/jest-dom in the devDependencies manifest section rather than the production dependencies section, because the package manifest classifies the library as development tooling in frontend/package.json:22."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Support Vitest Test Execution",
+          "priority": "High",
+          "description": "The system shall make the declared DOM assertion library available to the frontend test environment when the test suite is invoked through the Vitest run command defined in frontend/package.json:9 and the library declaration in frontend/package.json:22."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "The frontend test assertion library version shall be declared as 6.6.3 for @testing-library/jest-dom, as specified in frontend/package.json:22."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Read Development Dependency Manifest",
+          "description": "The development environment reads the frontend devDependencies declaration and identifies @testing-library/jest-dom as required test tooling in frontend/package.json:22."
+        },
+        {
+          "title": "Resolve Declared Assertion Package",
+          "description": "The package installation process resolves @testing-library/jest-dom using the declared 6.6.3 version in frontend/package.json:22."
+        },
+        {
+          "title": "Invoke Frontend Test Command",
+          "description": "A test execution invokes the configured test command, which runs Vitest through \"vitest run\" as declared in frontend/package.json:9."
+        },
+        {
+          "title": "Provide Assertion Dependency to Tests",
+          "description": "The installed development dependency is available for frontend test setup or test code that imports and configures DOM assertion support, based on its declaration in frontend/package.json:22."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide the @testing-library/jest-dom development dependency so that frontend component tests can use DOM-oriented assertion support during test execution without adding this test-only library to the production dependency set. The declared dependency version shall remain reproducible for development and test environments as specified in frontend/package.json:22.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/jest-dom as a frontend development dependency to make DOM assertion support available to component-test tooling, as specified in frontend/package.json:22. | High |\n| FR-6.2 | The system shall resolve @testing-library/jest-dom at version 6.6.3 to provide a reproducible declared assertion-library version across development and test installations, as specified in frontend/package.json:22. | High |\n| FR-6.3 | The system shall keep @testing-library/jest-dom in the devDependencies manifest section rather than the production dependencies section, because the package manifest classifies the library as development tooling in frontend/package.json:22. | Medium |\n| FR-6.4 | The system shall make the declared DOM assertion library available to the frontend test environment when the test suite is invoked through the Vitest run command defined in frontend/package.json:9 and the library declaration in frontend/package.json:22. | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | The frontend test assertion library version shall be declared as 6.6.3 for @testing-library/jest-dom, as specified in frontend/package.json:22. |\n\n### Process Flow\n\n1. **Read Development Dependency Manifest**: The development environment reads the frontend devDependencies declaration and identifies @testing-library/jest-dom as required test tooling in frontend/package.json:22.\n2. **Resolve Declared Assertion Package**: The package installation process resolves @testing-library/jest-dom using the declared 6.6.3 version in frontend/package.json:22.\n3. **Invoke Frontend Test Command**: A test execution invokes the configured test command, which runs Vitest through \"vitest run\" as declared in frontend/package.json:9.\n4. **Provide Assertion Dependency to Tests**: The installed development dependency is available for frontend test setup or test code that imports and configures DOM assertion support, based on its declaration in frontend/package.json:22.\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_testing_library_jest_dom",
+        "file": "frontend/package.json",
+        "line_start": 22,
+        "line_end": 22,
+        "snippet": "\"@testing-library/jest-dom\": \"6.6.3\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_testing_library_react",
+      "title": "React Component Rendering and Verification",
+      "kind": "concept",
+      "business_requirement": "The system shall provide React component rendering and verification tooling during development so that frontend behavior can be exercised through component-focused tests before release. The tooling shall be available as a development-only package dependency at the declared version to support consistent test execution across developer and automation environments (frontend/package.json:23).",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare React Testing Library",
+          "priority": "High",
+          "description": "The system shall declare @testing-library/react as a development dependency so that React component rendering and verification utilities are available to the frontend test environment (frontend/package.json:23)."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Pin Testing Library Version",
+          "priority": "High",
+          "description": "The system shall use @testing-library/react version 16.1.0 to provide a defined dependency version for component rendering and verification work (frontend/package.json:23)."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Restrict Tooling to Development Scope",
+          "priority": "Medium",
+          "description": "The system shall maintain @testing-library/react in the development dependency set rather than the production dependency set because the package supports test execution rather than runtime application delivery (frontend/package.json:23)."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Enable Component-Focused Test Authoring",
+          "priority": "High",
+          "description": "The system shall make the declared @testing-library/react package available for authoring tests that render React components and verify their observable behavior in the frontend test environment (frontend/package.json:23)."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "React component rendering and verification tooling is maintained as a development dependency at version 16.1.0 (frontend/package.json:23)."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Resolve Test Tooling Dependency",
+          "description": "The package manager reads the frontend development dependency declaration and resolves @testing-library/react version 16.1.0 for the development environment (frontend/package.json:23)."
+        },
+        {
+          "title": "Prepare Component Test Environment",
+          "description": "The frontend test environment makes the installed React testing utilities available to test authors for component-focused verification (frontend/package.json:23)."
+        },
+        {
+          "title": "Render and Verify Components",
+          "description": "A component test uses the available testing utilities to render a React component and verify its observable behavior before the frontend change is accepted (frontend/package.json:23)."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide React component rendering and verification tooling during development so that frontend behavior can be exercised through component-focused tests before release. The tooling shall be available as a development-only package dependency at the declared version to support consistent test execution across developer and automation environments (frontend/package.json:23).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/react as a development dependency so that React component rendering and verification utilities are available to the frontend test environment (frontend/package.json:23). | High |\n| FR-6.2 | The system shall use @testing-library/react version 16.1.0 to provide a defined dependency version for component rendering and verification work (frontend/package.json:23). | High |\n| FR-6.3 | The system shall maintain @testing-library/react in the development dependency set rather than the production dependency set because the package supports test execution rather than runtime application delivery (frontend/package.json:23). | Medium |\n| FR-6.4 | The system shall make the declared @testing-library/react package available for authoring tests that render React components and verify their observable behavior in the frontend test environment (frontend/package.json:23). | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | React component rendering and verification tooling is maintained as a development dependency at version 16.1.0 (frontend/package.json:23). |\n\n### Process Flow\n\n1. **Resolve Test Tooling Dependency**: The package manager reads the frontend development dependency declaration and resolves @testing-library/react version 16.1.0 for the development environment (frontend/package.json:23).\n2. **Prepare Component Test Environment**: The frontend test environment makes the installed React testing utilities available to test authors for component-focused verification (frontend/package.json:23).\n3. **Render and Verify Components**: A component test uses the available testing utilities to render a React component and verify its observable behavior before the frontend change is accepted (frontend/package.json:23).\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_testing_library_react",
+        "file": "frontend/package.json",
+        "line_start": 23,
+        "line_end": 23,
+        "snippet": "\"@testing-library/react\": \"16.1.0\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_testing_library_user_event",
+      "title": "Simulated User Interaction Testing",
+      "kind": "concept",
+      "business_requirement": "The system shall provide a development-only library for simulating user interactions in frontend tests so that engineers can validate user-driven behavior without making the library a production runtime dependency. The dependency shall be declared at a fixed version to provide a consistent testing toolchain across development and automated test environments (frontend/package.json:24).",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare User Interaction Test Library",
+          "priority": "High",
+          "description": "The system shall declare @testing-library/user-event as a development dependency for simulated user interaction testing (frontend/package.json:24)."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Pin Test Library Version",
+          "priority": "High",
+          "description": "The system shall require version 14.5.2 of @testing-library/user-event to keep the simulated interaction testing library version consistent across dependency installations (frontend/package.json:24)."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Keep Test Tooling Out of Production Dependencies",
+          "priority": "Medium",
+          "description": "The system shall place @testing-library/user-event in devDependencies rather than dependencies so that simulated user interaction tooling is installed for development and testing rather than declared as an application runtime requirement (frontend/package.json:24)."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Support Frontend Test Authoring",
+          "priority": "Medium",
+          "description": "The system shall make @testing-library/user-event available to frontend test authors after development dependencies are installed, enabling tests to simulate user-driven interactions using the declared library version (frontend/package.json:24)."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "Simulated user interaction tooling shall use the declared @testing-library/user-event version 14.5.2 until the package manifest is intentionally updated (frontend/package.json:24)."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Read Development Dependency Declaration",
+          "description": "The dependency installation process reads the devDependencies entry that declares @testing-library/user-event version 14.5.2 (frontend/package.json:24)."
+        },
+        {
+          "title": "Install Test Tooling",
+          "description": "A development dependency installation resolves and installs the declared user interaction testing library for use by the frontend test environment."
+        },
+        {
+          "title": "Author Simulated Interaction Tests",
+          "description": "Frontend test authors use the installed library when a test needs to simulate user-driven interactions; the package manifest establishes the available library and version (frontend/package.json:24)."
+        },
+        {
+          "title": "Run Frontend Tests",
+          "description": "The frontend test environment executes tests that elect to use the installed simulated user interaction library as part of the development toolchain."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a development-only library for simulating user interactions in frontend tests so that engineers can validate user-driven behavior without making the library a production runtime dependency. The dependency shall be declared at a fixed version to provide a consistent testing toolchain across development and automated test environments (frontend/package.json:24).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/user-event as a development dependency for simulated user interaction testing (frontend/package.json:24). | High |\n| FR-6.2 | The system shall require version 14.5.2 of @testing-library/user-event to keep the simulated interaction testing library version consistent across dependency installations (frontend/package.json:24). | High |\n| FR-6.3 | The system shall place @testing-library/user-event in devDependencies rather than dependencies so that simulated user interaction tooling is installed for development and testing rather than declared as an application runtime requirement (frontend/package.json:24). | Medium |\n| FR-6.4 | The system shall make @testing-library/user-event available to frontend test authors after development dependencies are installed, enabling tests to simulate user-driven interactions using the declared library version (frontend/package.json:24). | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Simulated user interaction tooling shall use the declared @testing-library/user-event version 14.5.2 until the package manifest is intentionally updated (frontend/package.json:24). |\n\n### Process Flow\n\n1. **Read Development Dependency Declaration**: The dependency installation process reads the devDependencies entry that declares @testing-library/user-event version 14.5.2 (frontend/package.json:24).\n2. **Install Test Tooling**: A development dependency installation resolves and installs the declared user interaction testing library for use by the frontend test environment.\n3. **Author Simulated Interaction Tests**: Frontend test authors use the installed library when a test needs to simulate user-driven interactions; the package manifest establishes the available library and version (frontend/package.json:24).\n4. **Run Frontend Tests**: The frontend test environment executes tests that elect to use the installed simulated user interaction library as part of the development toolchain.\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_testing_library_user_event",
+        "file": "frontend/package.json",
+        "line_start": 24,
+        "line_end": 24,
+        "snippet": "\"@testing-library/user-event\": \"14.5.2\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_types_react",
+      "title": "React Type Definition Provisioning",
+      "kind": "concept",
+      "business_requirement": "The system shall provision the React TypeScript declaration package as a development dependency so that TypeScript can type-check React source during frontend development and the build workflow, reducing integration errors between the installed React runtime and authored React components.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Provide React Type Declarations",
+          "priority": "High",
+          "description": "The system shall declare @types/react version 18.3.12 as a development dependency to make React type declarations available to frontend development and TypeScript compilation, as specified in frontend/package.json:25."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Keep React Typing Version Explicit",
+          "priority": "High",
+          "description": "The system shall pin @types/react to the explicit version 18.3.12 rather than an unbounded version range so that installed React declarations remain reproducible, as specified in frontend/package.json:25."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Support TypeScript Build Validation",
+          "priority": "High",
+          "description": "The system shall make the declared React type package available when the frontend build runs TypeScript without emitting files, supporting compile-time validation before Vite produces a build, as configured by the build script in frontend/package.json:8 and the @types/react dependency in frontend/package.json:25."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Separate Development Typings from Runtime Dependencies",
+          "priority": "Medium",
+          "description": "The system shall maintain @types/react under devDependencies so that React declaration files support development and build tooling without being designated as a production runtime dependency, as specified in frontend/package.json:20-25."
+        },
+        {
+          "id": "FR-6.5",
+          "name": "Align React Type Support with Frontend Package Management",
+          "priority": "Medium",
+          "description": "The system shall manage React type declarations within the frontend package configuration, enabling the dependency-management capability documented by Community 5 to install the declaration package alongside the frontend development toolchain, as specified in frontend/package.json:20-25."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "React type declarations are a development dependency and shall not be treated as a production runtime package."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "The React declaration package version shall remain explicitly specified as 18.3.12."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Install Frontend Development Dependencies",
+          "description": "The frontend package manager reads the devDependencies section and installs @types/react at version 18.3.12 for local development and build environments."
+        },
+        {
+          "title": "Resolve React Type Declarations",
+          "description": "When TypeScript analyzes frontend React source, it resolves the installed declarations supplied by @types/react."
+        },
+        {
+          "title": "Validate Before Build Output",
+          "description": "The build workflow runs tsc --noEmit to validate TypeScript before Vite builds the frontend artifacts, using the installed React declarations during type checking."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provision the React TypeScript declaration package as a development dependency so that TypeScript can type-check React source during frontend development and the build workflow, reducing integration errors between the installed React runtime and authored React components.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @types/react version 18.3.12 as a development dependency to make React type declarations available to frontend development and TypeScript compilation, as specified in frontend/package.json:25. | High |\n| FR-6.2 | The system shall pin @types/react to the explicit version 18.3.12 rather than an unbounded version range so that installed React declarations remain reproducible, as specified in frontend/package.json:25. | High |\n| FR-6.3 | The system shall make the declared React type package available when the frontend build runs TypeScript without emitting files, supporting compile-time validation before Vite produces a build, as configured by the build script in frontend/package.json:8 and the @types/react dependency in frontend/package.json:25. | High |\n| FR-6.4 | The system shall maintain @types/react under devDependencies so that React declaration files support development and build tooling without being designated as a production runtime dependency, as specified in frontend/package.json:20-25. | Medium |\n| FR-6.5 | The system shall manage React type declarations within the frontend package configuration, enabling the dependency-management capability documented by Community 5 to install the declaration package alongside the frontend development toolchain, as specified in frontend/package.json:20-25. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | React type declarations are a development dependency and shall not be treated as a production runtime package. |\n| BR-6.2 | The React declaration package version shall remain explicitly specified as 18.3.12. |\n\n### Process Flow\n\n1. **Install Frontend Development Dependencies**: The frontend package manager reads the devDependencies section and installs @types/react at version 18.3.12 for local development and build environments.\n2. **Resolve React Type Declarations**: When TypeScript analyzes frontend React source, it resolves the installed declarations supplied by @types/react.\n3. **Validate Before Build Output**: The build workflow runs tsc --noEmit to validate TypeScript before Vite builds the frontend artifacts, using the installed React declarations during type checking.\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_types_react",
+        "file": "frontend/package.json",
+        "line_start": 25,
+        "line_end": 25,
+        "snippet": "\"@types/react\": \"18.3.12\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_types_react_dom",
+      "title": "React DOM Type Definition Provisioning",
+      "kind": "concept",
+      "business_requirement": "The system shall provide React DOM TypeScript definitions during frontend development and build validation so that code using React DOM APIs is type-checked against the selected React DOM release before the application is packaged.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Provide React DOM Type Definitions",
+          "priority": "High",
+          "description": "The system shall declare @types/react-dom as a development dependency so that React DOM type declarations are available to frontend development and TypeScript tooling. frontend/package.json:26"
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Pin Type Definition Version",
+          "priority": "High",
+          "description": "The system shall resolve @types/react-dom at version 18.3.1 to provide a deterministic React DOM type-definition version. frontend/package.json:26"
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Align With React DOM Runtime Version",
+          "priority": "High",
+          "description": "The system shall use React DOM type definitions at version 18.3.1 alongside the react-dom runtime dependency at version 18.3.1, preventing an intentional version mismatch between the declared runtime package and its declared type package. frontend/package.json:15; frontend/package.json:26"
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Validate Types Before Packaging",
+          "priority": "Critical",
+          "description": "The system shall run TypeScript validation with tsc --noEmit before executing vite build, so frontend type errors, including React DOM typing errors, prevent completion of the build workflow. frontend/package.json:8"
+        },
+        {
+          "id": "FR-6.5",
+          "name": "Provide Complementary React Types",
+          "priority": "Medium",
+          "description": "The system shall declare @types/react at version 18.3.12 together with @types/react-dom so TypeScript tooling can resolve both React and React DOM declaration packages used by the frontend. frontend/package.json:25; frontend/package.json:26"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "React DOM type definitions are development-only tooling dependencies and are declared under devDependencies rather than dependencies. frontend/package.json:20; frontend/package.json:26"
+        },
+        {
+          "id": "BR-6.2",
+          "description": "The build workflow must complete TypeScript checking without emitting compiled TypeScript output before Vite packaging begins. frontend/package.json:8"
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Install Development Tooling",
+          "description": "The package manager resolves @types/react-dom version 18.3.1 from the declared devDependencies entry for use by local development and build tooling. frontend/package.json:26"
+        },
+        {
+          "title": "Resolve React and React DOM Declarations",
+          "description": "TypeScript tooling resolves the declared React and React DOM type packages while analyzing frontend source that uses React DOM APIs. frontend/package.json:25; frontend/package.json:26"
+        },
+        {
+          "title": "Perform TypeScript Validation",
+          "description": "The build command runs tsc --noEmit and must detect type incompatibilities before application packaging continues. frontend/package.json:8"
+        },
+        {
+          "title": "Package the Frontend",
+          "description": "After TypeScript validation succeeds, the build command runs vite build to package the frontend application. frontend/package.json:8"
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide React DOM TypeScript definitions during frontend development and build validation so that code using React DOM APIs is type-checked against the selected React DOM release before the application is packaged.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @types/react-dom as a development dependency so that React DOM type declarations are available to frontend development and TypeScript tooling. frontend/package.json:26 | High |\n| FR-6.2 | The system shall resolve @types/react-dom at version 18.3.1 to provide a deterministic React DOM type-definition version. frontend/package.json:26 | High |\n| FR-6.3 | The system shall use React DOM type definitions at version 18.3.1 alongside the react-dom runtime dependency at version 18.3.1, preventing an intentional version mismatch between the declared runtime package and its declared type package. frontend/package.json:15; frontend/package.json:26 | High |\n| FR-6.4 | The system shall run TypeScript validation with tsc --noEmit before executing vite build, so frontend type errors, including React DOM typing errors, prevent completion of the build workflow. frontend/package.json:8 | Critical |\n| FR-6.5 | The system shall declare @types/react at version 18.3.12 together with @types/react-dom so TypeScript tooling can resolve both React and React DOM declaration packages used by the frontend. frontend/package.json:25; frontend/package.json:26 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | React DOM type definitions are development-only tooling dependencies and are declared under devDependencies rather than dependencies. frontend/package.json:20; frontend/package.json:26 |\n| BR-6.2 | The build workflow must complete TypeScript checking without emitting compiled TypeScript output before Vite packaging begins. frontend/package.json:8 |\n\n### Process Flow\n\n1. **Install Development Tooling**: The package manager resolves @types/react-dom version 18.3.1 from the declared devDependencies entry for use by local development and build tooling. frontend/package.json:26\n2. **Resolve React and React DOM Declarations**: TypeScript tooling resolves the declared React and React DOM type packages while analyzing frontend source that uses React DOM APIs. frontend/package.json:25; frontend/package.json:26\n3. **Perform TypeScript Validation**: The build command runs tsc --noEmit and must detect type incompatibilities before application packaging continues. frontend/package.json:8\n4. **Package the Frontend**: After TypeScript validation succeeds, the build command runs vite build to package the frontend application. frontend/package.json:8\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_types_react_dom",
+        "file": "frontend/package.json",
+        "line_start": 26,
+        "line_end": 26,
+        "snippet": "\"@types/react-dom\": \"18.3.1\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_typescript",
+      "title": "TypeScript Compilation Tooling",
+      "kind": "concept",
+      "business_requirement": "The system shall provide a pinned TypeScript compiler as a development dependency so that frontend source validation can run consistently before the production bundle is produced, reducing the risk of type-invalid frontend changes reaching build output.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Provide TypeScript Compiler",
+          "priority": "Critical",
+          "description": "The system shall provide the TypeScript compiler as a frontend development dependency, as declared by the \"typescript\" dependency entry in frontend/package.json:28."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Pin Compiler Version",
+          "priority": "High",
+          "description": "The system shall use TypeScript version 5.7.2 rather than an unbounded version range to ensure repeatable compiler behavior, as specified in frontend/package.json:28."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Support Pre-Bundle Type Validation",
+          "priority": "High",
+          "description": "The system shall make the declared TypeScript 5.7.2 compiler available to the frontend build workflow for type validation before bundle generation, using the compiler dependency specified in frontend/package.json:28."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Keep Compiler as Development Tooling",
+          "priority": "Medium",
+          "description": "The system shall retain TypeScript as development tooling rather than a runtime application dependency, as its declaration appears in the development dependency configuration in frontend/package.json:28."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "TypeScript compiler version changes must be made explicitly by updating the pinned version declared in frontend/package.json:28."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Install Frontend Development Dependencies",
+          "description": "The frontend dependency installation process retrieves the declared TypeScript compiler version 5.7.2 as development tooling."
+        },
+        {
+          "title": "Run TypeScript Validation",
+          "description": "The frontend build workflow invokes the installed TypeScript compiler with no output emission before Vite produces the application bundle."
+        },
+        {
+          "title": "Produce Frontend Bundle",
+          "description": "After TypeScript validation completes successfully, the frontend build workflow continues to Vite bundle generation."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a pinned TypeScript compiler as a development dependency so that frontend source validation can run consistently before the production bundle is produced, reducing the risk of type-invalid frontend changes reaching build output.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall provide the TypeScript compiler as a frontend development dependency, as declared by the \"typescript\" dependency entry in frontend/package.json:28. | Critical |\n| FR-6.2 | The system shall use TypeScript version 5.7.2 rather than an unbounded version range to ensure repeatable compiler behavior, as specified in frontend/package.json:28. | High |\n| FR-6.3 | The system shall make the declared TypeScript 5.7.2 compiler available to the frontend build workflow for type validation before bundle generation, using the compiler dependency specified in frontend/package.json:28. | High |\n| FR-6.4 | The system shall retain TypeScript as development tooling rather than a runtime application dependency, as its declaration appears in the development dependency configuration in frontend/package.json:28. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | TypeScript compiler version changes must be made explicitly by updating the pinned version declared in frontend/package.json:28. |\n\n### Process Flow\n\n1. **Install Frontend Development Dependencies**: The frontend dependency installation process retrieves the declared TypeScript compiler version 5.7.2 as development tooling.\n2. **Run TypeScript Validation**: The frontend build workflow invokes the installed TypeScript compiler with no output emission before Vite produces the application bundle.\n3. **Produce Frontend Bundle**: After TypeScript validation completes successfully, the frontend build workflow continues to Vite bundle generation.\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_typescript",
+        "file": "frontend/package.json",
+        "line_start": 28,
+        "line_end": 28,
+        "snippet": "\"typescript\": \"5.7.2\","
+      }
+    },
+    {
+      "id": "frontend_package_devdependencies_vitest",
+      "title": "Frontend Unit Test Execution",
+      "kind": "concept",
+      "business_requirement": "The system shall provide a repeatable frontend unit-test execution capability through Vitest so that frontend behavior can be verified independently of end-to-end browser testing. The frontend package shall declare Vitest as a development dependency and shall expose a test command that runs the configured Vitest test suite.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Provide a unit-test command",
+          "priority": "High",
+          "description": "The system shall provide a `test` package script that executes `vitest run` to run the frontend unit-test suite in non-interactive mode, as declared in frontend/package.json:9."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Declare the Vitest test runner",
+          "priority": "Critical",
+          "description": "The system shall declare `vitest` version `2.1.8` as a frontend development dependency so that the `test` script has an available test runner, as declared in frontend/package.json:29."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Keep unit testing separate from end-to-end testing",
+          "priority": "High",
+          "description": "The system shall execute unit tests through the `test` script using Vitest and shall retain browser-based end-to-end testing as the separate `test:e2e` script, as declared in frontend/package.json:9-10."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Support frontend component test utilities",
+          "priority": "Medium",
+          "description": "The system shall make React testing utilities available to frontend unit tests through the declared `@testing-library/react` development dependency, as declared in frontend/package.json:23."
+        },
+        {
+          "id": "FR-6.5",
+          "name": "Support browser-like unit-test execution",
+          "priority": "Medium",
+          "description": "The system shall make the `jsdom` development dependency available for frontend tests that require a browser-like DOM environment, as declared in frontend/package.json:26."
+        },
+        {
+          "id": "FR-6.6",
+          "name": "Support DOM assertion extensions",
+          "priority": "Low",
+          "description": "The system shall make `@testing-library/jest-dom` available as a development dependency for frontend test assertions, as declared in frontend/package.json:22."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "Frontend unit tests shall be invoked through `vitest run`, which completes the configured test run rather than starting an interactive test process."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "Browser-based end-to-end tests shall remain distinct from the Vitest unit-test workflow."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Install test tooling",
+          "description": "The frontend package installation resolves Vitest version 2.1.8 from the development dependencies declared in frontend/package.json:29."
+        },
+        {
+          "title": "Invoke the unit-test script",
+          "description": "A caller starts frontend unit testing by invoking the `test` package script declared in frontend/package.json:9."
+        },
+        {
+          "title": "Execute the Vitest run",
+          "description": "The package script runs `vitest run`, causing Vitest to execute the configured frontend unit-test suite and complete the run, as declared in frontend/package.json:9."
+        },
+        {
+          "title": "Use frontend test support libraries",
+          "description": "Tests may use the declared React testing utilities, DOM assertion extensions, user-event utilities, and jsdom environment dependencies in frontend/package.json:22-26."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a repeatable frontend unit-test execution capability through Vitest so that frontend behavior can be verified independently of end-to-end browser testing. The frontend package shall declare Vitest as a development dependency and shall expose a test command that runs the configured Vitest test suite.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall provide a `test` package script that executes `vitest run` to run the frontend unit-test suite in non-interactive mode, as declared in frontend/package.json:9. | High |\n| FR-6.2 | The system shall declare `vitest` version `2.1.8` as a frontend development dependency so that the `test` script has an available test runner, as declared in frontend/package.json:29. | Critical |\n| FR-6.3 | The system shall execute unit tests through the `test` script using Vitest and shall retain browser-based end-to-end testing as the separate `test:e2e` script, as declared in frontend/package.json:9-10. | High |\n| FR-6.4 | The system shall make React testing utilities available to frontend unit tests through the declared `@testing-library/react` development dependency, as declared in frontend/package.json:23. | Medium |\n| FR-6.5 | The system shall make the `jsdom` development dependency available for frontend tests that require a browser-like DOM environment, as declared in frontend/package.json:26. | Medium |\n| FR-6.6 | The system shall make `@testing-library/jest-dom` available as a development dependency for frontend test assertions, as declared in frontend/package.json:22. | Low |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Frontend unit tests shall be invoked through `vitest run`, which completes the configured test run rather than starting an interactive test process. |\n| BR-6.2 | Browser-based end-to-end tests shall remain distinct from the Vitest unit-test workflow. |\n\n### Process Flow\n\n1. **Install test tooling**: The frontend package installation resolves Vitest version 2.1.8 from the development dependencies declared in frontend/package.json:29.\n2. **Invoke the unit-test script**: A caller starts frontend unit testing by invoking the `test` package script declared in frontend/package.json:9.\n3. **Execute the Vitest run**: The package script runs `vitest run`, causing Vitest to execute the configured frontend unit-test suite and complete the run, as declared in frontend/package.json:9.\n4. **Use frontend test support libraries**: Tests may use the declared React testing utilities, DOM assertion extensions, user-event utilities, and jsdom environment dependencies in frontend/package.json:22-26.\n",
+      "point_of_truth": {
+        "node_id": "frontend_package_devdependencies_vitest",
+        "file": "frontend/package.json",
+        "line_start": 29,
+        "line_end": 29,
+        "snippet": "\"vitest\": \"2.1.8\""
+      }
+    },
+    {
+      "id": "jsdom",
+      "title": "DOM Runtime Dependency Resolution",
+      "kind": "concept",
+      "business_requirement": "The system shall provide a reproducible browser-like DOM environment for frontend development and automated test dependencies by declaring jsdom as a version-pinned development dependency. This enables the frontend toolchain to resolve the same DOM runtime package during dependency installation without making the package a production runtime dependency.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare DOM Runtime Dependency",
+          "priority": "High",
+          "description": "The system shall declare jsdom as a frontend development dependency so development and test environments can resolve a browser-like DOM runtime. frontend/package.json:27"
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Pin jsdom Release",
+          "priority": "High",
+          "description": "The system shall resolve jsdom version 25.0.1 exactly, ensuring that dependency installation uses the declared DOM runtime release rather than an unspecified version range. frontend/package.json:27"
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Keep jsdom Outside Production Dependencies",
+          "priority": "Medium",
+          "description": "The system shall keep jsdom in the devDependencies declaration rather than the production dependencies declaration, so the DOM runtime is supplied for frontend development and testing workflows only. frontend/package.json:27"
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Resolve DOM Runtime During Toolchain Installation",
+          "priority": "High",
+          "description": "The system shall install the declared jsdom package when frontend development dependencies are installed, allowing test tooling to access the pinned DOM runtime package. frontend/package.json:27"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "The jsdom dependency version shall remain explicitly pinned to 25.0.1 unless the frontend dependency manifest is intentionally updated."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "The DOM runtime package shall remain a development dependency and shall not be treated as an application production dependency."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Read Frontend Dependency Manifest",
+          "description": "The frontend package manager reads the development dependency declarations from the frontend package manifest."
+        },
+        {
+          "title": "Resolve Pinned jsdom Package",
+          "description": "The package manager resolves the jsdom package using the explicitly declared 25.0.1 version."
+        },
+        {
+          "title": "Install Development DOM Runtime",
+          "description": "The resolved jsdom package is installed with the frontend development dependencies for use by applicable development and test tooling."
+        },
+        {
+          "title": "Run Tooling With Available DOM Environment",
+          "description": "Frontend tooling that requires a browser-like DOM environment can load the installed jsdom runtime during its execution."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a reproducible browser-like DOM environment for frontend development and automated test dependencies by declaring jsdom as a version-pinned development dependency. This enables the frontend toolchain to resolve the same DOM runtime package during dependency installation without making the package a production runtime dependency.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare jsdom as a frontend development dependency so development and test environments can resolve a browser-like DOM runtime. frontend/package.json:27 | High |\n| FR-6.2 | The system shall resolve jsdom version 25.0.1 exactly, ensuring that dependency installation uses the declared DOM runtime release rather than an unspecified version range. frontend/package.json:27 | High |\n| FR-6.3 | The system shall keep jsdom in the devDependencies declaration rather than the production dependencies declaration, so the DOM runtime is supplied for frontend development and testing workflows only. frontend/package.json:27 | Medium |\n| FR-6.4 | The system shall install the declared jsdom package when frontend development dependencies are installed, allowing test tooling to access the pinned DOM runtime package. frontend/package.json:27 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | The jsdom dependency version shall remain explicitly pinned to 25.0.1 unless the frontend dependency manifest is intentionally updated. |\n| BR-6.2 | The DOM runtime package shall remain a development dependency and shall not be treated as an application production dependency. |\n\n### Process Flow\n\n1. **Read Frontend Dependency Manifest**: The frontend package manager reads the development dependency declarations from the frontend package manifest.\n2. **Resolve Pinned jsdom Package**: The package manager resolves the jsdom package using the explicitly declared 25.0.1 version.\n3. **Install Development DOM Runtime**: The resolved jsdom package is installed with the frontend development dependencies for use by applicable development and test tooling.\n4. **Run Tooling With Available DOM Environment**: Frontend tooling that requires a browser-like DOM environment can load the installed jsdom runtime during its execution.\n",
+      "point_of_truth": {
+        "node_id": "jsdom",
+        "file": "frontend/package.json",
+        "line_start": 27,
+        "line_end": 27,
+        "snippet": "\"jsdom\": \"25.0.1\","
+      }
+    },
+    {
+      "id": "playwright_test",
+      "title": "Browser Test Framework Dependency Resolution",
+      "kind": "concept",
+      "business_requirement": "The system shall provide a reproducible browser end-to-end testing capability by declaring the Playwright test framework as a development dependency and invoking its locally installed CLI for test execution and Chromium installation. This ensures browser tests use the project-pinned framework version rather than an unspecified globally installed tool (frontend/package.json:10-11, frontend/package.json:21).",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Pin Playwright Test Framework Version",
+          "priority": "Critical",
+          "description": "The system shall declare @playwright/test version 1.49.1 as a development dependency so browser test tooling resolves to the project-approved version (frontend/package.json:21)."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Execute End-to-End Test Command",
+          "priority": "Critical",
+          "description": "The system shall provide a test:e2e script that invokes the locally installed @playwright/test CLI with the test command to execute browser end-to-end tests (frontend/package.json:10)."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Install Chromium Test Browser",
+          "priority": "High",
+          "description": "The system shall provide an install:e2e-browser script that invokes the locally installed @playwright/test CLI to install Chromium for browser test execution (frontend/package.json:11)."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Resolve Local Test Tooling",
+          "priority": "High",
+          "description": "The system shall execute browser-test commands through node_modules/@playwright/test/cli.js rather than relying on a globally resolved Playwright executable (frontend/package.json:10-11)."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "Browser end-to-end testing shall use the Playwright test framework version declared in the project development dependencies."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "The supported browser installation workflow shall install Chromium through the provided project script."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Resolve Browser Test Dependency",
+          "description": "The package installation process resolves @playwright/test version 1.49.1 from the development dependency declaration (frontend/package.json:21)."
+        },
+        {
+          "title": "Install Chromium",
+          "description": "A user runs install:e2e-browser, and Node executes the local Playwright CLI with the install chromium command (frontend/package.json:11)."
+        },
+        {
+          "title": "Run Browser Tests",
+          "description": "A user runs test:e2e, and Node executes the local Playwright CLI with the test command to run browser end-to-end tests (frontend/package.json:10)."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a reproducible browser end-to-end testing capability by declaring the Playwright test framework as a development dependency and invoking its locally installed CLI for test execution and Chromium installation. This ensures browser tests use the project-pinned framework version rather than an unspecified globally installed tool (frontend/package.json:10-11, frontend/package.json:21).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @playwright/test version 1.49.1 as a development dependency so browser test tooling resolves to the project-approved version (frontend/package.json:21). | Critical |\n| FR-6.2 | The system shall provide a test:e2e script that invokes the locally installed @playwright/test CLI with the test command to execute browser end-to-end tests (frontend/package.json:10). | Critical |\n| FR-6.3 | The system shall provide an install:e2e-browser script that invokes the locally installed @playwright/test CLI to install Chromium for browser test execution (frontend/package.json:11). | High |\n| FR-6.4 | The system shall execute browser-test commands through node_modules/@playwright/test/cli.js rather than relying on a globally resolved Playwright executable (frontend/package.json:10-11). | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Browser end-to-end testing shall use the Playwright test framework version declared in the project development dependencies. |\n| BR-6.2 | The supported browser installation workflow shall install Chromium through the provided project script. |\n\n### Process Flow\n\n1. **Resolve Browser Test Dependency**: The package installation process resolves @playwright/test version 1.49.1 from the development dependency declaration (frontend/package.json:21).\n2. **Install Chromium**: A user runs install:e2e-browser, and Node executes the local Playwright CLI with the install chromium command (frontend/package.json:11).\n3. **Run Browser Tests**: A user runs test:e2e, and Node executes the local Playwright CLI with the test command to run browser end-to-end tests (frontend/package.json:10).\n",
+      "point_of_truth": {
+        "node_id": "playwright_test",
+        "file": "frontend/package.json",
+        "line_start": 21,
+        "line_end": 21,
+        "snippet": "\"@playwright/test\": \"1.49.1\","
+      }
+    },
+    {
+      "id": "testing_library_jest_dom",
+      "title": "DOM Matcher Dependency Resolution",
+      "kind": "concept",
+      "business_requirement": "The system shall declare and resolve @testing-library/jest-dom for the frontend development and test environment so that DOM-specific matcher capabilities are available to supported test tooling without making the package a production runtime dependency. The declared dependency version shall remain explicit to provide reproducible installation behavior and compatible test-environment setup.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare DOM Matcher Package",
+          "priority": "High",
+          "description": "The system shall declare @testing-library/jest-dom as a frontend development dependency at version 6.6.3 so that development and test installations can resolve the DOM matcher package. frontend/package.json:22"
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Use an Exact Dependency Version",
+          "priority": "High",
+          "description": "The system shall request @testing-library/jest-dom using the exact version string 6.6.3, without a version range prefix, to make the intended package version explicit during dependency resolution. frontend/package.json:22"
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Restrict Package to Development Tooling",
+          "priority": "Medium",
+          "description": "The system shall keep @testing-library/jest-dom in devDependencies so that DOM matcher support is provisioned for development and testing rather than declared as a production application dependency. frontend/package.json:22"
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Provide DOM Matcher Resolution for Tests",
+          "priority": "High",
+          "description": "The system shall make the declared @testing-library/jest-dom package resolvable by the frontend test environment after development dependencies are installed, using the manifest declaration for version 6.6.3. frontend/package.json:22"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "@testing-library/jest-dom shall be maintained as a development dependency at the declared version 6.6.3."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Read Frontend Dependency Manifest",
+          "description": "The package manager reads the frontend manifest and identifies @testing-library/jest-dom in the development dependency declarations."
+        },
+        {
+          "title": "Resolve Declared Matcher Version",
+          "description": "The package manager resolves the explicitly declared @testing-library/jest-dom version 6.6.3 during development dependency installation."
+        },
+        {
+          "title": "Install Test Environment Dependencies",
+          "description": "The resolved package is installed with the frontend development and test tooling rather than as a production application dependency."
+        },
+        {
+          "title": "Enable Test-Time Matcher Availability",
+          "description": "The frontend test environment can resolve the installed DOM matcher package when its test configuration or test code requires it."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall declare and resolve @testing-library/jest-dom for the frontend development and test environment so that DOM-specific matcher capabilities are available to supported test tooling without making the package a production runtime dependency. The declared dependency version shall remain explicit to provide reproducible installation behavior and compatible test-environment setup.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/jest-dom as a frontend development dependency at version 6.6.3 so that development and test installations can resolve the DOM matcher package. frontend/package.json:22 | High |\n| FR-6.2 | The system shall request @testing-library/jest-dom using the exact version string 6.6.3, without a version range prefix, to make the intended package version explicit during dependency resolution. frontend/package.json:22 | High |\n| FR-6.3 | The system shall keep @testing-library/jest-dom in devDependencies so that DOM matcher support is provisioned for development and testing rather than declared as a production application dependency. frontend/package.json:22 | Medium |\n| FR-6.4 | The system shall make the declared @testing-library/jest-dom package resolvable by the frontend test environment after development dependencies are installed, using the manifest declaration for version 6.6.3. frontend/package.json:22 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | @testing-library/jest-dom shall be maintained as a development dependency at the declared version 6.6.3. |\n\n### Process Flow\n\n1. **Read Frontend Dependency Manifest**: The package manager reads the frontend manifest and identifies @testing-library/jest-dom in the development dependency declarations.\n2. **Resolve Declared Matcher Version**: The package manager resolves the explicitly declared @testing-library/jest-dom version 6.6.3 during development dependency installation.\n3. **Install Test Environment Dependencies**: The resolved package is installed with the frontend development and test tooling rather than as a production application dependency.\n4. **Enable Test-Time Matcher Availability**: The frontend test environment can resolve the installed DOM matcher package when its test configuration or test code requires it.\n",
+      "point_of_truth": {
+        "node_id": "testing_library_jest_dom",
+        "file": "frontend/package.json",
+        "line_start": 22,
+        "line_end": 22,
+        "snippet": "\"@testing-library/jest-dom\": \"6.6.3\","
+      }
+    },
+    {
+      "id": "testing_library_react",
+      "title": "React Testing Dependency Resolution",
+      "kind": "concept",
+      "business_requirement": "The system shall provide the @testing-library/react development dependency at the declared version so that frontend tests can use React-focused testing utilities during the Vitest test workflow without making those utilities part of the production dependency set. This ensures that test tooling is installed and resolved consistently from frontend/package.json:23.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare React Testing Library",
+          "priority": "High",
+          "description": "The system shall declare @testing-library/react as a development dependency so that React testing utilities are available to frontend test execution, as specified in frontend/package.json:23."
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Resolve the Declared Version",
+          "priority": "High",
+          "description": "The system shall resolve @testing-library/react version 16.1.0 for development and test environments, as pinned in frontend/package.json:23."
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Keep Test Utilities Out of Runtime Dependencies",
+          "priority": "Medium",
+          "description": "The system shall retain @testing-library/react in devDependencies rather than dependencies so that the React testing utility is scoped to development and test installation contexts, as shown in frontend/package.json:19-23."
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Support Vitest Test Execution",
+          "priority": "High",
+          "description": "The system shall make the declared React testing dependency available when the frontend test command runs Vitest through the test script, as defined in frontend/package.json:8 and declared in frontend/package.json:23."
+        },
+        {
+          "id": "FR-6.5",
+          "name": "Provide Supporting Test Dependencies",
+          "priority": "Medium",
+          "description": "The system shall resolve the React testing dependency alongside the declared Jest DOM matchers and user-event utilities to support the configured frontend testing toolset, as listed in frontend/package.json:21-24."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "@testing-library/react shall be maintained as a development dependency at version 16.1.0, as declared in frontend/package.json:23."
+        },
+        {
+          "id": "BR-6.2",
+          "description": "Frontend tests shall be executed through the Vitest run command configured in frontend/package.json:8."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Read Development Dependencies",
+          "description": "The package manager reads the devDependencies section and identifies @testing-library/react as a required development and test package in frontend/package.json:19-23."
+        },
+        {
+          "title": "Resolve React Testing Library",
+          "description": "The package manager resolves @testing-library/react at the declared 16.1.0 version from frontend/package.json:23."
+        },
+        {
+          "title": "Install Supporting Test Tooling",
+          "description": "The development environment installs the declared React testing utility together with Jest DOM, user-event, jsdom, and Vitest entries listed in frontend/package.json:21-28."
+        },
+        {
+          "title": "Run Frontend Tests",
+          "description": "The test workflow invokes vitest run through the configured test script in frontend/package.json:8, with the resolved development test dependencies available to the test environment."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide the @testing-library/react development dependency at the declared version so that frontend tests can use React-focused testing utilities during the Vitest test workflow without making those utilities part of the production dependency set. This ensures that test tooling is installed and resolved consistently from frontend/package.json:23.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/react as a development dependency so that React testing utilities are available to frontend test execution, as specified in frontend/package.json:23. | High |\n| FR-6.2 | The system shall resolve @testing-library/react version 16.1.0 for development and test environments, as pinned in frontend/package.json:23. | High |\n| FR-6.3 | The system shall retain @testing-library/react in devDependencies rather than dependencies so that the React testing utility is scoped to development and test installation contexts, as shown in frontend/package.json:19-23. | Medium |\n| FR-6.4 | The system shall make the declared React testing dependency available when the frontend test command runs Vitest through the test script, as defined in frontend/package.json:8 and declared in frontend/package.json:23. | High |\n| FR-6.5 | The system shall resolve the React testing dependency alongside the declared Jest DOM matchers and user-event utilities to support the configured frontend testing toolset, as listed in frontend/package.json:21-24. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | @testing-library/react shall be maintained as a development dependency at version 16.1.0, as declared in frontend/package.json:23. |\n| BR-6.2 | Frontend tests shall be executed through the Vitest run command configured in frontend/package.json:8. |\n\n### Process Flow\n\n1. **Read Development Dependencies**: The package manager reads the devDependencies section and identifies @testing-library/react as a required development and test package in frontend/package.json:19-23.\n2. **Resolve React Testing Library**: The package manager resolves @testing-library/react at the declared 16.1.0 version from frontend/package.json:23.\n3. **Install Supporting Test Tooling**: The development environment installs the declared React testing utility together with Jest DOM, user-event, jsdom, and Vitest entries listed in frontend/package.json:21-28.\n4. **Run Frontend Tests**: The test workflow invokes vitest run through the configured test script in frontend/package.json:8, with the resolved development test dependencies available to the test environment.\n",
+      "point_of_truth": {
+        "node_id": "testing_library_react",
+        "file": "frontend/package.json",
+        "line_start": 23,
+        "line_end": 23,
+        "snippet": "\"@testing-library/react\": \"16.1.0\","
+      }
+    },
+    {
+      "id": "testing_library_user_event",
+      "title": "User Interaction Testing Dependency Resolution",
+      "kind": "concept",
+      "business_requirement": "The system shall provide the @testing-library/user-event package as a development dependency so that frontend tests can simulate user interactions without adding this testing capability to the production dependency set. This enables interaction-focused test implementation within the Vitest test workflow while keeping the application runtime dependency set limited to runtime packages.",
+      "functional_requirements": [
+        {
+          "id": "FR-6.1",
+          "name": "Declare User Interaction Testing Library",
+          "priority": "High",
+          "description": "The system shall declare @testing-library/user-event in the frontend development dependency manifest so development tooling can resolve the user interaction testing library during dependency installation. frontend/package.json:24"
+        },
+        {
+          "id": "FR-6.2",
+          "name": "Pin User Event Library Version",
+          "priority": "High",
+          "description": "The system shall resolve @testing-library/user-event at version 14.5.2 to provide a defined version baseline for user interaction test behavior. frontend/package.json:24"
+        },
+        {
+          "id": "FR-6.3",
+          "name": "Restrict Library to Development Dependencies",
+          "priority": "Medium",
+          "description": "The system shall classify @testing-library/user-event as a development dependency rather than a production dependency so user interaction test tooling is not required by the application runtime dependency set. frontend/package.json:20, frontend/package.json:24"
+        },
+        {
+          "id": "FR-6.4",
+          "name": "Support Interaction Tests in the Test Workflow",
+          "priority": "High",
+          "description": "The system shall make the declared user interaction testing library available to tests executed through the Vitest run command, allowing the test workflow to use development-resolved testing dependencies. frontend/package.json:9, frontend/package.json:24"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-6.1",
+          "description": "The @testing-library/user-event package shall remain a development dependency because the manifest places it under devDependencies rather than dependencies. frontend/package.json:20, frontend/package.json:24"
+        },
+        {
+          "id": "BR-6.2",
+          "description": "The user interaction testing dependency shall use the declared 14.5.2 version baseline unless the frontend dependency manifest is intentionally updated. frontend/package.json:24"
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Resolve Development Test Dependencies",
+          "description": "During frontend dependency installation, the package manager resolves the development dependency declaration for @testing-library/user-event version 14.5.2. frontend/package.json:24"
+        },
+        {
+          "title": "Invoke the Test Runner",
+          "description": "A test execution invokes Vitest through the configured test script, which runs the frontend test suite using installed development tooling. frontend/package.json:9"
+        },
+        {
+          "title": "Use User Interaction Test Support",
+          "description": "Frontend tests may load the resolved @testing-library/user-event development package to model user-driven interactions as part of test execution. frontend/package.json:24"
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide the @testing-library/user-event package as a development dependency so that frontend tests can simulate user interactions without adding this testing capability to the production dependency set. This enables interaction-focused test implementation within the Vitest test workflow while keeping the application runtime dependency set limited to runtime packages.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/user-event in the frontend development dependency manifest so development tooling can resolve the user interaction testing library during dependency installation. frontend/package.json:24 | High |\n| FR-6.2 | The system shall resolve @testing-library/user-event at version 14.5.2 to provide a defined version baseline for user interaction test behavior. frontend/package.json:24 | High |\n| FR-6.3 | The system shall classify @testing-library/user-event as a development dependency rather than a production dependency so user interaction test tooling is not required by the application runtime dependency set. frontend/package.json:20, frontend/package.json:24 | Medium |\n| FR-6.4 | The system shall make the declared user interaction testing library available to tests executed through the Vitest run command, allowing the test workflow to use development-resolved testing dependencies. frontend/package.json:9, frontend/package.json:24 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | The @testing-library/user-event package shall remain a development dependency because the manifest places it under devDependencies rather than dependencies. frontend/package.json:20, frontend/package.json:24 |\n| BR-6.2 | The user interaction testing dependency shall use the declared 14.5.2 version baseline unless the frontend dependency manifest is intentionally updated. frontend/package.json:24 |\n\n### Process Flow\n\n1. **Resolve Development Test Dependencies**: During frontend dependency installation, the package manager resolves the development dependency declaration for @testing-library/user-event version 14.5.2. frontend/package.json:24\n2. **Invoke the Test Runner**: A test execution invokes Vitest through the configured test script, which runs the frontend test suite using installed development tooling. frontend/package.json:9\n3. **Use User Interaction Test Support**: Frontend tests may load the resolved @testing-library/user-event development package to model user-driven interactions as part of test execution. frontend/package.json:24\n",
+      "point_of_truth": {
+        "node_id": "testing_library_user_event",
+        "file": "frontend/package.json",
+        "line_start": 24,
+        "line_end": 24,
+        "snippet": "\"@testing-library/user-event\": \"14.5.2\","
+      }
+    }
+  ],
+  "related": [
+    {
+      "topic_id": "topic_5",
+      "title": "Community 5",
+      "relation": "contains",
+      "source_node_id": "frontend_package",
+      "target_node_id": "frontend_package_devdependencies",
+      "file": "frontend/package.json",
+      "line_start": 20
+    }
+  ],
+  "markdown": "# Community 6\n\n## Contents\n\n- [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration)\n- [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution)\n- [3. Browser Automation Test Execution](#3-browser-automation-test-execution)\n- [4. DOM Assertion Support for Component Tests](#4-dom-assertion-support-for-component-tests)\n- [5. React Component Rendering and Verification](#5-react-component-rendering-and-verification)\n- [6. Simulated User Interaction Testing](#6-simulated-user-interaction-testing)\n- [7. React Type Definition Provisioning](#7-react-type-definition-provisioning)\n- [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning)\n- [9. TypeScript Compilation Tooling](#9-typescript-compilation-tooling)\n- [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution)\n- [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution)\n- [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution)\n- [13. DOM Matcher Dependency Resolution](#13-dom-matcher-dependency-resolution)\n- [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution)\n- [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution)\n- [Related topics](#related-topics)\n- [Slice relationships](#slice-relationships)\n- [Area flow](#area-flow)\n- [Appendix A — Requirement ID index](#appendix-a-requirement-id-index)\n- [Appendix B — Source citations](#appendix-b-source-citations)\n\nThis topic defines the frontend development and testing toolchain declared in `frontend/package.json:20`. It covers browser automation, component testing, DOM assertions, user-interaction simulation, TypeScript compilation, React type definitions, and the DOM environment needed to execute frontend tests. The declarations support the frontend package described by Community 5.\n\n### Slice relationships\n\n```mermaid\nflowchart TD\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_jsdom[\"jsdom\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_playwright_test[\"@playwright/test\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_testing_library_jest_dom[\"@testing-library/jest-dom\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_testing_library_react[\"@testing-library/react\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_testing_library_user_event[\"@testing-library/user-event\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_types_react[\"@types/react\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_types_react_dom[\"@types/react-dom\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_typescript[\"typescript\"]\n  frontend_package_devdependencies[\"devDependencies\"] -->|contains| frontend_package_devdependencies_vitest[\"vitest\"]\n  frontend_package_devdependencies_playwright_test[\"@playwright/test\"] -->|imports| playwright_test[\"@playwright/test\"]\n  frontend_package_devdependencies_testing_library_jest_dom[\"@testing-library/jest-dom\"] -->|imports| testing_library_jest_dom[\"@testing-library/jest-dom\"]\n  frontend_package_devdependencies_testing_library_react[\"@testing-library/react\"] -->|imports| testing_library_react[\"@testing-library/react\"]\n  frontend_package_devdependencies_testing_library_user_event[\"@testing-library/user-event\"] -->|imports| testing_library_user_event[\"@testing-library/user-event\"]\n  frontend_package_devdependencies_types_react[\"@types/react\"] -->|imports| types_react[\"types_react\"]\n  frontend_package_devdependencies_types_react_dom[\"@types/react-dom\"] -->|imports| types_react_dom[\"types_react_dom\"]\n  frontend_package_devdependencies_jsdom[\"jsdom\"] -->|imports| jsdom[\"jsdom\"]\n  frontend_package_devdependencies_typescript[\"typescript\"] -->|imports| typescript[\"typescript\"]\n  frontend_package_devdependencies_vitest[\"vitest\"] -->|imports| vitest[\"vitest\"]\n```\n\n### Area flow\n\n```mermaid\nflowchart TD\n  frontend_package_devdependencies --> frontend_package_devdependencies_playwright_test\n  frontend_package_devdependencies --> frontend_package_devdependencies_testing_library_react\n  frontend_package_devdependencies --> frontend_package_devdependencies_testing_library_jest_dom\n  frontend_package_devdependencies --> frontend_package_devdependencies_testing_library_user_event\n  frontend_package_devdependencies --> frontend_package_devdependencies_jsdom\n  frontend_package_devdependencies --> frontend_package_devdependencies_typescript\n  frontend_package_devdependencies --> frontend_package_devdependencies_vitest\n  frontend_package_devdependencies_playwright_test --> playwright_test\n  frontend_package_devdependencies_testing_library_react --> testing_library_react\n  frontend_package_devdependencies_testing_library_jest_dom --> testing_library_jest_dom\n  frontend_package_devdependencies_testing_library_user_event --> testing_library_user_event\n  frontend_package_devdependencies_jsdom --> jsdom\n```\n\n## 1. Frontend Development and Test Toolchain Declaration\n\n### Business Requirement\n\nThe system shall declare a version-pinned frontend development and test toolchain so that developers and automated pipelines can type-check, unit-test, browser-test, and install the required Chromium browser consistently before delivering frontend changes. The declaration shall provide the testing libraries, DOM environment, TypeScript compiler, unit-test runner, and browser-test runner required by the frontend package.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @playwright/test version 1.49.1 as a development dependency to provide the browser-test runner used by the frontend test workflow. Cite frontend/package.json:21. | High |\n| FR-6.2 | The system shall declare vitest version 2.1.8 as a development dependency so that the test command can execute frontend unit tests. Cite frontend/package.json:29. | High |\n| FR-6.3 | The system shall declare jsdom version 25.0.1 as a development dependency to provide a DOM-compatible environment for frontend tests. Cite frontend/package.json:27. | High |\n| FR-6.4 | The system shall declare @testing-library/react version 16.1.0 and @testing-library/user-event version 14.5.2 as development dependencies so that tests can render React components and exercise user interactions. Cite frontend/package.json:23 and frontend/package.json:24. | High |\n| FR-6.5 | The system shall declare typescript version 5.7.2 together with @types/react version 18.3.12 and @types/react-dom version 18.3.1 as development dependencies to support frontend type checking. Cite frontend/package.json:25, frontend/package.json:26, and frontend/package.json:28. | Critical |\n| FR-6.6 | The system shall declare @testing-library/jest-dom version 6.6.3 as a development dependency to provide DOM-focused assertions for frontend tests. Cite frontend/package.json:22. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Development and test tool versions shall be explicitly pinned in the frontend package declaration rather than left unspecified. |\n| BR-6.2 | Browser testing shall use the Chromium installation workflow associated with the declared Playwright test package. |\n\n### Process Flow\n\n1. **Resolve development tooling**: Package installation resolves the version-pinned development dependencies, including the TypeScript compiler, Vitest, jsdom, React testing libraries, and Playwright.\n2. **Run type and unit checks**: The frontend build workflow invokes TypeScript without emitting output, and the test workflow runs Vitest against the declared unit-test tooling. Cite frontend/package.json:8 and frontend/package.json:9.\n3. **Install browser test runtime**: Before browser tests run, the browser installation workflow invokes the Playwright command-line interface to install Chromium. Cite frontend/package.json:11.\n4. **Execute browser tests**: The end-to-end test workflow invokes the Playwright command-line interface using the declared @playwright/test dependency. Cite frontend/package.json:10 and frontend/package.json:21.\n\n## 2. DOM Environment for Frontend Test Execution\n\n### Business Requirement\n\nThe system shall provide a version-pinned DOM implementation as a development-only dependency so that frontend tests can execute browser-like DOM interactions without making the DOM environment part of the production runtime package. This supports the frontend test workflow executed by Vitest while keeping test infrastructure scoped to development.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare jsdom version 25.0.1 as the DOM environment dependency for frontend test execution in frontend/package.json:27. | High |\n| FR-6.2 | The system shall place jsdom in devDependencies so that the DOM test environment is installed for development and test workflows rather than declared as a production dependency, as shown in frontend/package.json:20 and frontend/package.json:27. | High |\n| FR-6.3 | The system shall provide the test command \"vitest run\" for non-interactive frontend test execution, enabling the installed DOM environment to be used by the frontend test workflow as defined in frontend/package.json:9. | High |\n| FR-6.4 | The system shall retain React Testing Library as development tooling alongside jsdom so that frontend tests can exercise React user-interface behavior against an available DOM implementation, as declared in frontend/package.json:23 and frontend/package.json:27. | Medium |\n| FR-6.5 | The system shall retain jest-dom as development tooling alongside jsdom so that frontend tests can use DOM-oriented assertions during the Vitest test workflow, as declared in frontend/package.json:22, frontend/package.json:27, and frontend/package.json:9. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | jsdom shall remain a development dependency and shall not be moved into the production dependencies list. |\n| BR-6.2 | The DOM environment version shall be pinned to 25.0.1 unless the package manifest is intentionally updated. |\n\n### Process Flow\n\n1. **Install Frontend Development Dependencies**: The frontend package installation resolves the jsdom development dependency at version 25.0.1 from frontend/package.json:27.\n2. **Invoke the Frontend Test Workflow**: A developer or automation process runs the configured \"test\" script, which invokes \"vitest run\" as defined in frontend/package.json:9.\n3. **Execute DOM-Oriented Tests**: The test tooling has jsdom, React Testing Library, and jest-dom available as declared development dependencies in frontend/package.json:22, frontend/package.json:23, and frontend/package.json:27.\n\n## 3. Browser Automation Test Execution\n\n### Business Requirement\n\nThe system shall provide a repeatable browser automation test capability through the @playwright/test development dependency so that end-to-end behavior can be executed separately from the standard Vitest test command. The capability shall provide an explicit Chromium browser installation command before browser-based tests are run, ensuring that required browser tooling is available for the configured test runner.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @playwright/test version 1.49.1 as a development dependency to provide the browser automation test runner. frontend/package.json:21 | Critical |\n| FR-6.2 | The system shall expose a test:e2e script that executes the Playwright test CLI with the test command. frontend/package.json:10 | Critical |\n| FR-6.3 | The system shall expose an install:e2e-browser script that invokes the Playwright test CLI to install Chromium before browser automation tests require that browser. frontend/package.json:11 | High |\n| FR-6.4 | The system shall maintain browser automation execution as the test:e2e script and shall maintain the standard test script as vitest run, allowing end-to-end tests to be invoked independently from the unit test suite. frontend/package.json:9; frontend/package.json:10 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Browser automation tests require the Playwright-provisioned Chromium installation command to be available when Chromium is not already installed. |\n| BR-6.2 | The browser automation runner version shall remain pinned to @playwright/test 1.49.1 as declared by the development dependency. |\n\n### Process Flow\n\n1. **Install Browser Runtime**: A developer or automation environment invokes install:e2e-browser, which runs the Playwright CLI install chromium command to provision Chromium for browser tests. frontend/package.json:11\n2. **Invoke End-to-End Testing**: The test:e2e script invokes node with the installed @playwright/test CLI and passes the test command to start browser automation test execution. frontend/package.json:10\n3. **Execute Tests Independently**: Browser automation tests run through test:e2e, while the standard test command continues to run vitest run, preserving separate invocation paths for end-to-end and unit testing. frontend/package.json:9; frontend/package.json:10\n\n## 4. DOM Assertion Support for Component Tests\n\n### Business Requirement\n\nThe system shall provide the @testing-library/jest-dom development dependency so that frontend component tests can use DOM-oriented assertion support during test execution without adding this test-only library to the production dependency set. The declared dependency version shall remain reproducible for development and test environments as specified in frontend/package.json:22.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/jest-dom as a frontend development dependency to make DOM assertion support available to component-test tooling, as specified in frontend/package.json:22. | High |\n| FR-6.2 | The system shall resolve @testing-library/jest-dom at version 6.6.3 to provide a reproducible declared assertion-library version across development and test installations, as specified in frontend/package.json:22. | High |\n| FR-6.3 | The system shall keep @testing-library/jest-dom in the devDependencies manifest section rather than the production dependencies section, because the package manifest classifies the library as development tooling in frontend/package.json:22. | Medium |\n| FR-6.4 | The system shall make the declared DOM assertion library available to the frontend test environment when the test suite is invoked through the Vitest run command defined in frontend/package.json:9 and the library declaration in frontend/package.json:22. | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | The frontend test assertion library version shall be declared as 6.6.3 for @testing-library/jest-dom, as specified in frontend/package.json:22. |\n\n### Process Flow\n\n1. **Read Development Dependency Manifest**: The development environment reads the frontend devDependencies declaration and identifies @testing-library/jest-dom as required test tooling in frontend/package.json:22.\n2. **Resolve Declared Assertion Package**: The package installation process resolves @testing-library/jest-dom using the declared 6.6.3 version in frontend/package.json:22.\n3. **Invoke Frontend Test Command**: A test execution invokes the configured test command, which runs Vitest through \"vitest run\" as declared in frontend/package.json:9.\n4. **Provide Assertion Dependency to Tests**: The installed development dependency is available for frontend test setup or test code that imports and configures DOM assertion support, based on its declaration in frontend/package.json:22.\n\n## 5. React Component Rendering and Verification\n\n### Business Requirement\n\nThe system shall provide React component rendering and verification tooling during development so that frontend behavior can be exercised through component-focused tests before release. The tooling shall be available as a development-only package dependency at the declared version to support consistent test execution across developer and automation environments (frontend/package.json:23).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/react as a development dependency so that React component rendering and verification utilities are available to the frontend test environment (frontend/package.json:23). | High |\n| FR-6.2 | The system shall use @testing-library/react version 16.1.0 to provide a defined dependency version for component rendering and verification work (frontend/package.json:23). | High |\n| FR-6.3 | The system shall maintain @testing-library/react in the development dependency set rather than the production dependency set because the package supports test execution rather than runtime application delivery (frontend/package.json:23). | Medium |\n| FR-6.4 | The system shall make the declared @testing-library/react package available for authoring tests that render React components and verify their observable behavior in the frontend test environment (frontend/package.json:23). | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | React component rendering and verification tooling is maintained as a development dependency at version 16.1.0 (frontend/package.json:23). |\n\n### Process Flow\n\n1. **Resolve Test Tooling Dependency**: The package manager reads the frontend development dependency declaration and resolves @testing-library/react version 16.1.0 for the development environment (frontend/package.json:23).\n2. **Prepare Component Test Environment**: The frontend test environment makes the installed React testing utilities available to test authors for component-focused verification (frontend/package.json:23).\n3. **Render and Verify Components**: A component test uses the available testing utilities to render a React component and verify its observable behavior before the frontend change is accepted (frontend/package.json:23).\n\n## 6. Simulated User Interaction Testing\n\n### Business Requirement\n\nThe system shall provide a development-only library for simulating user interactions in frontend tests so that engineers can validate user-driven behavior without making the library a production runtime dependency. The dependency shall be declared at a fixed version to provide a consistent testing toolchain across development and automated test environments (frontend/package.json:24).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/user-event as a development dependency for simulated user interaction testing (frontend/package.json:24). | High |\n| FR-6.2 | The system shall require version 14.5.2 of @testing-library/user-event to keep the simulated interaction testing library version consistent across dependency installations (frontend/package.json:24). | High |\n| FR-6.3 | The system shall place @testing-library/user-event in devDependencies rather than dependencies so that simulated user interaction tooling is installed for development and testing rather than declared as an application runtime requirement (frontend/package.json:24). | Medium |\n| FR-6.4 | The system shall make @testing-library/user-event available to frontend test authors after development dependencies are installed, enabling tests to simulate user-driven interactions using the declared library version (frontend/package.json:24). | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Simulated user interaction tooling shall use the declared @testing-library/user-event version 14.5.2 until the package manifest is intentionally updated (frontend/package.json:24). |\n\n### Process Flow\n\n1. **Read Development Dependency Declaration**: The dependency installation process reads the devDependencies entry that declares @testing-library/user-event version 14.5.2 (frontend/package.json:24).\n2. **Install Test Tooling**: A development dependency installation resolves and installs the declared user interaction testing library for use by the frontend test environment.\n3. **Author Simulated Interaction Tests**: Frontend test authors use the installed library when a test needs to simulate user-driven interactions; the package manifest establishes the available library and version (frontend/package.json:24).\n4. **Run Frontend Tests**: The frontend test environment executes tests that elect to use the installed simulated user interaction library as part of the development toolchain.\n\n## 7. React Type Definition Provisioning\n\n### Business Requirement\n\nThe system shall provision the React TypeScript declaration package as a development dependency so that TypeScript can type-check React source during frontend development and the build workflow, reducing integration errors between the installed React runtime and authored React components.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @types/react version 18.3.12 as a development dependency to make React type declarations available to frontend development and TypeScript compilation, as specified in frontend/package.json:25. | High |\n| FR-6.2 | The system shall pin @types/react to the explicit version 18.3.12 rather than an unbounded version range so that installed React declarations remain reproducible, as specified in frontend/package.json:25. | High |\n| FR-6.3 | The system shall make the declared React type package available when the frontend build runs TypeScript without emitting files, supporting compile-time validation before Vite produces a build, as configured by the build script in frontend/package.json:8 and the @types/react dependency in frontend/package.json:25. | High |\n| FR-6.4 | The system shall maintain @types/react under devDependencies so that React declaration files support development and build tooling without being designated as a production runtime dependency, as specified in frontend/package.json:20-25. | Medium |\n| FR-6.5 | The system shall manage React type declarations within the frontend package configuration, enabling the dependency-management capability documented by Community 5 to install the declaration package alongside the frontend development toolchain, as specified in frontend/package.json:20-25. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | React type declarations are a development dependency and shall not be treated as a production runtime package. |\n| BR-6.2 | The React declaration package version shall remain explicitly specified as 18.3.12. |\n\n### Process Flow\n\n1. **Install Frontend Development Dependencies**: The frontend package manager reads the devDependencies section and installs @types/react at version 18.3.12 for local development and build environments.\n2. **Resolve React Type Declarations**: When TypeScript analyzes frontend React source, it resolves the installed declarations supplied by @types/react.\n3. **Validate Before Build Output**: The build workflow runs tsc --noEmit to validate TypeScript before Vite builds the frontend artifacts, using the installed React declarations during type checking.\n\n## 8. React DOM Type Definition Provisioning\n\n### Business Requirement\n\nThe system shall provide React DOM TypeScript definitions during frontend development and build validation so that code using React DOM APIs is type-checked against the selected React DOM release before the application is packaged.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @types/react-dom as a development dependency so that React DOM type declarations are available to frontend development and TypeScript tooling. frontend/package.json:26 | High |\n| FR-6.2 | The system shall resolve @types/react-dom at version 18.3.1 to provide a deterministic React DOM type-definition version. frontend/package.json:26 | High |\n| FR-6.3 | The system shall use React DOM type definitions at version 18.3.1 alongside the react-dom runtime dependency at version 18.3.1, preventing an intentional version mismatch between the declared runtime package and its declared type package. frontend/package.json:15; frontend/package.json:26 | High |\n| FR-6.4 | The system shall run TypeScript validation with tsc --noEmit before executing vite build, so frontend type errors, including React DOM typing errors, prevent completion of the build workflow. frontend/package.json:8 | Critical |\n| FR-6.5 | The system shall declare @types/react at version 18.3.12 together with @types/react-dom so TypeScript tooling can resolve both React and React DOM declaration packages used by the frontend. frontend/package.json:25; frontend/package.json:26 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | React DOM type definitions are development-only tooling dependencies and are declared under devDependencies rather than dependencies. frontend/package.json:20; frontend/package.json:26 |\n| BR-6.2 | The build workflow must complete TypeScript checking without emitting compiled TypeScript output before Vite packaging begins. frontend/package.json:8 |\n\n### Process Flow\n\n1. **Install Development Tooling**: The package manager resolves @types/react-dom version 18.3.1 from the declared devDependencies entry for use by local development and build tooling. frontend/package.json:26\n2. **Resolve React and React DOM Declarations**: TypeScript tooling resolves the declared React and React DOM type packages while analyzing frontend source that uses React DOM APIs. frontend/package.json:25; frontend/package.json:26\n3. **Perform TypeScript Validation**: The build command runs tsc --noEmit and must detect type incompatibilities before application packaging continues. frontend/package.json:8\n4. **Package the Frontend**: After TypeScript validation succeeds, the build command runs vite build to package the frontend application. frontend/package.json:8\n\n## 9. TypeScript Compilation Tooling\n\n### Business Requirement\n\nThe system shall provide a pinned TypeScript compiler as a development dependency so that frontend source validation can run consistently before the production bundle is produced, reducing the risk of type-invalid frontend changes reaching build output.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall provide the TypeScript compiler as a frontend development dependency, as declared by the \"typescript\" dependency entry in frontend/package.json:28. | Critical |\n| FR-6.2 | The system shall use TypeScript version 5.7.2 rather than an unbounded version range to ensure repeatable compiler behavior, as specified in frontend/package.json:28. | High |\n| FR-6.3 | The system shall make the declared TypeScript 5.7.2 compiler available to the frontend build workflow for type validation before bundle generation, using the compiler dependency specified in frontend/package.json:28. | High |\n| FR-6.4 | The system shall retain TypeScript as development tooling rather than a runtime application dependency, as its declaration appears in the development dependency configuration in frontend/package.json:28. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | TypeScript compiler version changes must be made explicitly by updating the pinned version declared in frontend/package.json:28. |\n\n### Process Flow\n\n1. **Install Frontend Development Dependencies**: The frontend dependency installation process retrieves the declared TypeScript compiler version 5.7.2 as development tooling.\n2. **Run TypeScript Validation**: The frontend build workflow invokes the installed TypeScript compiler with no output emission before Vite produces the application bundle.\n3. **Produce Frontend Bundle**: After TypeScript validation completes successfully, the frontend build workflow continues to Vite bundle generation.\n\n## 10. Frontend Unit Test Execution\n\n### Business Requirement\n\nThe system shall provide a repeatable frontend unit-test execution capability through Vitest so that frontend behavior can be verified independently of end-to-end browser testing. The frontend package shall declare Vitest as a development dependency and shall expose a test command that runs the configured Vitest test suite.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall provide a `test` package script that executes `vitest run` to run the frontend unit-test suite in non-interactive mode, as declared in frontend/package.json:9. | High |\n| FR-6.2 | The system shall declare `vitest` version `2.1.8` as a frontend development dependency so that the `test` script has an available test runner, as declared in frontend/package.json:29. | Critical |\n| FR-6.3 | The system shall execute unit tests through the `test` script using Vitest and shall retain browser-based end-to-end testing as the separate `test:e2e` script, as declared in frontend/package.json:9-10. | High |\n| FR-6.4 | The system shall make React testing utilities available to frontend unit tests through the declared `@testing-library/react` development dependency, as declared in frontend/package.json:23. | Medium |\n| FR-6.5 | The system shall make the `jsdom` development dependency available for frontend tests that require a browser-like DOM environment, as declared in frontend/package.json:26. | Medium |\n| FR-6.6 | The system shall make `@testing-library/jest-dom` available as a development dependency for frontend test assertions, as declared in frontend/package.json:22. | Low |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Frontend unit tests shall be invoked through `vitest run`, which completes the configured test run rather than starting an interactive test process. |\n| BR-6.2 | Browser-based end-to-end tests shall remain distinct from the Vitest unit-test workflow. |\n\n### Process Flow\n\n1. **Install test tooling**: The frontend package installation resolves Vitest version 2.1.8 from the development dependencies declared in frontend/package.json:29.\n2. **Invoke the unit-test script**: A caller starts frontend unit testing by invoking the `test` package script declared in frontend/package.json:9.\n3. **Execute the Vitest run**: The package script runs `vitest run`, causing Vitest to execute the configured frontend unit-test suite and complete the run, as declared in frontend/package.json:9.\n4. **Use frontend test support libraries**: Tests may use the declared React testing utilities, DOM assertion extensions, user-event utilities, and jsdom environment dependencies in frontend/package.json:22-26.\n\n## 11. DOM Runtime Dependency Resolution\n\n### Business Requirement\n\nThe system shall provide a reproducible browser-like DOM environment for frontend development and automated test dependencies by declaring jsdom as a version-pinned development dependency. This enables the frontend toolchain to resolve the same DOM runtime package during dependency installation without making the package a production runtime dependency.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare jsdom as a frontend development dependency so development and test environments can resolve a browser-like DOM runtime. frontend/package.json:27 | High |\n| FR-6.2 | The system shall resolve jsdom version 25.0.1 exactly, ensuring that dependency installation uses the declared DOM runtime release rather than an unspecified version range. frontend/package.json:27 | High |\n| FR-6.3 | The system shall keep jsdom in the devDependencies declaration rather than the production dependencies declaration, so the DOM runtime is supplied for frontend development and testing workflows only. frontend/package.json:27 | Medium |\n| FR-6.4 | The system shall install the declared jsdom package when frontend development dependencies are installed, allowing test tooling to access the pinned DOM runtime package. frontend/package.json:27 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | The jsdom dependency version shall remain explicitly pinned to 25.0.1 unless the frontend dependency manifest is intentionally updated. |\n| BR-6.2 | The DOM runtime package shall remain a development dependency and shall not be treated as an application production dependency. |\n\n### Process Flow\n\n1. **Read Frontend Dependency Manifest**: The frontend package manager reads the development dependency declarations from the frontend package manifest.\n2. **Resolve Pinned jsdom Package**: The package manager resolves the jsdom package using the explicitly declared 25.0.1 version.\n3. **Install Development DOM Runtime**: The resolved jsdom package is installed with the frontend development dependencies for use by applicable development and test tooling.\n4. **Run Tooling With Available DOM Environment**: Frontend tooling that requires a browser-like DOM environment can load the installed jsdom runtime during its execution.\n\n## 12. Browser Test Framework Dependency Resolution\n\n### Business Requirement\n\nThe system shall provide a reproducible browser end-to-end testing capability by declaring the Playwright test framework as a development dependency and invoking its locally installed CLI for test execution and Chromium installation. This ensures browser tests use the project-pinned framework version rather than an unspecified globally installed tool (frontend/package.json:10-11, frontend/package.json:21).\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @playwright/test version 1.49.1 as a development dependency so browser test tooling resolves to the project-approved version (frontend/package.json:21). | Critical |\n| FR-6.2 | The system shall provide a test:e2e script that invokes the locally installed @playwright/test CLI with the test command to execute browser end-to-end tests (frontend/package.json:10). | Critical |\n| FR-6.3 | The system shall provide an install:e2e-browser script that invokes the locally installed @playwright/test CLI to install Chromium for browser test execution (frontend/package.json:11). | High |\n| FR-6.4 | The system shall execute browser-test commands through node_modules/@playwright/test/cli.js rather than relying on a globally resolved Playwright executable (frontend/package.json:10-11). | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | Browser end-to-end testing shall use the Playwright test framework version declared in the project development dependencies. |\n| BR-6.2 | The supported browser installation workflow shall install Chromium through the provided project script. |\n\n### Process Flow\n\n1. **Resolve Browser Test Dependency**: The package installation process resolves @playwright/test version 1.49.1 from the development dependency declaration (frontend/package.json:21).\n2. **Install Chromium**: A user runs install:e2e-browser, and Node executes the local Playwright CLI with the install chromium command (frontend/package.json:11).\n3. **Run Browser Tests**: A user runs test:e2e, and Node executes the local Playwright CLI with the test command to run browser end-to-end tests (frontend/package.json:10).\n\n## 13. DOM Matcher Dependency Resolution\n\n### Business Requirement\n\nThe system shall declare and resolve @testing-library/jest-dom for the frontend development and test environment so that DOM-specific matcher capabilities are available to supported test tooling without making the package a production runtime dependency. The declared dependency version shall remain explicit to provide reproducible installation behavior and compatible test-environment setup.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/jest-dom as a frontend development dependency at version 6.6.3 so that development and test installations can resolve the DOM matcher package. frontend/package.json:22 | High |\n| FR-6.2 | The system shall request @testing-library/jest-dom using the exact version string 6.6.3, without a version range prefix, to make the intended package version explicit during dependency resolution. frontend/package.json:22 | High |\n| FR-6.3 | The system shall keep @testing-library/jest-dom in devDependencies so that DOM matcher support is provisioned for development and testing rather than declared as a production application dependency. frontend/package.json:22 | Medium |\n| FR-6.4 | The system shall make the declared @testing-library/jest-dom package resolvable by the frontend test environment after development dependencies are installed, using the manifest declaration for version 6.6.3. frontend/package.json:22 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | @testing-library/jest-dom shall be maintained as a development dependency at the declared version 6.6.3. |\n\n### Process Flow\n\n1. **Read Frontend Dependency Manifest**: The package manager reads the frontend manifest and identifies @testing-library/jest-dom in the development dependency declarations.\n2. **Resolve Declared Matcher Version**: The package manager resolves the explicitly declared @testing-library/jest-dom version 6.6.3 during development dependency installation.\n3. **Install Test Environment Dependencies**: The resolved package is installed with the frontend development and test tooling rather than as a production application dependency.\n4. **Enable Test-Time Matcher Availability**: The frontend test environment can resolve the installed DOM matcher package when its test configuration or test code requires it.\n\n## 14. React Testing Dependency Resolution\n\n### Business Requirement\n\nThe system shall provide the @testing-library/react development dependency at the declared version so that frontend tests can use React-focused testing utilities during the Vitest test workflow without making those utilities part of the production dependency set. This ensures that test tooling is installed and resolved consistently from frontend/package.json:23.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/react as a development dependency so that React testing utilities are available to frontend test execution, as specified in frontend/package.json:23. | High |\n| FR-6.2 | The system shall resolve @testing-library/react version 16.1.0 for development and test environments, as pinned in frontend/package.json:23. | High |\n| FR-6.3 | The system shall retain @testing-library/react in devDependencies rather than dependencies so that the React testing utility is scoped to development and test installation contexts, as shown in frontend/package.json:19-23. | Medium |\n| FR-6.4 | The system shall make the declared React testing dependency available when the frontend test command runs Vitest through the test script, as defined in frontend/package.json:8 and declared in frontend/package.json:23. | High |\n| FR-6.5 | The system shall resolve the React testing dependency alongside the declared Jest DOM matchers and user-event utilities to support the configured frontend testing toolset, as listed in frontend/package.json:21-24. | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | @testing-library/react shall be maintained as a development dependency at version 16.1.0, as declared in frontend/package.json:23. |\n| BR-6.2 | Frontend tests shall be executed through the Vitest run command configured in frontend/package.json:8. |\n\n### Process Flow\n\n1. **Read Development Dependencies**: The package manager reads the devDependencies section and identifies @testing-library/react as a required development and test package in frontend/package.json:19-23.\n2. **Resolve React Testing Library**: The package manager resolves @testing-library/react at the declared 16.1.0 version from frontend/package.json:23.\n3. **Install Supporting Test Tooling**: The development environment installs the declared React testing utility together with Jest DOM, user-event, jsdom, and Vitest entries listed in frontend/package.json:21-28.\n4. **Run Frontend Tests**: The test workflow invokes vitest run through the configured test script in frontend/package.json:8, with the resolved development test dependencies available to the test environment.\n\n## 15. User Interaction Testing Dependency Resolution\n\n### Business Requirement\n\nThe system shall provide the @testing-library/user-event package as a development dependency so that frontend tests can simulate user interactions without adding this testing capability to the production dependency set. This enables interaction-focused test implementation within the Vitest test workflow while keeping the application runtime dependency set limited to runtime packages.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-6.1 | The system shall declare @testing-library/user-event in the frontend development dependency manifest so development tooling can resolve the user interaction testing library during dependency installation. frontend/package.json:24 | High |\n| FR-6.2 | The system shall resolve @testing-library/user-event at version 14.5.2 to provide a defined version baseline for user interaction test behavior. frontend/package.json:24 | High |\n| FR-6.3 | The system shall classify @testing-library/user-event as a development dependency rather than a production dependency so user interaction test tooling is not required by the application runtime dependency set. frontend/package.json:20, frontend/package.json:24 | Medium |\n| FR-6.4 | The system shall make the declared user interaction testing library available to tests executed through the Vitest run command, allowing the test workflow to use development-resolved testing dependencies. frontend/package.json:9, frontend/package.json:24 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-6.1 | The @testing-library/user-event package shall remain a development dependency because the manifest places it under devDependencies rather than dependencies. frontend/package.json:20, frontend/package.json:24 |\n| BR-6.2 | The user interaction testing dependency shall use the declared 14.5.2 version baseline unless the frontend dependency manifest is intentionally updated. frontend/package.json:24 |\n\n### Process Flow\n\n1. **Resolve Development Test Dependencies**: During frontend dependency installation, the package manager resolves the development dependency declaration for @testing-library/user-event version 14.5.2. frontend/package.json:24\n2. **Invoke the Test Runner**: A test execution invokes Vitest through the configured test script, which runs the frontend test suite using installed development tooling. frontend/package.json:9\n3. **Use User Interaction Test Support**: Frontend tests may load the resolved @testing-library/user-event development package to model user-driven interactions as part of test execution. frontend/package.json:24\n\n## Related topics\n\n| Other topic | Relation | This symbol | Other symbol | Path |\n|:---|:---|:---|:---|:---|\n| Community 5 | contains | frontend_package | frontend_package_devdependencies | frontend/package.json:20 |\n\n## Appendix A — Requirement ID index\n\n| ID | Name | Priority | Section |\n|:---|:---|:---|:---|\n| FR-6.1 | Declare browser testing support | High | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| FR-6.2 | Declare unit testing runtime | High | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| FR-6.3 | Declare DOM test environment | High | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| FR-6.4 | Declare React testing libraries | High | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| FR-6.5 | Declare TypeScript compiler and React type definitions | Critical | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| FR-6.6 | Provide DOM assertion matchers | Medium | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| BR-6.1 | Development and test tool versions shall be explicitly pinned in the frontend package declaration rather than left unspecified. |  | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| BR-6.2 | Browser testing shall use the Chromium installation workflow associated with the declared Playwright test package. |  | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| FR-6.1 | Declare the jsdom DOM Environment | High | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| FR-6.2 | Scope jsdom to Development Tooling | High | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| FR-6.3 | Provide a Test Runner Entry Point | High | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| FR-6.4 | Maintain DOM Test Library Compatibility | Medium | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| FR-6.5 | Maintain DOM Assertion Support | Medium | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| BR-6.1 | jsdom shall remain a development dependency and shall not be moved into the production dependencies list. |  | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| BR-6.2 | The DOM environment version shall be pinned to 25.0.1 unless the package manifest is intentionally updated. |  | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| FR-6.1 | Provide Playwright Test Dependency | Critical | [3. Browser Automation Test Execution](#3-browser-automation-test-execution) |\n| FR-6.2 | Execute End-to-End Test Suite | Critical | [3. Browser Automation Test Execution](#3-browser-automation-test-execution) |\n| FR-6.3 | Install Chromium for Browser Tests | High | [3. Browser Automation Test Execution](#3-browser-automation-test-execution) |\n| FR-6.4 | Keep Browser Tests Separate from Unit Tests | High | [3. Browser Automation Test Execution](#3-browser-automation-test-execution) |\n| BR-6.1 | Browser automation tests require the Playwright-provisioned Chromium installation command to be available when Chromium is not already installed. |  | [3. Browser Automation Test Execution](#3-browser-automation-test-execution) |\n| BR-6.2 | The browser automation runner version shall remain pinned to @playwright/test 1.49.1 as declared by the development dependency. |  | [3. Browser Automation Test Execution](#3-browser-automation-test-execution) |\n| FR-6.1 | Declare DOM Assertion Library | High | [4. DOM Assertion Support for Component Tests](#4-dom-assertion-support-for-component-tests) |\n| FR-6.2 | Pin Assertion Library Version | High | [4. DOM Assertion Support for Component Tests](#4-dom-assertion-support-for-component-tests) |\n| FR-6.3 | Keep Test Library Development Scoped | Medium | [4. DOM Assertion Support for Component Tests](#4-dom-assertion-support-for-component-tests) |\n| FR-6.4 | Support Vitest Test Execution | High | [4. DOM Assertion Support for Component Tests](#4-dom-assertion-support-for-component-tests) |\n| BR-6.1 | The frontend test assertion library version shall be declared as 6.6.3 for @testing-library/jest-dom, as specified in frontend/package.json:22. |  | [4. DOM Assertion Support for Component Tests](#4-dom-assertion-support-for-component-tests) |\n| FR-6.1 | Declare React Testing Library | High | [5. React Component Rendering and Verification](#5-react-component-rendering-and-verification) |\n| FR-6.2 | Pin Testing Library Version | High | [5. React Component Rendering and Verification](#5-react-component-rendering-and-verification) |\n| FR-6.3 | Restrict Tooling to Development Scope | Medium | [5. React Component Rendering and Verification](#5-react-component-rendering-and-verification) |\n| FR-6.4 | Enable Component-Focused Test Authoring | High | [5. React Component Rendering and Verification](#5-react-component-rendering-and-verification) |\n| BR-6.1 | React component rendering and verification tooling is maintained as a development dependency at version 16.1.0 (frontend/package.json:23). |  | [5. React Component Rendering and Verification](#5-react-component-rendering-and-verification) |\n| FR-6.1 | Declare User Interaction Test Library | High | [6. Simulated User Interaction Testing](#6-simulated-user-interaction-testing) |\n| FR-6.2 | Pin Test Library Version | High | [6. Simulated User Interaction Testing](#6-simulated-user-interaction-testing) |\n| FR-6.3 | Keep Test Tooling Out of Production Dependencies | Medium | [6. Simulated User Interaction Testing](#6-simulated-user-interaction-testing) |\n| FR-6.4 | Support Frontend Test Authoring | Medium | [6. Simulated User Interaction Testing](#6-simulated-user-interaction-testing) |\n| BR-6.1 | Simulated user interaction tooling shall use the declared @testing-library/user-event version 14.5.2 until the package manifest is intentionally updated (frontend/package.json:24). |  | [6. Simulated User Interaction Testing](#6-simulated-user-interaction-testing) |\n| FR-6.1 | Provide React Type Declarations | High | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| FR-6.2 | Keep React Typing Version Explicit | High | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| FR-6.3 | Support TypeScript Build Validation | High | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| FR-6.4 | Separate Development Typings from Runtime Dependencies | Medium | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| FR-6.5 | Align React Type Support with Frontend Package Management | Medium | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| BR-6.1 | React type declarations are a development dependency and shall not be treated as a production runtime package. |  | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| BR-6.2 | The React declaration package version shall remain explicitly specified as 18.3.12. |  | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| FR-6.1 | Provide React DOM Type Definitions | High | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| FR-6.2 | Pin Type Definition Version | High | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| FR-6.3 | Align With React DOM Runtime Version | High | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| FR-6.4 | Validate Types Before Packaging | Critical | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| FR-6.5 | Provide Complementary React Types | Medium | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| BR-6.1 | React DOM type definitions are development-only tooling dependencies and are declared under devDependencies rather than dependencies. frontend/package.json:20; frontend/package.json:26 |  | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| BR-6.2 | The build workflow must complete TypeScript checking without emitting compiled TypeScript output before Vite packaging begins. frontend/package.json:8 |  | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| FR-6.1 | Provide TypeScript Compiler | Critical | [9. TypeScript Compilation Tooling](#9-typescript-compilation-tooling) |\n| FR-6.2 | Pin Compiler Version | High | [9. TypeScript Compilation Tooling](#9-typescript-compilation-tooling) |\n| FR-6.3 | Support Pre-Bundle Type Validation | High | [9. TypeScript Compilation Tooling](#9-typescript-compilation-tooling) |\n| FR-6.4 | Keep Compiler as Development Tooling | Medium | [9. TypeScript Compilation Tooling](#9-typescript-compilation-tooling) |\n| BR-6.1 | TypeScript compiler version changes must be made explicitly by updating the pinned version declared in frontend/package.json:28. |  | [9. TypeScript Compilation Tooling](#9-typescript-compilation-tooling) |\n| FR-6.1 | Provide a unit-test command | High | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| FR-6.2 | Declare the Vitest test runner | Critical | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| FR-6.3 | Keep unit testing separate from end-to-end testing | High | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| FR-6.4 | Support frontend component test utilities | Medium | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| FR-6.5 | Support browser-like unit-test execution | Medium | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| FR-6.6 | Support DOM assertion extensions | Low | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| BR-6.1 | Frontend unit tests shall be invoked through `vitest run`, which completes the configured test run rather than starting an interactive test process. |  | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| BR-6.2 | Browser-based end-to-end tests shall remain distinct from the Vitest unit-test workflow. |  | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| FR-6.1 | Declare DOM Runtime Dependency | High | [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution) |\n| FR-6.2 | Pin jsdom Release | High | [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution) |\n| FR-6.3 | Keep jsdom Outside Production Dependencies | Medium | [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution) |\n| FR-6.4 | Resolve DOM Runtime During Toolchain Installation | High | [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution) |\n| BR-6.1 | The jsdom dependency version shall remain explicitly pinned to 25.0.1 unless the frontend dependency manifest is intentionally updated. |  | [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution) |\n| BR-6.2 | The DOM runtime package shall remain a development dependency and shall not be treated as an application production dependency. |  | [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution) |\n| FR-6.1 | Pin Playwright Test Framework Version | Critical | [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution) |\n| FR-6.2 | Execute End-to-End Test Command | Critical | [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution) |\n| FR-6.3 | Install Chromium Test Browser | High | [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution) |\n| FR-6.4 | Resolve Local Test Tooling | High | [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution) |\n| BR-6.1 | Browser end-to-end testing shall use the Playwright test framework version declared in the project development dependencies. |  | [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution) |\n| BR-6.2 | The supported browser installation workflow shall install Chromium through the provided project script. |  | [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution) |\n| FR-6.1 | Declare DOM Matcher Package | High | [13. DOM Matcher Dependency Resolution](#13-dom-matcher-dependency-resolution) |\n| FR-6.2 | Use an Exact Dependency Version | High | [13. DOM Matcher Dependency Resolution](#13-dom-matcher-dependency-resolution) |\n| FR-6.3 | Restrict Package to Development Tooling | Medium | [13. DOM Matcher Dependency Resolution](#13-dom-matcher-dependency-resolution) |\n| FR-6.4 | Provide DOM Matcher Resolution for Tests | High | [13. DOM Matcher Dependency Resolution](#13-dom-matcher-dependency-resolution) |\n| BR-6.1 | @testing-library/jest-dom shall be maintained as a development dependency at the declared version 6.6.3. |  | [13. DOM Matcher Dependency Resolution](#13-dom-matcher-dependency-resolution) |\n| FR-6.1 | Declare React Testing Library | High | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| FR-6.2 | Resolve the Declared Version | High | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| FR-6.3 | Keep Test Utilities Out of Runtime Dependencies | Medium | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| FR-6.4 | Support Vitest Test Execution | High | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| FR-6.5 | Provide Supporting Test Dependencies | Medium | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| BR-6.1 | @testing-library/react shall be maintained as a development dependency at version 16.1.0, as declared in frontend/package.json:23. |  | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| BR-6.2 | Frontend tests shall be executed through the Vitest run command configured in frontend/package.json:8. |  | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| FR-6.1 | Declare User Interaction Testing Library | High | [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution) |\n| FR-6.2 | Pin User Event Library Version | High | [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution) |\n| FR-6.3 | Restrict Library to Development Dependencies | Medium | [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution) |\n| FR-6.4 | Support Interaction Tests in the Test Workflow | High | [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution) |\n| BR-6.1 | The @testing-library/user-event package shall remain a development dependency because the manifest places it under devDependencies rather than dependencies. frontend/package.json:20, frontend/package.json:24 |  | [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution) |\n| BR-6.2 | The user interaction testing dependency shall use the declared 14.5.2 version baseline unless the frontend dependency manifest is intentionally updated. frontend/package.json:24 |  | [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution) |\n\n## Appendix B — Source citations\n\n| Symbol / node | Path | Lines | Section |\n|:---|:---|:---|:---|\n| frontend_package_devdependencies | frontend/package.json | 20 | [1. Frontend Development and Test Toolchain Declaration](#1-frontend-development-and-test-toolchain-declaration) |\n| frontend_package_devdependencies_jsdom | frontend/package.json | 27 | [2. DOM Environment for Frontend Test Execution](#2-dom-environment-for-frontend-test-execution) |\n| frontend_package_devdependencies_playwright_test | frontend/package.json | 21 | [3. Browser Automation Test Execution](#3-browser-automation-test-execution) |\n| frontend_package_devdependencies_testing_library_jest_dom | frontend/package.json | 22 | [4. DOM Assertion Support for Component Tests](#4-dom-assertion-support-for-component-tests) |\n| frontend_package_devdependencies_testing_library_react | frontend/package.json | 23 | [5. React Component Rendering and Verification](#5-react-component-rendering-and-verification) |\n| frontend_package_devdependencies_testing_library_user_event | frontend/package.json | 24 | [6. Simulated User Interaction Testing](#6-simulated-user-interaction-testing) |\n| frontend_package_devdependencies_types_react | frontend/package.json | 25 | [7. React Type Definition Provisioning](#7-react-type-definition-provisioning) |\n| frontend_package_devdependencies_types_react_dom | frontend/package.json | 26 | [8. React DOM Type Definition Provisioning](#8-react-dom-type-definition-provisioning) |\n| frontend_package_devdependencies_typescript | frontend/package.json | 28 | [9. TypeScript Compilation Tooling](#9-typescript-compilation-tooling) |\n| frontend_package_devdependencies_vitest | frontend/package.json | 29 | [10. Frontend Unit Test Execution](#10-frontend-unit-test-execution) |\n| jsdom | frontend/package.json | 27 | [11. DOM Runtime Dependency Resolution](#11-dom-runtime-dependency-resolution) |\n| playwright_test | frontend/package.json | 21 | [12. Browser Test Framework Dependency Resolution](#12-browser-test-framework-dependency-resolution) |\n| testing_library_jest_dom | frontend/package.json | 22 | [13. DOM Matcher Dependency Resolution](#13-dom-matcher-dependency-resolution) |\n| testing_library_react | frontend/package.json | 23 | [14. React Testing Dependency Resolution](#14-react-testing-dependency-resolution) |\n| testing_library_user_event | frontend/package.json | 24 | [15. User Interaction Testing Dependency Resolution](#15-user-interaction-testing-dependency-resolution) |\n",
+  "generation": "llm"
+}

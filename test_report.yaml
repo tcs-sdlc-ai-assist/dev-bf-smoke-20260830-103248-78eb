@@ -59,6 +59,12 @@ results:
     command: docker compose up --build -d; curl -fsS http://127.0.0.1:8000/api/health
     result: pass
     health_response: '{"status":"ok"}'
+brownfield_proxy_regression:
+  command: docker compose up --build -d; sleep 5; curl -fsS http://127.0.0.1:8080/api/health
+  result: pass
+  response: '{"status":"ok"}'
+  coverage: The nginx frontend reverse-proxies same-origin /api/ requests to the existing FastAPI backend instead of serving the SPA fallback.
 notes:
   - FastAPI/pytest emitted Python 3.14 deprecation warnings for asyncio inspection and event-loop policy; they did not fail tests.
   - Container npm audit reported dependency advisories during image build; no automated force upgrade was applied because it could change pinned application behavior.
+  - The initial immediate curl after Compose startup reset while nginx was still initializing; the delayed retry passed with all services healthy.

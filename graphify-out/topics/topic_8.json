@@ -1,0 +1,463 @@
+{
+  "id": "topic_8",
+  "title": "Community 8",
+  "community_id": 8,
+  "summary": "This area owns verification of the public catalog HTTP contract. It establishes expected health behavior without database dependence, publication-aware title listing with pagination, validation of pagination bounds, and missing-title responses. The tests define observable client-facing behavior for these catalog endpoints.",
+  "narrative": "",
+  "diagrams": [
+    {
+      "title": "Slice relationships",
+      "mermaid": "flowchart TD\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination[\"test_catalog_lists_only_published_titles_with_pagination#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds[\"test_catalog_rejects_invalid_pagination_bounds#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title[\"test_catalog_returns_404_for_missing_title#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_health_is_database_independent[\"test_health_is_database_independent#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_1[\"backend_tests_test_catalog_api_rationale_1\"]\n  backend_tests_test_catalog_api_test_health_is_database_independent[\"test_health_is_database_independent#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_7[\"backend_tests_test_catalog_api_rationale_7\"]\n  backend_tests_test_catalog_api_test_health_is_database_independent[\"test_health_is_database_independent#40;#41;\"] -->|references| backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"]\n  backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"] -->|references| backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination[\"test_catalog_lists_only_published_titles_with_pagination#40;#41;\"]\n  backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"] -->|references| backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds[\"test_catalog_rejects_invalid_pagination_bounds#40;#41;\"]\n  backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"] -->|references| backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title[\"test_catalog_returns_404_for_missing_title#40;#41;\"]\n  backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination[\"test_catalog_lists_only_published_titles_with_pagination#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_14[\"backend_tests_test_catalog_api_rationale_14\"]\n  backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds[\"test_catalog_rejects_invalid_pagination_bounds#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_24[\"backend_tests_test_catalog_api_rationale_24\"]\n  backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title[\"test_catalog_returns_404_for_missing_title#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_31[\"backend_tests_test_catalog_api_rationale_31\"]"
+    },
+    {
+      "title": "Area flow",
+      "mermaid": "flowchart TD\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_health_is_database_independent\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title"
+    }
+  ],
+  "subtopics": [
+    {
+      "id": "backend_tests_test_catalog_api",
+      "title": "Public Catalog API Contract Verification",
+      "kind": "file",
+      "business_requirement": "The system shall provide a stable public catalog HTTP contract that keeps liveness checks available independently of catalog queries, exposes published titles through a paginated response, rejects invalid pagination inputs, and returns an explicit not-found result for unavailable titles. This contract enables clients to reliably determine service availability, browse visible catalog content, validate request parameters, and distinguish absent resources from successful responses.",
+      "functional_requirements": [
+        {
+          "id": "FR-8.1",
+          "name": "Database-Independent Health Check",
+          "priority": "Critical",
+          "description": "The system shall return HTTP 200 for GET /api/health without requiring a catalog query and shall return the JSON response {\"status\":\"ok\"}. backend/tests/test_catalog_api.py:8-10"
+        },
+        {
+          "id": "FR-8.2",
+          "name": "Published Title Pagination",
+          "priority": "High",
+          "description": "The system shall return catalog titles through GET /api/v1/catalog/titles using the documented paginated response wrapper and shall apply the published-title visibility rule. backend/tests/test_catalog_api.py:14-19"
+        },
+        {
+          "id": "FR-8.3",
+          "name": "Catalog Page Response Shape",
+          "priority": "High",
+          "description": "The system shall return HTTP 200 for a valid catalog page request and shall include a total value and an items collection whose requested page size is reflected in the returned item count. backend/tests/test_catalog_api.py:15-19"
+        },
+        {
+          "id": "FR-8.4",
+          "name": "Pagination Bound Enforcement",
+          "priority": "High",
+          "description": "The system shall reject catalog requests with limit values of 0 or 51 and offset values below 0 by returning HTTP 422. backend/tests/test_catalog_api.py:24-26"
+        },
+        {
+          "id": "FR-8.5",
+          "name": "Missing Title Response",
+          "priority": "High",
+          "description": "The system shall return HTTP 404 for a title identifier that does not resolve to an available title and shall provide the detail message \"Title not found.\". backend/tests/test_catalog_api.py:31-33"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [
+        {
+          "name": "Health Check Success Response",
+          "language": "json",
+          "body": "{\"status\":\"ok\"}"
+        },
+        {
+          "name": "Catalog Title Page Success Response",
+          "language": "json",
+          "body": "{\"total\":2,\"items\":[{\"name\":\"Brass Sky\"}]}"
+        },
+        {
+          "name": "Missing Title Error Response",
+          "language": "json",
+          "body": "{\"detail\":\"Title not found.\"}"
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "category": "Input Validation",
+          "constraint": "Catalog pagination shall fail closed with HTTP 422 when limit is below 1, exceeds 50, or offset is negative.",
+          "source": "backend/tests/test_catalog_api.py:24-26"
+        }
+      ],
+      "business_rules": [
+        {
+          "id": "BR-8.1",
+          "description": "Health status remains available without a catalog query. backend/tests/test_catalog_api.py:6-10"
+        },
+        {
+          "id": "BR-8.2",
+          "description": "Catalog listing exposes only published titles. backend/tests/test_catalog_api.py:13-19"
+        },
+        {
+          "id": "BR-8.3",
+          "description": "Catalog limit values must be within 1 through 50, and offset values must be zero or greater. backend/tests/test_catalog_api.py:24-26"
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Check Service Liveness",
+          "description": "A client sends GET /api/health, and the system returns HTTP 200 with a status of ok without performing a catalog query."
+        },
+        {
+          "title": "Validate Catalog Pagination",
+          "description": "A client sends GET /api/v1/catalog/titles with limit and offset values, and the system rejects out-of-range limits or negative offsets with HTTP 422."
+        },
+        {
+          "title": "Return a Catalog Page",
+          "description": "For valid pagination values, the system applies the published-title visibility rule and returns HTTP 200 with total and items fields."
+        },
+        {
+          "title": "Handle an Unavailable Title",
+          "description": "A client requests an individual title by identifier, and the system returns HTTP 404 with the detail message Title not found. when no title is available."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a stable public catalog HTTP contract that keeps liveness checks available independently of catalog queries, exposes published titles through a paginated response, rejects invalid pagination inputs, and returns an explicit not-found result for unavailable titles. This contract enables clients to reliably determine service availability, browse visible catalog content, validate request parameters, and distinguish absent resources from successful responses.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall return HTTP 200 for GET /api/health without requiring a catalog query and shall return the JSON response {\"status\":\"ok\"}. backend/tests/test_catalog_api.py:8-10 | Critical |\n| FR-8.2 | The system shall return catalog titles through GET /api/v1/catalog/titles using the documented paginated response wrapper and shall apply the published-title visibility rule. backend/tests/test_catalog_api.py:14-19 | High |\n| FR-8.3 | The system shall return HTTP 200 for a valid catalog page request and shall include a total value and an items collection whose requested page size is reflected in the returned item count. backend/tests/test_catalog_api.py:15-19 | High |\n| FR-8.4 | The system shall reject catalog requests with limit values of 0 or 51 and offset values below 0 by returning HTTP 422. backend/tests/test_catalog_api.py:24-26 | High |\n| FR-8.5 | The system shall return HTTP 404 for a title identifier that does not resolve to an available title and shall provide the detail message \"Title not found.\". backend/tests/test_catalog_api.py:31-33 | High |\n\n### Data Contract Examples\n\n**Health Check Success Response:**\n\n```json\n{\"status\":\"ok\"}\n```\n\n**Catalog Title Page Success Response:**\n\n```json\n{\"total\":2,\"items\":[{\"name\":\"Brass Sky\"}]}\n```\n\n**Missing Title Error Response:**\n\n```json\n{\"detail\":\"Title not found.\"}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Input Validation | Catalog pagination shall fail closed with HTTP 422 when limit is below 1, exceeds 50, or offset is negative. | backend/tests/test_catalog_api.py:24-26 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | Health status remains available without a catalog query. backend/tests/test_catalog_api.py:6-10 |\n| BR-8.2 | Catalog listing exposes only published titles. backend/tests/test_catalog_api.py:13-19 |\n| BR-8.3 | Catalog limit values must be within 1 through 50, and offset values must be zero or greater. backend/tests/test_catalog_api.py:24-26 |\n\n### Process Flow\n\n1. **Check Service Liveness**: A client sends GET /api/health, and the system returns HTTP 200 with a status of ok without performing a catalog query.\n2. **Validate Catalog Pagination**: A client sends GET /api/v1/catalog/titles with limit and offset values, and the system rejects out-of-range limits or negative offsets with HTTP 422.\n3. **Return a Catalog Page**: For valid pagination values, the system applies the published-title visibility rule and returns HTTP 200 with total and items fields.\n4. **Handle an Unavailable Title**: A client requests an individual title by identifier, and the system returns HTTP 404 with the detail message Title not found. when no title is available.\n",
+      "point_of_truth": {
+        "node_id": "backend_tests_test_catalog_api",
+        "file": "backend/tests/test_catalog_api.py",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "\"\"\"Test the public catalog HTTP contract.\"\"\""
+      }
+    },
+    {
+      "id": "backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination",
+      "title": "Published Catalog Title Listing with Pagination",
+      "kind": "function",
+      "business_requirement": "The system shall provide a public catalog endpoint that returns only published titles in a documented paginated response wrapper, so catalog consumers can browse visible titles predictably without receiving unavailable records. The listing contract shall report the total number of visible titles and return the requested page of title items, as verified by backend/tests/test_catalog_api.py:14-19.",
+      "functional_requirements": [
+        {
+          "id": "FR-8.1",
+          "name": "Provide the public title-list endpoint",
+          "priority": "Critical",
+          "description": "The system shall accept GET requests for the public catalog title listing at /api/v1/catalog/titles, including pagination query parameters, as exercised by backend/tests/test_catalog_api.py:15."
+        },
+        {
+          "id": "FR-8.2",
+          "name": "Return successful list responses",
+          "priority": "Critical",
+          "description": "The system shall return HTTP 200 for a valid paginated catalog title-list request, as asserted by backend/tests/test_catalog_api.py:16."
+        },
+        {
+          "id": "FR-8.3",
+          "name": "Apply published-title visibility",
+          "priority": "Critical",
+          "description": "The system shall list only published titles in public catalog responses and shall apply that visibility rule before producing the requested page, as documented and verified by backend/tests/test_catalog_api.py:14-19."
+        },
+        {
+          "id": "FR-8.4",
+          "name": "Return the documented pagination wrapper",
+          "priority": "High",
+          "description": "The system shall return a parsed JSON response containing total and items fields for a valid title-list request, as asserted by backend/tests/test_catalog_api.py:17-18."
+        },
+        {
+          "id": "FR-8.5",
+          "name": "Honor limit and offset pagination",
+          "priority": "High",
+          "description": "The system shall apply the supplied limit and offset so that a request with limit=1 and offset=1 returns exactly one item from the corresponding page, as asserted by backend/tests/test_catalog_api.py:15 and backend/tests/test_catalog_api.py:18."
+        },
+        {
+          "id": "FR-8.6",
+          "name": "Expose title names in list items",
+          "priority": "High",
+          "description": "The system shall include a name field for each returned title item, and the item selected by the tested page shall have the name Brass Sky, as asserted by backend/tests/test_catalog_api.py:19."
+        },
+        {
+          "id": "FR-8.7",
+          "name": "Reject invalid pagination bounds",
+          "priority": "High",
+          "description": "The system shall reject limit values of 0 and 51 and offset values below 0 with HTTP 422 rather than processing an invalid page request, as asserted by backend/tests/test_catalog_api.py:23-25."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [
+        {
+          "name": "Paginated Published Title List Response",
+          "language": "json",
+          "body": "{\n  \"total\": 2,\n  \"items\": [\n    {\n      \"name\": \"Brass Sky\"\n    }\n  ]\n}"
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "category": "Input Validation",
+          "constraint": "The pagination interface shall fail closed with HTTP 422 for limit values of 0 and 51 and for an offset of -1.",
+          "source": "backend/tests/test_catalog_api.py:23-25"
+        }
+      ],
+      "business_rules": [
+        {
+          "id": "BR-8.1",
+          "description": "Public catalog listing responses include only published titles."
+        },
+        {
+          "id": "BR-8.2",
+          "description": "A valid list response reports the total visible-title count independently of the number of items returned for the requested page."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive catalog page request",
+          "description": "The system receives a GET request for /api/v1/catalog/titles with optional limit and offset query parameters."
+        },
+        {
+          "title": "Validate pagination parameters",
+          "description": "The system validates the requested pagination bounds and returns HTTP 422 when the limit or offset is outside the accepted range."
+        },
+        {
+          "title": "Select visible titles",
+          "description": "The system applies the published-title visibility rule and determines the total number of titles eligible for the public catalog."
+        },
+        {
+          "title": "Apply requested page",
+          "description": "The system applies the requested offset and limit to the visible title set before constructing the response items."
+        },
+        {
+          "title": "Return paginated response",
+          "description": "The system returns HTTP 200 with a JSON wrapper containing total and items, including each returned title's name."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a public catalog endpoint that returns only published titles in a documented paginated response wrapper, so catalog consumers can browse visible titles predictably without receiving unavailable records. The listing contract shall report the total number of visible titles and return the requested page of title items, as verified by backend/tests/test_catalog_api.py:14-19.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall accept GET requests for the public catalog title listing at /api/v1/catalog/titles, including pagination query parameters, as exercised by backend/tests/test_catalog_api.py:15. | Critical |\n| FR-8.2 | The system shall return HTTP 200 for a valid paginated catalog title-list request, as asserted by backend/tests/test_catalog_api.py:16. | Critical |\n| FR-8.3 | The system shall list only published titles in public catalog responses and shall apply that visibility rule before producing the requested page, as documented and verified by backend/tests/test_catalog_api.py:14-19. | Critical |\n| FR-8.4 | The system shall return a parsed JSON response containing total and items fields for a valid title-list request, as asserted by backend/tests/test_catalog_api.py:17-18. | High |\n| FR-8.5 | The system shall apply the supplied limit and offset so that a request with limit=1 and offset=1 returns exactly one item from the corresponding page, as asserted by backend/tests/test_catalog_api.py:15 and backend/tests/test_catalog_api.py:18. | High |\n| FR-8.6 | The system shall include a name field for each returned title item, and the item selected by the tested page shall have the name Brass Sky, as asserted by backend/tests/test_catalog_api.py:19. | High |\n| FR-8.7 | The system shall reject limit values of 0 and 51 and offset values below 0 with HTTP 422 rather than processing an invalid page request, as asserted by backend/tests/test_catalog_api.py:23-25. | High |\n\n### Data Contract Examples\n\n**Paginated Published Title List Response:**\n\n```json\n{\n  \"total\": 2,\n  \"items\": [\n    {\n      \"name\": \"Brass Sky\"\n    }\n  ]\n}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Input Validation | The pagination interface shall fail closed with HTTP 422 for limit values of 0 and 51 and for an offset of -1. | backend/tests/test_catalog_api.py:23-25 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | Public catalog listing responses include only published titles. |\n| BR-8.2 | A valid list response reports the total visible-title count independently of the number of items returned for the requested page. |\n\n### Process Flow\n\n1. **Receive catalog page request**: The system receives a GET request for /api/v1/catalog/titles with optional limit and offset query parameters.\n2. **Validate pagination parameters**: The system validates the requested pagination bounds and returns HTTP 422 when the limit or offset is outside the accepted range.\n3. **Select visible titles**: The system applies the published-title visibility rule and determines the total number of titles eligible for the public catalog.\n4. **Apply requested page**: The system applies the requested offset and limit to the visible title set before constructing the response items.\n5. **Return paginated response**: The system returns HTTP 200 with a JSON wrapper containing total and items, including each returned title's name.\n",
+      "point_of_truth": {
+        "node_id": "backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination",
+        "file": "backend/tests/test_catalog_api.py",
+        "line_start": 13,
+        "line_end": 13,
+        "snippet": "async def test_catalog_lists_only_published_titles_with_pagination(client: AsyncClient) -> None:"
+      }
+    },
+    {
+      "id": "backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds",
+      "title": "Pagination Bound Validation",
+      "kind": "function",
+      "business_requirement": "The system shall validate pagination query parameters for the public catalog title-listing endpoint and reject values outside documented bounds with an HTTP 422 response, preventing invalid page requests from being processed and ensuring clients receive consistent input-validation behavior.",
+      "functional_requirements": [
+        {
+          "id": "FR-8.1",
+          "name": "Validate pagination requests",
+          "priority": "High",
+          "description": "The system shall validate pagination bounds on requests to `/api/v1/catalog/titles` before accepting the request, as exercised by `test_catalog_rejects_invalid_pagination_bounds()` in backend/tests/test_catalog_api.py:23."
+        },
+        {
+          "id": "FR-8.2",
+          "name": "Reject zero limit",
+          "priority": "High",
+          "description": "The system shall reject a catalog title-listing request whose `limit` query parameter is `0` with HTTP 422, as asserted in backend/tests/test_catalog_api.py:25."
+        },
+        {
+          "id": "FR-8.3",
+          "name": "Reject excessive limit",
+          "priority": "High",
+          "description": "The system shall reject a catalog title-listing request whose `limit` query parameter is `51` with HTTP 422, enforcing the tested upper pagination bound, as asserted in backend/tests/test_catalog_api.py:26."
+        },
+        {
+          "id": "FR-8.4",
+          "name": "Reject negative offset",
+          "priority": "High",
+          "description": "The system shall reject a catalog title-listing request whose `offset` query parameter is `-1` with HTTP 422, as asserted in backend/tests/test_catalog_api.py:27."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [
+        {
+          "name": "Catalog Title Listing Response (Observed Example)",
+          "language": "json",
+          "body": "{\"total\": 2, \"items\": [{\"name\": \"Brass Sky\"}]}"
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "category": "Input Validation",
+          "constraint": "The catalog title-listing endpoint shall fail closed with HTTP 422 for the tested invalid pagination values: `limit=0`, `limit=51`, and `offset=-1`.",
+          "source": "backend/tests/test_catalog_api.py:25-27"
+        }
+      ],
+      "business_rules": [
+        {
+          "id": "BR-8.1",
+          "description": "A pagination limit of zero is invalid."
+        },
+        {
+          "id": "BR-8.2",
+          "description": "A pagination limit of fifty-one is invalid."
+        },
+        {
+          "id": "BR-8.3",
+          "description": "A negative pagination offset is invalid."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive catalog listing request",
+          "description": "The system receives a GET request for `/api/v1/catalog/titles` with optional `limit` and `offset` query parameters."
+        },
+        {
+          "title": "Validate pagination bounds",
+          "description": "The system evaluates supplied pagination values against the accepted bounds before processing the title-listing request."
+        },
+        {
+          "title": "Reject invalid values",
+          "description": "When `limit` is zero, `limit` is fifty-one, or `offset` is negative, the system terminates request processing and returns HTTP 422."
+        },
+        {
+          "title": "Proceed only with valid pagination",
+          "description": "The system permits catalog listing processing only after pagination validation does not identify an invalid bound."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall validate pagination query parameters for the public catalog title-listing endpoint and reject values outside documented bounds with an HTTP 422 response, preventing invalid page requests from being processed and ensuring clients receive consistent input-validation behavior.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall validate pagination bounds on requests to `/api/v1/catalog/titles` before accepting the request, as exercised by `test_catalog_rejects_invalid_pagination_bounds()` in backend/tests/test_catalog_api.py:23. | High |\n| FR-8.2 | The system shall reject a catalog title-listing request whose `limit` query parameter is `0` with HTTP 422, as asserted in backend/tests/test_catalog_api.py:25. | High |\n| FR-8.3 | The system shall reject a catalog title-listing request whose `limit` query parameter is `51` with HTTP 422, enforcing the tested upper pagination bound, as asserted in backend/tests/test_catalog_api.py:26. | High |\n| FR-8.4 | The system shall reject a catalog title-listing request whose `offset` query parameter is `-1` with HTTP 422, as asserted in backend/tests/test_catalog_api.py:27. | High |\n\n### Data Contract Examples\n\n**Catalog Title Listing Response (Observed Example):**\n\n```json\n{\"total\": 2, \"items\": [{\"name\": \"Brass Sky\"}]}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Input Validation | The catalog title-listing endpoint shall fail closed with HTTP 422 for the tested invalid pagination values: `limit=0`, `limit=51`, and `offset=-1`. | backend/tests/test_catalog_api.py:25-27 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | A pagination limit of zero is invalid. |\n| BR-8.2 | A pagination limit of fifty-one is invalid. |\n| BR-8.3 | A negative pagination offset is invalid. |\n\n### Process Flow\n\n1. **Receive catalog listing request**: The system receives a GET request for `/api/v1/catalog/titles` with optional `limit` and `offset` query parameters.\n2. **Validate pagination bounds**: The system evaluates supplied pagination values against the accepted bounds before processing the title-listing request.\n3. **Reject invalid values**: When `limit` is zero, `limit` is fifty-one, or `offset` is negative, the system terminates request processing and returns HTTP 422.\n4. **Proceed only with valid pagination**: The system permits catalog listing processing only after pagination validation does not identify an invalid bound.\n",
+      "point_of_truth": {
+        "node_id": "backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds",
+        "file": "backend/tests/test_catalog_api.py",
+        "line_start": 23,
+        "line_end": 23,
+        "snippet": "async def test_catalog_rejects_invalid_pagination_bounds(client: AsyncClient) -> None:"
+      }
+    },
+    {
+      "id": "backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title",
+      "title": "Missing Catalog Title Response Handling",
+      "kind": "function",
+      "business_requirement": "The system shall provide an explicit not-found response when a client requests a catalog title that is unavailable, so clients can distinguish a missing title from a successful catalog response and handle the condition predictably.",
+      "functional_requirements": [
+        {
+          "id": "FR-8.1",
+          "name": "Accept Missing Title Lookup Requests",
+          "priority": "High",
+          "description": "The system shall accept a GET request for an individually addressed catalog title, including the unavailable title request exercised at `/api/v1/catalog/titles/00000000-0000-0000-0000-000000000000`. Cite backend/tests/test_catalog_api.py:32."
+        },
+        {
+          "id": "FR-8.2",
+          "name": "Return Not-Found Status",
+          "priority": "Critical",
+          "description": "The system shall return HTTP status 404 when the requested catalog title is unavailable. Cite backend/tests/test_catalog_api.py:33."
+        },
+        {
+          "id": "FR-8.3",
+          "name": "Return Explicit Missing-Title Detail",
+          "priority": "High",
+          "description": "The system shall include a JSON `detail` value of `Title not found.` in the response for an unavailable catalog title. Cite backend/tests/test_catalog_api.py:34."
+        },
+        {
+          "id": "FR-8.4",
+          "name": "Preserve Structured Error Response",
+          "priority": "Medium",
+          "description": "The system shall return the missing-title explanation as a parsed JSON response field rather than requiring clients to interpret an unstructured response body. Cite backend/tests/test_catalog_api.py:34."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [
+        {
+          "name": "Missing Catalog Title Response",
+          "language": "json",
+          "body": "{\"detail\":\"Title not found.\"}"
+        }
+      ],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-8.1",
+          "description": "An unavailable catalog title shall be represented by HTTP 404 and the explicit detail message `Title not found.`."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive Title Request",
+          "description": "A client requests an individually addressed catalog title through the catalog titles endpoint."
+        },
+        {
+          "title": "Determine Title Availability",
+          "description": "The system evaluates whether the requested catalog title is available."
+        },
+        {
+          "title": "Return Not-Found Result",
+          "description": "When the title is unavailable, the system returns HTTP 404."
+        },
+        {
+          "title": "Provide Error Detail",
+          "description": "The system returns a JSON response whose `detail` field states `Title not found.`."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide an explicit not-found response when a client requests a catalog title that is unavailable, so clients can distinguish a missing title from a successful catalog response and handle the condition predictably.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall accept a GET request for an individually addressed catalog title, including the unavailable title request exercised at `/api/v1/catalog/titles/00000000-0000-0000-0000-000000000000`. Cite backend/tests/test_catalog_api.py:32. | High |\n| FR-8.2 | The system shall return HTTP status 404 when the requested catalog title is unavailable. Cite backend/tests/test_catalog_api.py:33. | Critical |\n| FR-8.3 | The system shall include a JSON `detail` value of `Title not found.` in the response for an unavailable catalog title. Cite backend/tests/test_catalog_api.py:34. | High |\n| FR-8.4 | The system shall return the missing-title explanation as a parsed JSON response field rather than requiring clients to interpret an unstructured response body. Cite backend/tests/test_catalog_api.py:34. | Medium |\n\n### Data Contract Examples\n\n**Missing Catalog Title Response:**\n\n```json\n{\"detail\":\"Title not found.\"}\n```\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | An unavailable catalog title shall be represented by HTTP 404 and the explicit detail message `Title not found.`. |\n\n### Process Flow\n\n1. **Receive Title Request**: A client requests an individually addressed catalog title through the catalog titles endpoint.\n2. **Determine Title Availability**: The system evaluates whether the requested catalog title is available.\n3. **Return Not-Found Result**: When the title is unavailable, the system returns HTTP 404.\n4. **Provide Error Detail**: The system returns a JSON response whose `detail` field states `Title not found.`.\n",
+      "point_of_truth": {
+        "node_id": "backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title",
+        "file": "backend/tests/test_catalog_api.py",
+        "line_start": 30,
+        "line_end": 30,
+        "snippet": "async def test_catalog_returns_404_for_missing_title(client: AsyncClient) -> None:"
+      }
+    },
+    {
+      "id": "backend_tests_test_catalog_api_test_health_is_database_independent",
+      "title": "Database-Independent Health Availability",
+      "kind": "function",
+      "business_requirement": "The system shall provide a database-independent health endpoint so that liveness remains available even when catalog data cannot be queried, enabling infrastructure and operational checks to distinguish basic service availability from catalog access failures.",
+      "functional_requirements": [
+        {
+          "id": "FR-8.1",
+          "name": "Expose Health Endpoint",
+          "priority": "Critical",
+          "description": "The system shall accept an HTTP GET request at `/api/health` for liveness verification. Cite backend/tests/test_catalog_api.py:8."
+        },
+        {
+          "id": "FR-8.2",
+          "name": "Return Successful Liveness Status",
+          "priority": "Critical",
+          "description": "The system shall return HTTP status code 200 when the health endpoint is evaluated. Cite backend/tests/test_catalog_api.py:9."
+        },
+        {
+          "id": "FR-8.3",
+          "name": "Return Stable Health Payload",
+          "priority": "High",
+          "description": "The system shall return the JSON response body `{\"status\": \"ok\"}` from `/api/health` when liveness is available. Cite backend/tests/test_catalog_api.py:10."
+        },
+        {
+          "id": "FR-8.4",
+          "name": "Avoid Catalog Query Dependency",
+          "priority": "Critical",
+          "description": "The system shall keep liveness available without performing a catalog query, so that health availability does not depend on catalog database access. Cite backend/tests/test_catalog_api.py:7."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [
+        {
+          "name": "Health Success Response",
+          "language": "json",
+          "body": "{\"status\":\"ok\"}"
+        }
+      ],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-8.1",
+          "description": "Liveness verification is independent of catalog-query availability."
+        },
+        {
+          "id": "BR-8.2",
+          "description": "A successful health result uses HTTP 200 and the exact status value `ok`."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive Liveness Request",
+          "description": "A client sends an HTTP GET request to `/api/health`."
+        },
+        {
+          "title": "Evaluate Service Liveness Independently",
+          "description": "The system evaluates liveness without requiring a catalog query."
+        },
+        {
+          "title": "Return Health Result",
+          "description": "The system returns HTTP 200 with the JSON payload `{\"status\":\"ok\"}` when liveness is available."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a database-independent health endpoint so that liveness remains available even when catalog data cannot be queried, enabling infrastructure and operational checks to distinguish basic service availability from catalog access failures.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall accept an HTTP GET request at `/api/health` for liveness verification. Cite backend/tests/test_catalog_api.py:8. | Critical |\n| FR-8.2 | The system shall return HTTP status code 200 when the health endpoint is evaluated. Cite backend/tests/test_catalog_api.py:9. | Critical |\n| FR-8.3 | The system shall return the JSON response body `{\"status\": \"ok\"}` from `/api/health` when liveness is available. Cite backend/tests/test_catalog_api.py:10. | High |\n| FR-8.4 | The system shall keep liveness available without performing a catalog query, so that health availability does not depend on catalog database access. Cite backend/tests/test_catalog_api.py:7. | Critical |\n\n### Data Contract Examples\n\n**Health Success Response:**\n\n```json\n{\"status\":\"ok\"}\n```\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | Liveness verification is independent of catalog-query availability. |\n| BR-8.2 | A successful health result uses HTTP 200 and the exact status value `ok`. |\n\n### Process Flow\n\n1. **Receive Liveness Request**: A client sends an HTTP GET request to `/api/health`.\n2. **Evaluate Service Liveness Independently**: The system evaluates liveness without requiring a catalog query.\n3. **Return Health Result**: The system returns HTTP 200 with the JSON payload `{\"status\":\"ok\"}` when liveness is available.\n",
+      "point_of_truth": {
+        "node_id": "backend_tests_test_catalog_api_test_health_is_database_independent",
+        "file": "backend/tests/test_catalog_api.py",
+        "line_start": 6,
+        "line_end": 6,
+        "snippet": "async def test_health_is_database_independent(client: AsyncClient) -> None:"
+      }
+    }
+  ],
+  "related": [],
+  "markdown": "# Community 8\n\n## Contents\n\n- [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification)\n- [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination)\n- [3. Pagination Bound Validation](#3-pagination-bound-validation)\n- [4. Missing Catalog Title Response Handling](#4-missing-catalog-title-response-handling)\n- [5. Database-Independent Health Availability](#5-database-independent-health-availability)\n- [Slice relationships](#slice-relationships)\n- [Area flow](#area-flow)\n- [Appendix A — Requirement ID index](#appendix-a-requirement-id-index)\n- [Appendix B — Source citations](#appendix-b-source-citations)\n\nThis area owns verification of the public catalog HTTP contract. It establishes expected health behavior without database dependence, publication-aware title listing with pagination, validation of pagination bounds, and missing-title responses. The tests define observable client-facing behavior for these catalog endpoints.\n\n### Slice relationships\n\n```mermaid\nflowchart TD\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination[\"test_catalog_lists_only_published_titles_with_pagination#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds[\"test_catalog_rejects_invalid_pagination_bounds#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title[\"test_catalog_returns_404_for_missing_title#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|contains| backend_tests_test_catalog_api_test_health_is_database_independent[\"test_health_is_database_independent#40;#41;\"]\n  backend_tests_test_catalog_api[\"test_catalog_api.py\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_1[\"backend_tests_test_catalog_api_rationale_1\"]\n  backend_tests_test_catalog_api_test_health_is_database_independent[\"test_health_is_database_independent#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_7[\"backend_tests_test_catalog_api_rationale_7\"]\n  backend_tests_test_catalog_api_test_health_is_database_independent[\"test_health_is_database_independent#40;#41;\"] -->|references| backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"]\n  backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"] -->|references| backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination[\"test_catalog_lists_only_published_titles_with_pagination#40;#41;\"]\n  backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"] -->|references| backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds[\"test_catalog_rejects_invalid_pagination_bounds#40;#41;\"]\n  backend_tests_test_catalog_api_py_asyncclient[\"backend_tests_test_catalog_api_py_asyncclient\"] -->|references| backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title[\"test_catalog_returns_404_for_missing_title#40;#41;\"]\n  backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination[\"test_catalog_lists_only_published_titles_with_pagination#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_14[\"backend_tests_test_catalog_api_rationale_14\"]\n  backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds[\"test_catalog_rejects_invalid_pagination_bounds#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_24[\"backend_tests_test_catalog_api_rationale_24\"]\n  backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title[\"test_catalog_returns_404_for_missing_title#40;#41;\"] -->|rationale_for| backend_tests_test_catalog_api_rationale_31[\"backend_tests_test_catalog_api_rationale_31\"]\n```\n\n### Area flow\n\n```mermaid\nflowchart TD\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_health_is_database_independent\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds\n  backend_tests_test_catalog_api --> backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title\n```\n\n## 1. Public Catalog API Contract Verification\n\n### Business Requirement\n\nThe system shall provide a stable public catalog HTTP contract that keeps liveness checks available independently of catalog queries, exposes published titles through a paginated response, rejects invalid pagination inputs, and returns an explicit not-found result for unavailable titles. This contract enables clients to reliably determine service availability, browse visible catalog content, validate request parameters, and distinguish absent resources from successful responses.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall return HTTP 200 for GET /api/health without requiring a catalog query and shall return the JSON response {\"status\":\"ok\"}. backend/tests/test_catalog_api.py:8-10 | Critical |\n| FR-8.2 | The system shall return catalog titles through GET /api/v1/catalog/titles using the documented paginated response wrapper and shall apply the published-title visibility rule. backend/tests/test_catalog_api.py:14-19 | High |\n| FR-8.3 | The system shall return HTTP 200 for a valid catalog page request and shall include a total value and an items collection whose requested page size is reflected in the returned item count. backend/tests/test_catalog_api.py:15-19 | High |\n| FR-8.4 | The system shall reject catalog requests with limit values of 0 or 51 and offset values below 0 by returning HTTP 422. backend/tests/test_catalog_api.py:24-26 | High |\n| FR-8.5 | The system shall return HTTP 404 for a title identifier that does not resolve to an available title and shall provide the detail message \"Title not found.\". backend/tests/test_catalog_api.py:31-33 | High |\n\n### Data Contract Examples\n\n**Health Check Success Response:**\n\n```json\n{\"status\":\"ok\"}\n```\n\n**Catalog Title Page Success Response:**\n\n```json\n{\"total\":2,\"items\":[{\"name\":\"Brass Sky\"}]}\n```\n\n**Missing Title Error Response:**\n\n```json\n{\"detail\":\"Title not found.\"}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Input Validation | Catalog pagination shall fail closed with HTTP 422 when limit is below 1, exceeds 50, or offset is negative. | backend/tests/test_catalog_api.py:24-26 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | Health status remains available without a catalog query. backend/tests/test_catalog_api.py:6-10 |\n| BR-8.2 | Catalog listing exposes only published titles. backend/tests/test_catalog_api.py:13-19 |\n| BR-8.3 | Catalog limit values must be within 1 through 50, and offset values must be zero or greater. backend/tests/test_catalog_api.py:24-26 |\n\n### Process Flow\n\n1. **Check Service Liveness**: A client sends GET /api/health, and the system returns HTTP 200 with a status of ok without performing a catalog query.\n2. **Validate Catalog Pagination**: A client sends GET /api/v1/catalog/titles with limit and offset values, and the system rejects out-of-range limits or negative offsets with HTTP 422.\n3. **Return a Catalog Page**: For valid pagination values, the system applies the published-title visibility rule and returns HTTP 200 with total and items fields.\n4. **Handle an Unavailable Title**: A client requests an individual title by identifier, and the system returns HTTP 404 with the detail message Title not found. when no title is available.\n\n## 2. Published Catalog Title Listing with Pagination\n\n### Business Requirement\n\nThe system shall provide a public catalog endpoint that returns only published titles in a documented paginated response wrapper, so catalog consumers can browse visible titles predictably without receiving unavailable records. The listing contract shall report the total number of visible titles and return the requested page of title items, as verified by backend/tests/test_catalog_api.py:14-19.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall accept GET requests for the public catalog title listing at /api/v1/catalog/titles, including pagination query parameters, as exercised by backend/tests/test_catalog_api.py:15. | Critical |\n| FR-8.2 | The system shall return HTTP 200 for a valid paginated catalog title-list request, as asserted by backend/tests/test_catalog_api.py:16. | Critical |\n| FR-8.3 | The system shall list only published titles in public catalog responses and shall apply that visibility rule before producing the requested page, as documented and verified by backend/tests/test_catalog_api.py:14-19. | Critical |\n| FR-8.4 | The system shall return a parsed JSON response containing total and items fields for a valid title-list request, as asserted by backend/tests/test_catalog_api.py:17-18. | High |\n| FR-8.5 | The system shall apply the supplied limit and offset so that a request with limit=1 and offset=1 returns exactly one item from the corresponding page, as asserted by backend/tests/test_catalog_api.py:15 and backend/tests/test_catalog_api.py:18. | High |\n| FR-8.6 | The system shall include a name field for each returned title item, and the item selected by the tested page shall have the name Brass Sky, as asserted by backend/tests/test_catalog_api.py:19. | High |\n| FR-8.7 | The system shall reject limit values of 0 and 51 and offset values below 0 with HTTP 422 rather than processing an invalid page request, as asserted by backend/tests/test_catalog_api.py:23-25. | High |\n\n### Data Contract Examples\n\n**Paginated Published Title List Response:**\n\n```json\n{\n  \"total\": 2,\n  \"items\": [\n    {\n      \"name\": \"Brass Sky\"\n    }\n  ]\n}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Input Validation | The pagination interface shall fail closed with HTTP 422 for limit values of 0 and 51 and for an offset of -1. | backend/tests/test_catalog_api.py:23-25 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | Public catalog listing responses include only published titles. |\n| BR-8.2 | A valid list response reports the total visible-title count independently of the number of items returned for the requested page. |\n\n### Process Flow\n\n1. **Receive catalog page request**: The system receives a GET request for /api/v1/catalog/titles with optional limit and offset query parameters.\n2. **Validate pagination parameters**: The system validates the requested pagination bounds and returns HTTP 422 when the limit or offset is outside the accepted range.\n3. **Select visible titles**: The system applies the published-title visibility rule and determines the total number of titles eligible for the public catalog.\n4. **Apply requested page**: The system applies the requested offset and limit to the visible title set before constructing the response items.\n5. **Return paginated response**: The system returns HTTP 200 with a JSON wrapper containing total and items, including each returned title's name.\n\n## 3. Pagination Bound Validation\n\n### Business Requirement\n\nThe system shall validate pagination query parameters for the public catalog title-listing endpoint and reject values outside documented bounds with an HTTP 422 response, preventing invalid page requests from being processed and ensuring clients receive consistent input-validation behavior.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall validate pagination bounds on requests to `/api/v1/catalog/titles` before accepting the request, as exercised by `test_catalog_rejects_invalid_pagination_bounds()` in backend/tests/test_catalog_api.py:23. | High |\n| FR-8.2 | The system shall reject a catalog title-listing request whose `limit` query parameter is `0` with HTTP 422, as asserted in backend/tests/test_catalog_api.py:25. | High |\n| FR-8.3 | The system shall reject a catalog title-listing request whose `limit` query parameter is `51` with HTTP 422, enforcing the tested upper pagination bound, as asserted in backend/tests/test_catalog_api.py:26. | High |\n| FR-8.4 | The system shall reject a catalog title-listing request whose `offset` query parameter is `-1` with HTTP 422, as asserted in backend/tests/test_catalog_api.py:27. | High |\n\n### Data Contract Examples\n\n**Catalog Title Listing Response (Observed Example):**\n\n```json\n{\"total\": 2, \"items\": [{\"name\": \"Brass Sky\"}]}\n```\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Input Validation | The catalog title-listing endpoint shall fail closed with HTTP 422 for the tested invalid pagination values: `limit=0`, `limit=51`, and `offset=-1`. | backend/tests/test_catalog_api.py:25-27 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | A pagination limit of zero is invalid. |\n| BR-8.2 | A pagination limit of fifty-one is invalid. |\n| BR-8.3 | A negative pagination offset is invalid. |\n\n### Process Flow\n\n1. **Receive catalog listing request**: The system receives a GET request for `/api/v1/catalog/titles` with optional `limit` and `offset` query parameters.\n2. **Validate pagination bounds**: The system evaluates supplied pagination values against the accepted bounds before processing the title-listing request.\n3. **Reject invalid values**: When `limit` is zero, `limit` is fifty-one, or `offset` is negative, the system terminates request processing and returns HTTP 422.\n4. **Proceed only with valid pagination**: The system permits catalog listing processing only after pagination validation does not identify an invalid bound.\n\n## 4. Missing Catalog Title Response Handling\n\n### Business Requirement\n\nThe system shall provide an explicit not-found response when a client requests a catalog title that is unavailable, so clients can distinguish a missing title from a successful catalog response and handle the condition predictably.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall accept a GET request for an individually addressed catalog title, including the unavailable title request exercised at `/api/v1/catalog/titles/00000000-0000-0000-0000-000000000000`. Cite backend/tests/test_catalog_api.py:32. | High |\n| FR-8.2 | The system shall return HTTP status 404 when the requested catalog title is unavailable. Cite backend/tests/test_catalog_api.py:33. | Critical |\n| FR-8.3 | The system shall include a JSON `detail` value of `Title not found.` in the response for an unavailable catalog title. Cite backend/tests/test_catalog_api.py:34. | High |\n| FR-8.4 | The system shall return the missing-title explanation as a parsed JSON response field rather than requiring clients to interpret an unstructured response body. Cite backend/tests/test_catalog_api.py:34. | Medium |\n\n### Data Contract Examples\n\n**Missing Catalog Title Response:**\n\n```json\n{\"detail\":\"Title not found.\"}\n```\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | An unavailable catalog title shall be represented by HTTP 404 and the explicit detail message `Title not found.`. |\n\n### Process Flow\n\n1. **Receive Title Request**: A client requests an individually addressed catalog title through the catalog titles endpoint.\n2. **Determine Title Availability**: The system evaluates whether the requested catalog title is available.\n3. **Return Not-Found Result**: When the title is unavailable, the system returns HTTP 404.\n4. **Provide Error Detail**: The system returns a JSON response whose `detail` field states `Title not found.`.\n\n## 5. Database-Independent Health Availability\n\n### Business Requirement\n\nThe system shall provide a database-independent health endpoint so that liveness remains available even when catalog data cannot be queried, enabling infrastructure and operational checks to distinguish basic service availability from catalog access failures.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-8.1 | The system shall accept an HTTP GET request at `/api/health` for liveness verification. Cite backend/tests/test_catalog_api.py:8. | Critical |\n| FR-8.2 | The system shall return HTTP status code 200 when the health endpoint is evaluated. Cite backend/tests/test_catalog_api.py:9. | Critical |\n| FR-8.3 | The system shall return the JSON response body `{\"status\": \"ok\"}` from `/api/health` when liveness is available. Cite backend/tests/test_catalog_api.py:10. | High |\n| FR-8.4 | The system shall keep liveness available without performing a catalog query, so that health availability does not depend on catalog database access. Cite backend/tests/test_catalog_api.py:7. | Critical |\n\n### Data Contract Examples\n\n**Health Success Response:**\n\n```json\n{\"status\":\"ok\"}\n```\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-8.1 | Liveness verification is independent of catalog-query availability. |\n| BR-8.2 | A successful health result uses HTTP 200 and the exact status value `ok`. |\n\n### Process Flow\n\n1. **Receive Liveness Request**: A client sends an HTTP GET request to `/api/health`.\n2. **Evaluate Service Liveness Independently**: The system evaluates liveness without requiring a catalog query.\n3. **Return Health Result**: The system returns HTTP 200 with the JSON payload `{\"status\":\"ok\"}` when liveness is available.\n\n## Appendix A — Requirement ID index\n\n| ID | Name | Priority | Section |\n|:---|:---|:---|:---|\n| FR-8.1 | Database-Independent Health Check | Critical | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| FR-8.2 | Published Title Pagination | High | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| FR-8.3 | Catalog Page Response Shape | High | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| FR-8.4 | Pagination Bound Enforcement | High | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| FR-8.5 | Missing Title Response | High | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| BR-8.1 | Health status remains available without a catalog query. backend/tests/test_catalog_api.py:6-10 |  | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| BR-8.2 | Catalog listing exposes only published titles. backend/tests/test_catalog_api.py:13-19 |  | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| BR-8.3 | Catalog limit values must be within 1 through 50, and offset values must be zero or greater. backend/tests/test_catalog_api.py:24-26 |  | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| FR-8.1 | Provide the public title-list endpoint | Critical | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| FR-8.2 | Return successful list responses | Critical | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| FR-8.3 | Apply published-title visibility | Critical | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| FR-8.4 | Return the documented pagination wrapper | High | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| FR-8.5 | Honor limit and offset pagination | High | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| FR-8.6 | Expose title names in list items | High | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| FR-8.7 | Reject invalid pagination bounds | High | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| BR-8.1 | Public catalog listing responses include only published titles. |  | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| BR-8.2 | A valid list response reports the total visible-title count independently of the number of items returned for the requested page. |  | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| FR-8.1 | Validate pagination requests | High | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| FR-8.2 | Reject zero limit | High | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| FR-8.3 | Reject excessive limit | High | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| FR-8.4 | Reject negative offset | High | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| BR-8.1 | A pagination limit of zero is invalid. |  | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| BR-8.2 | A pagination limit of fifty-one is invalid. |  | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| BR-8.3 | A negative pagination offset is invalid. |  | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| FR-8.1 | Accept Missing Title Lookup Requests | High | [4. Missing Catalog Title Response Handling](#4-missing-catalog-title-response-handling) |\n| FR-8.2 | Return Not-Found Status | Critical | [4. Missing Catalog Title Response Handling](#4-missing-catalog-title-response-handling) |\n| FR-8.3 | Return Explicit Missing-Title Detail | High | [4. Missing Catalog Title Response Handling](#4-missing-catalog-title-response-handling) |\n| FR-8.4 | Preserve Structured Error Response | Medium | [4. Missing Catalog Title Response Handling](#4-missing-catalog-title-response-handling) |\n| BR-8.1 | An unavailable catalog title shall be represented by HTTP 404 and the explicit detail message `Title not found.`. |  | [4. Missing Catalog Title Response Handling](#4-missing-catalog-title-response-handling) |\n| FR-8.1 | Expose Health Endpoint | Critical | [5. Database-Independent Health Availability](#5-database-independent-health-availability) |\n| FR-8.2 | Return Successful Liveness Status | Critical | [5. Database-Independent Health Availability](#5-database-independent-health-availability) |\n| FR-8.3 | Return Stable Health Payload | High | [5. Database-Independent Health Availability](#5-database-independent-health-availability) |\n| FR-8.4 | Avoid Catalog Query Dependency | Critical | [5. Database-Independent Health Availability](#5-database-independent-health-availability) |\n| BR-8.1 | Liveness verification is independent of catalog-query availability. |  | [5. Database-Independent Health Availability](#5-database-independent-health-availability) |\n| BR-8.2 | A successful health result uses HTTP 200 and the exact status value `ok`. |  | [5. Database-Independent Health Availability](#5-database-independent-health-availability) |\n\n## Appendix B — Source citations\n\n| Symbol / node | Path | Lines | Section |\n|:---|:---|:---|:---|\n| backend_tests_test_catalog_api | backend/tests/test_catalog_api.py | 1 | [1. Public Catalog API Contract Verification](#1-public-catalog-api-contract-verification) |\n| backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination | backend/tests/test_catalog_api.py | 13 | [2. Published Catalog Title Listing with Pagination](#2-published-catalog-title-listing-with-pagination) |\n| backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds | backend/tests/test_catalog_api.py | 23 | [3. Pagination Bound Validation](#3-pagination-bound-validation) |\n| backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title | backend/tests/test_catalog_api.py | 30 | [4. Missing Catalog Title Response Handling](#4-missing-catalog-title-response-handling) |\n| backend_tests_test_catalog_api_test_health_is_database_independent | backend/tests/test_catalog_api.py | 6 | [5. Database-Independent Health Availability](#5-database-independent-health-availability) |\n",
+  "generation": "llm"
+}

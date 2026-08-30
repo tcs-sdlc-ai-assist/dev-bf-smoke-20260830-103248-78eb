@@ -1,0 +1,8 @@
+status: ready_to_publish
+git_link: https://github.com/tcs-sdlc-ai-assist/dev-smoke-20260830-075959-ccda
+artifacts:
+  master_plan: PLAN.md
+  readme: README.md
+  changelog: CHANGELOG.md
+  test_report: test_report.yaml
+  developer_metadata_json: developer_metadata.json

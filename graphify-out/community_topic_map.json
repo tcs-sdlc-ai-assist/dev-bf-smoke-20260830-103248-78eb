@@ -1,0 +1,439 @@
+{
+  "map_version": "1.0.0",
+  "generated_at": "2026-08-30T09:43:37.394690+00:00",
+  "graph_path": "C:\\Users\\Radheya\\Desktop\\sdlc_core\\mkt-nxs-project\\sdlc-api\\scripts\\developer_smoke_out\\developer_smoke\\dev-smoke-20260830-075959-ccda\\developer\\graphify-out\\graph.json",
+  "spec_path": "C:\\Users\\Radheya\\Desktop\\sdlc_core\\mkt-nxs-project\\sdlc-api\\scripts\\developer_smoke_out\\developer_smoke\\dev-smoke-20260830-075959-ccda\\developer\\graphify-out\\spec.json",
+  "community_count": 19,
+  "topic_count": 14,
+  "by_community": {
+    "0": {
+      "community_id": 0,
+      "community_name": "Community 0",
+      "topic_id": "topic_0",
+      "topic_title": "Community 0",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 301,
+      "paths": {
+        "topic_json": "topics/topic_0.json",
+        "topic_markdown": "docs/topic_0.md"
+      }
+    },
+    "1": {
+      "community_id": 1,
+      "community_name": "Community 1",
+      "topic_id": "topic_1",
+      "topic_title": "Community 1",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 26,
+      "paths": {
+        "topic_json": "topics/topic_1.json",
+        "topic_markdown": "docs/topic_1.md"
+      }
+    },
+    "2": {
+      "community_id": 2,
+      "community_name": "Community 2",
+      "topic_id": "topic_2",
+      "topic_title": "Community 2",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 27,
+      "paths": {
+        "topic_json": "topics/topic_2.json",
+        "topic_markdown": "docs/topic_2.md"
+      }
+    },
+    "3": {
+      "community_id": 3,
+      "community_name": "Community 3",
+      "topic_id": "topic_3",
+      "topic_title": "Community 3",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 25,
+      "paths": {
+        "topic_json": "topics/topic_3.json",
+        "topic_markdown": "docs/topic_3.md"
+      }
+    },
+    "4": {
+      "community_id": 4,
+      "community_name": "Community 4",
+      "topic_id": "topic_4",
+      "topic_title": "Community 4",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 16,
+      "paths": {
+        "topic_json": "topics/topic_4.json",
+        "topic_markdown": "docs/topic_4.md"
+      }
+    },
+    "5": {
+      "community_id": 5,
+      "community_name": "Community 5",
+      "topic_id": "topic_5",
+      "topic_title": "Community 5",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 20,
+      "paths": {
+        "topic_json": "topics/topic_5.json",
+        "topic_markdown": "docs/topic_5.md"
+      }
+    },
+    "6": {
+      "community_id": 6,
+      "community_name": "Community 6",
+      "topic_id": "topic_6",
+      "topic_title": "Community 6",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 19,
+      "paths": {
+        "topic_json": "topics/topic_6.json",
+        "topic_markdown": "docs/topic_6.md"
+      }
+    },
+    "7": {
+      "community_id": 7,
+      "community_name": "Community 7",
+      "topic_id": "topic_7",
+      "topic_title": "Community 7",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 12,
+      "paths": {
+        "topic_json": "topics/topic_7.json",
+        "topic_markdown": "docs/topic_7.md"
+      }
+    },
+    "8": {
+      "community_id": 8,
+      "community_name": "Community 8",
+      "topic_id": "topic_8",
+      "topic_title": "Community 8",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 11,
+      "paths": {
+        "topic_json": "topics/topic_8.json",
+        "topic_markdown": "docs/topic_8.md"
+      }
+    },
+    "9": {
+      "community_id": 9,
+      "community_name": "Community 9",
+      "topic_id": "topic_9",
+      "topic_title": "Community 9",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 8,
+      "paths": {
+        "topic_json": "topics/topic_9.json",
+        "topic_markdown": "docs/topic_9.md"
+      }
+    },
+    "10": {
+      "community_id": 10,
+      "community_name": "Community 10",
+      "topic_id": "topic_10",
+      "topic_title": "Community 10",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 3,
+      "paths": {
+        "topic_json": "topics/topic_10.json",
+        "topic_markdown": "docs/topic_10.md"
+      }
+    },
+    "11": {
+      "community_id": 11,
+      "community_name": "Community 11",
+      "topic_id": "topic_11",
+      "topic_title": "Community 11",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 3,
+      "paths": {
+        "topic_json": "topics/topic_11.json",
+        "topic_markdown": "docs/topic_11.md"
+      }
+    },
+    "12": {
+      "community_id": 12,
+      "community_name": "Community 12",
+      "topic_id": "topic_12",
+      "topic_title": "Community 12",
+      "folded": false,
+      "fold_reason": "none",
+      "node_count": 3,
+      "paths": {
+        "topic_json": "topics/topic_12.json",
+        "topic_markdown": "docs/topic_12.md"
+      }
+    },
+    "13": {
+      "community_id": 13,
+      "community_name": "Community 13",
+      "topic_id": "topic_external",
+      "topic_title": "External dependencies",
+      "folded": true,
+      "fold_reason": "tiny_local",
+      "node_count": 2,
+      "paths": {
+        "topic_json": "topics/topic_external.json",
+        "topic_markdown": "docs/topic_external.md"
+      }
+    },
+    "14": {
+      "community_id": 14,
+      "community_name": "Community 14",
+      "topic_id": "topic_external",
+      "topic_title": "External dependencies",
+      "folded": true,
+      "fold_reason": "tiny_local",
+      "node_count": 2,
+      "paths": {
+        "topic_json": "topics/topic_external.json",
+        "topic_markdown": "docs/topic_external.md"
+      }
+    },
+    "15": {
+      "community_id": 15,
+      "community_name": "Community 15",
+      "topic_id": "topic_external",
+      "topic_title": "External dependencies",
+      "folded": true,
+      "fold_reason": "tiny_local",
+      "node_count": 1,
+      "paths": {
+        "topic_json": "topics/topic_external.json",
+        "topic_markdown": "docs/topic_external.md"
+      }
+    },
+    "16": {
+      "community_id": 16,
+      "community_name": "Community 16",
+      "topic_id": "topic_external",
+      "topic_title": "External dependencies",
+      "folded": true,
+      "fold_reason": "tiny_local",
+      "node_count": 1,
+      "paths": {
+        "topic_json": "topics/topic_external.json",
+        "topic_markdown": "docs/topic_external.md"
+      }
+    },
+    "17": {
+      "community_id": 17,
+      "community_name": "Community 17",
+      "topic_id": "topic_external",
+      "topic_title": "External dependencies",
+      "folded": true,
+      "fold_reason": "tiny_local",
+      "node_count": 1,
+      "paths": {
+        "topic_json": "topics/topic_external.json",
+        "topic_markdown": "docs/topic_external.md"
+      }
+    },
+    "18": {
+      "community_id": 18,
+      "community_name": "Community 18",
+      "topic_id": "topic_external",
+      "topic_title": "External dependencies",
+      "folded": true,
+      "fold_reason": "tiny_local",
+      "node_count": 1,
+      "paths": {
+        "topic_json": "topics/topic_external.json",
+        "topic_markdown": "docs/topic_external.md"
+      }
+    }
+  },
+  "by_topic": {
+    "topic_0": {
+      "topic_id": "topic_0",
+      "community_ids": [
+        0
+      ],
+      "title": "Community 0",
+      "paths": {
+        "topic_json": "topics/topic_0.json",
+        "topic_markdown": "docs/topic_0.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_1": {
+      "topic_id": "topic_1",
+      "community_ids": [
+        1
+      ],
+      "title": "Community 1",
+      "paths": {
+        "topic_json": "topics/topic_1.json",
+        "topic_markdown": "docs/topic_1.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_2": {
+      "topic_id": "topic_2",
+      "community_ids": [
+        2
+      ],
+      "title": "Community 2",
+      "paths": {
+        "topic_json": "topics/topic_2.json",
+        "topic_markdown": "docs/topic_2.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_3": {
+      "topic_id": "topic_3",
+      "community_ids": [
+        3
+      ],
+      "title": "Community 3",
+      "paths": {
+        "topic_json": "topics/topic_3.json",
+        "topic_markdown": "docs/topic_3.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_4": {
+      "topic_id": "topic_4",
+      "community_ids": [
+        4
+      ],
+      "title": "Community 4",
+      "paths": {
+        "topic_json": "topics/topic_4.json",
+        "topic_markdown": "docs/topic_4.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_5": {
+      "topic_id": "topic_5",
+      "community_ids": [
+        5
+      ],
+      "title": "Community 5",
+      "paths": {
+        "topic_json": "topics/topic_5.json",
+        "topic_markdown": "docs/topic_5.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_6": {
+      "topic_id": "topic_6",
+      "community_ids": [
+        6
+      ],
+      "title": "Community 6",
+      "paths": {
+        "topic_json": "topics/topic_6.json",
+        "topic_markdown": "docs/topic_6.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_7": {
+      "topic_id": "topic_7",
+      "community_ids": [
+        7
+      ],
+      "title": "Community 7",
+      "paths": {
+        "topic_json": "topics/topic_7.json",
+        "topic_markdown": "docs/topic_7.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_8": {
+      "topic_id": "topic_8",
+      "community_ids": [
+        8
+      ],
+      "title": "Community 8",
+      "paths": {
+        "topic_json": "topics/topic_8.json",
+        "topic_markdown": "docs/topic_8.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_9": {
+      "topic_id": "topic_9",
+      "community_ids": [
+        9
+      ],
+      "title": "Community 9",
+      "paths": {
+        "topic_json": "topics/topic_9.json",
+        "topic_markdown": "docs/topic_9.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_10": {
+      "topic_id": "topic_10",
+      "community_ids": [
+        10
+      ],
+      "title": "Community 10",
+      "paths": {
+        "topic_json": "topics/topic_10.json",
+        "topic_markdown": "docs/topic_10.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_11": {
+      "topic_id": "topic_11",
+      "community_ids": [
+        11
+      ],
+      "title": "Community 11",
+      "paths": {
+        "topic_json": "topics/topic_11.json",
+        "topic_markdown": "docs/topic_11.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_12": {
+      "topic_id": "topic_12",
+      "community_ids": [
+        12
+      ],
+      "title": "Community 12",
+      "paths": {
+        "topic_json": "topics/topic_12.json",
+        "topic_markdown": "docs/topic_12.md"
+      },
+      "fold_reasons": {}
+    },
+    "topic_external": {
+      "topic_id": "topic_external",
+      "community_ids": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "title": "External dependencies",
+      "paths": {
+        "topic_json": "topics/topic_external.json",
+        "topic_markdown": "docs/topic_external.md"
+      },
+      "fold_reasons": {
+        "13": "tiny_local",
+        "14": "tiny_local",
+        "15": "tiny_local",
+        "16": "tiny_local",
+        "17": "tiny_local",
+        "18": "tiny_local"
+      }
+    }
+  }
+}

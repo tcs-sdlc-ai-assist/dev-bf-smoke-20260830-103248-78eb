@@ -1,0 +1,717 @@
+{
+  "id": "topic_7",
+  "title": "Community 7",
+  "community_id": 7,
+  "summary": "This area owns application configuration loading, environment-derived settings, database URL resolution, and CORS origin normalization. It also exposes core configuration resources for consumers and prepares filesystem paths required by SQLite database URLs. These capabilities provide consistent startup configuration to the application areas documented in Community 0, Community 1, and Community 4.",
+  "narrative": "",
+  "diagrams": [
+    {
+      "title": "Slice relationships",
+      "mermaid": "flowchart TD\n  backend_app_core_init[\"core/__init__.py\"] -->|re_exports| backend_app_core_config[\"config.py\"]\n  backend_app_core_init[\"core/__init__.py\"] -->|imports| backend_app_core_config_settings[\"Settings\"]\n  backend_app_core_init[\"core/__init__.py\"] -->|rationale_for| backend_app_core_init_rationale_1[\"backend_app_core_init_rationale_1\"]\n  backend_app_core_config[\"config.py\"] -->|contains| backend_app_core_config_settings[\"Settings\"]\n  backend_app_core_config[\"config.py\"] -->|rationale_for| backend_app_core_config_rationale_1[\"backend_app_core_config_rationale_1\"]\n  backend_app_core_config_settings[\"Settings\"] -->|rationale_for| backend_app_core_config_rationale_9[\"backend_app_core_config_rationale_9\"]\n  backend_app_core_config_settings[\"Settings\"] -->|method| backend_app_core_config_settings_cors_origin_list[\".cors_origin_list#40;#41;\"]\n  backend_app_core_config_settings[\"Settings\"] -->|method| backend_app_core_config_settings_resolved_database_url[\".resolved_database_url#40;#41;\"]\n  backend_app_core_config_settings[\"Settings\"] -->|inherits| basesettings[\"basesettings\"]\n  backend_app_core_config_settings_resolved_database_url[\".resolved_database_url#40;#41;\"] -->|calls| path[\"path\"]\n  backend_app_core_database_prepare_sqlite_path[\"_prepare_sqlite_path#40;#41;\"] -->|calls| path[\"path\"]\n  backend_app_core_database_prepare_sqlite_path[\"_prepare_sqlite_path#40;#41;\"] -->|rationale_for| backend_app_core_database_rationale_14[\"backend_app_core_database_rationale_14\"]"
+    },
+    {
+      "title": "Area flow",
+      "mermaid": "flowchart TD\n  backend_app_core_init --> backend_app_core_config\n  backend_app_core_init --> backend_app_core_config_settings\n  backend_app_core_config --> backend_app_core_config_settings\n  backend_app_core_config_settings --> backend_app_core_config_settings_resolved_database_url\n  backend_app_core_config_settings --> backend_app_core_config_settings_cors_origin_list"
+    }
+  ],
+  "subtopics": [
+    {
+      "id": "backend_app_core_config_settings",
+      "title": "Environment-Based Application Settings",
+      "kind": "class",
+      "business_requirement": "The system shall load runtime configuration for the catalog service from environment-backed settings so that deployments can supply infrastructure, access, media, and session values without source changes, while providing local development defaults where configuration is absent. The system shall derive a usable database location and normalized CORS origins so dependent application areas, including Community 0 and Community 4, receive consistent runtime settings.",
+      "functional_requirements": [
+        {
+          "id": "FR-7.1",
+          "name": "Load Environment-Backed Settings",
+          "priority": "Critical",
+          "description": "The system shall load settings through Pydantic settings support, read values from a .env file, and ignore unrecognized configuration entries as configured in backend/app/core/config.py:24."
+        },
+        {
+          "id": "FR-7.2",
+          "name": "Provide Runtime Service Defaults",
+          "priority": "High",
+          "description": "The system shall provide defaults for CORS origins, startup seeding, service port, demonstration access values, media endpoints, manifest signing, DRM licensing, and session lifetime when corresponding environment values are not supplied, as defined in backend/app/core/config.py:12-22."
+        },
+        {
+          "id": "FR-7.3",
+          "name": "Resolve Database Connection URL",
+          "priority": "Critical",
+          "description": "The system shall return the configured database URL when database_url is set, as implemented by the configured-value branch in backend/app/core/config.py:29-30."
+        },
+        {
+          "id": "FR-7.4",
+          "name": "Provide Local SQLite Database Fallback",
+          "priority": "High",
+          "description": "The system shall construct a local file-backed SQLite URL under .runtime/catalog.db when no database URL is configured, as implemented in backend/app/core/config.py:31-32."
+        },
+        {
+          "id": "FR-7.5",
+          "name": "Normalize CORS Origin Values",
+          "priority": "High",
+          "description": "The system shall split the configured comma-separated CORS origins into a list, trim whitespace from each origin, and omit empty entries, as implemented in backend/app/core/config.py:37."
+        },
+        {
+          "id": "FR-7.6",
+          "name": "Expose Shared Settings Instance",
+          "priority": "Medium",
+          "description": "The system shall instantiate a shared Settings object for application consumers so that runtime configuration is available through a consistent settings instance, as implemented in backend/app/core/config.py:40."
+        }
+      ],
+      "security_gaps": [
+        {
+          "title": "Predictable Default Demonstration Access Token",
+          "description": "The configuration provides a literal default demonstration access token. If an environment does not override this value, callers can rely on a source-visible token value for access behavior that consumes this setting.",
+          "related_fr_ids": [
+            "FR-7.2"
+          ],
+          "source": "backend/app/core/config.py:15"
+        },
+        {
+          "title": "Source-Visible Default Manifest Signing Secret",
+          "description": "The configuration provides a literal default manifest signing secret. If this value is used outside development without an environment override, signed manifests can be produced or validated with a source-visible secret.",
+          "related_fr_ids": [
+            "FR-7.2"
+          ],
+          "source": "backend/app/core/config.py:20"
+        }
+      ],
+      "data_contracts": [],
+      "non_functional_requirements": [
+        {
+          "category": "Session Lifetime",
+          "constraint": "The system shall support a configurable session lifetime expressed in seconds, with a default of 15 seconds.",
+          "source": "backend/app/core/config.py:22"
+        }
+      ],
+      "business_rules": [
+        {
+          "id": "BR-7.1",
+          "description": "A configured database URL takes precedence over the local SQLite fallback."
+        },
+        {
+          "id": "BR-7.2",
+          "description": "Blank CORS origin segments shall not appear in the resolved CORS origin list."
+        },
+        {
+          "id": "BR-7.3",
+          "description": "When no database URL is configured, the local database file shall be located at .runtime/catalog.db relative to the application source hierarchy."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Initialize Runtime Settings",
+          "description": "At application configuration initialization, the system creates the shared Settings instance and loads available environment-backed values, including values from .env."
+        },
+        {
+          "title": "Resolve Database Location",
+          "description": "When a consumer requests the resolved database URL, the system returns the configured database URL when present; otherwise, it constructs the local SQLite URL for .runtime/catalog.db."
+        },
+        {
+          "title": "Prepare CORS Origins",
+          "description": "When a consumer requests CORS origins, the system splits the configured comma-separated value, trims each entry, and removes blank values before returning the list."
+        },
+        {
+          "title": "Supply Operational Defaults",
+          "description": "When environment values are absent, the system supplies configured defaults for service startup, media integration, demonstration access, and session behavior."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall load runtime configuration for the catalog service from environment-backed settings so that deployments can supply infrastructure, access, media, and session values without source changes, while providing local development defaults where configuration is absent. The system shall derive a usable database location and normalized CORS origins so dependent application areas, including Community 0 and Community 4, receive consistent runtime settings.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall load settings through Pydantic settings support, read values from a .env file, and ignore unrecognized configuration entries as configured in backend/app/core/config.py:24. | Critical |\n| FR-7.2 | The system shall provide defaults for CORS origins, startup seeding, service port, demonstration access values, media endpoints, manifest signing, DRM licensing, and session lifetime when corresponding environment values are not supplied, as defined in backend/app/core/config.py:12-22. | High |\n| FR-7.3 | The system shall return the configured database URL when database_url is set, as implemented by the configured-value branch in backend/app/core/config.py:29-30. | Critical |\n| FR-7.4 | The system shall construct a local file-backed SQLite URL under .runtime/catalog.db when no database URL is configured, as implemented in backend/app/core/config.py:31-32. | High |\n| FR-7.5 | The system shall split the configured comma-separated CORS origins into a list, trim whitespace from each origin, and omit empty entries, as implemented in backend/app/core/config.py:37. | High |\n| FR-7.6 | The system shall instantiate a shared Settings object for application consumers so that runtime configuration is available through a consistent settings instance, as implemented in backend/app/core/config.py:40. | Medium |\n\n### Security Gaps & Considerations (Identified in Code)\n\n- **Predictable Default Demonstration Access Token** (FR-7.2): The configuration provides a literal default demonstration access token. If an environment does not override this value, callers can rely on a source-visible token value for access behavior that consumes this setting. (`backend/app/core/config.py:15`)\n- **Source-Visible Default Manifest Signing Secret** (FR-7.2): The configuration provides a literal default manifest signing secret. If this value is used outside development without an environment override, signed manifests can be produced or validated with a source-visible secret. (`backend/app/core/config.py:20`)\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Session Lifetime | The system shall support a configurable session lifetime expressed in seconds, with a default of 15 seconds. | backend/app/core/config.py:22 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A configured database URL takes precedence over the local SQLite fallback. |\n| BR-7.2 | Blank CORS origin segments shall not appear in the resolved CORS origin list. |\n| BR-7.3 | When no database URL is configured, the local database file shall be located at .runtime/catalog.db relative to the application source hierarchy. |\n\n### Process Flow\n\n1. **Initialize Runtime Settings**: At application configuration initialization, the system creates the shared Settings instance and loads available environment-backed values, including values from .env.\n2. **Resolve Database Location**: When a consumer requests the resolved database URL, the system returns the configured database URL when present; otherwise, it constructs the local SQLite URL for .runtime/catalog.db.\n3. **Prepare CORS Origins**: When a consumer requests CORS origins, the system splits the configured comma-separated value, trims each entry, and removes blank values before returning the list.\n4. **Supply Operational Defaults**: When environment values are absent, the system supplies configured defaults for service startup, media integration, demonstration access, and session behavior.\n",
+      "point_of_truth": {
+        "node_id": "backend_app_core_config_settings",
+        "file": "backend/app/core/config.py",
+        "line_start": 8,
+        "line_end": 8,
+        "snippet": "class Settings(BaseSettings):"
+      }
+    },
+    {
+      "id": "backend_app_core_config",
+      "title": "Application Configuration Loading",
+      "kind": "file",
+      "business_requirement": "The system shall load runtime configuration for the catalog service from environment-backed settings, provide documented development defaults where configuration is absent, and derive normalized values needed by startup, database, and playback-related operations. This capability ensures that deployment-specific values can be supplied without source changes while dependent areas, including Community 0, Community 1, and Community 4, receive consistent configuration.",
+      "functional_requirements": [
+        {
+          "id": "FR-7.1",
+          "name": "Load Environment-Backed Settings",
+          "priority": "Critical",
+          "description": "The system shall construct application settings from environment values and the .env file, while ignoring unrecognized configuration entries, as configured by SettingsConfigDict(env_file=\".env\", extra=\"ignore\") in backend/app/core/config.py:23."
+        },
+        {
+          "id": "FR-7.2",
+          "name": "Provide Runtime Configuration Defaults",
+          "priority": "High",
+          "description": "The system shall provide defaults for CORS origins, startup seeding, service port, manifest and DRM endpoints, and session lifetime when corresponding environment values are not supplied, as defined in backend/app/core/config.py:11-21."
+        },
+        {
+          "id": "FR-7.3",
+          "name": "Resolve the Database Connection URL",
+          "priority": "Critical",
+          "description": "The system shall use the configured database_url when present and shall otherwise return an asynchronous SQLite URL targeting .runtime/catalog.db beneath the application root, as implemented by resolved_database_url in backend/app/core/config.py:28-31."
+        },
+        {
+          "id": "FR-7.4",
+          "name": "Normalize CORS Origins",
+          "priority": "High",
+          "description": "The system shall split the configured comma-separated CORS origins value, trim whitespace from each origin, and exclude empty entries before exposing the origin list, as implemented by cors_origin_list in backend/app/core/config.py:34-36."
+        },
+        {
+          "id": "FR-7.5",
+          "name": "Expose a Shared Settings Instance",
+          "priority": "High",
+          "description": "The system shall instantiate and expose a shared Settings object for consumers that require application configuration, including the dependent functionality in Community 0 and Community 4, as declared in backend/app/core/config.py:38."
+        },
+        {
+          "id": "FR-7.6",
+          "name": "Configure Session Expiration",
+          "priority": "High",
+          "description": "The system shall make the session time-to-live configurable through session_ttl_seconds and shall default that value to 15 seconds when no environment value is supplied, as defined in backend/app/core/config.py:21."
+        }
+      ],
+      "security_gaps": [
+        {
+          "title": "Hard-Coded Demonstration Access Token",
+          "description": "The configuration provides a fixed default demo_access_token of \"lantern-demo-token\". If this default is active in a deployed environment and accepted for access, the token is predictable and available to anyone with source access.",
+          "related_fr_ids": [
+            "FR-7.2"
+          ],
+          "source": "backend/app/core/config.py:14"
+        },
+        {
+          "title": "Hard-Coded Manifest Signing Secret",
+          "description": "The configuration provides a fixed default manifest_signing_secret of \"development-manifest-signing-secret\". If the deployment does not override it, signatures created with this known secret may be reproducible by an unauthorized party.",
+          "related_fr_ids": [
+            "FR-7.2"
+          ],
+          "source": "backend/app/core/config.py:19"
+        }
+      ],
+      "data_contracts": [],
+      "non_functional_requirements": [
+        {
+          "category": "Session Timeout",
+          "constraint": "The default session time-to-live shall be 15 seconds unless overridden through configuration.",
+          "source": "backend/app/core/config.py:21"
+        }
+      ],
+      "business_rules": [
+        {
+          "id": "BR-7.1",
+          "description": "A configured database URL takes precedence over the local SQLite fallback."
+        },
+        {
+          "id": "BR-7.2",
+          "description": "Blank CORS-origin segments are excluded after comma splitting and whitespace trimming."
+        },
+        {
+          "id": "BR-7.3",
+          "description": "Unrecognized entries in the environment configuration source are ignored."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Create Settings",
+          "description": "At module initialization, the system creates a Settings instance that reads supported values from the environment and the .env file."
+        },
+        {
+          "title": "Apply Defaults and Overrides",
+          "description": "The system uses supplied environment values where present and retains declared defaults for values that are absent."
+        },
+        {
+          "title": "Resolve Derived Values",
+          "description": "When a consumer requests the database URL, the system returns the configured URL or derives a local asynchronous SQLite URL for .runtime/catalog.db."
+        },
+        {
+          "title": "Prepare CORS Origins",
+          "description": "When a consumer requests CORS origins, the system splits the configured string, trims each value, and removes empty values before returning the list."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall load runtime configuration for the catalog service from environment-backed settings, provide documented development defaults where configuration is absent, and derive normalized values needed by startup, database, and playback-related operations. This capability ensures that deployment-specific values can be supplied without source changes while dependent areas, including Community 0, Community 1, and Community 4, receive consistent configuration.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall construct application settings from environment values and the .env file, while ignoring unrecognized configuration entries, as configured by SettingsConfigDict(env_file=\".env\", extra=\"ignore\") in backend/app/core/config.py:23. | Critical |\n| FR-7.2 | The system shall provide defaults for CORS origins, startup seeding, service port, manifest and DRM endpoints, and session lifetime when corresponding environment values are not supplied, as defined in backend/app/core/config.py:11-21. | High |\n| FR-7.3 | The system shall use the configured database_url when present and shall otherwise return an asynchronous SQLite URL targeting .runtime/catalog.db beneath the application root, as implemented by resolved_database_url in backend/app/core/config.py:28-31. | Critical |\n| FR-7.4 | The system shall split the configured comma-separated CORS origins value, trim whitespace from each origin, and exclude empty entries before exposing the origin list, as implemented by cors_origin_list in backend/app/core/config.py:34-36. | High |\n| FR-7.5 | The system shall instantiate and expose a shared Settings object for consumers that require application configuration, including the dependent functionality in Community 0 and Community 4, as declared in backend/app/core/config.py:38. | High |\n| FR-7.6 | The system shall make the session time-to-live configurable through session_ttl_seconds and shall default that value to 15 seconds when no environment value is supplied, as defined in backend/app/core/config.py:21. | High |\n\n### Security Gaps & Considerations (Identified in Code)\n\n- **Hard-Coded Demonstration Access Token** (FR-7.2): The configuration provides a fixed default demo_access_token of \"lantern-demo-token\". If this default is active in a deployed environment and accepted for access, the token is predictable and available to anyone with source access. (`backend/app/core/config.py:14`)\n- **Hard-Coded Manifest Signing Secret** (FR-7.2): The configuration provides a fixed default manifest_signing_secret of \"development-manifest-signing-secret\". If the deployment does not override it, signatures created with this known secret may be reproducible by an unauthorized party. (`backend/app/core/config.py:19`)\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Session Timeout | The default session time-to-live shall be 15 seconds unless overridden through configuration. | backend/app/core/config.py:21 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A configured database URL takes precedence over the local SQLite fallback. |\n| BR-7.2 | Blank CORS-origin segments are excluded after comma splitting and whitespace trimming. |\n| BR-7.3 | Unrecognized entries in the environment configuration source are ignored. |\n\n### Process Flow\n\n1. **Create Settings**: At module initialization, the system creates a Settings instance that reads supported values from the environment and the .env file.\n2. **Apply Defaults and Overrides**: The system uses supplied environment values where present and retains declared defaults for values that are absent.\n3. **Resolve Derived Values**: When a consumer requests the database URL, the system returns the configured URL or derives a local asynchronous SQLite URL for .runtime/catalog.db.\n4. **Prepare CORS Origins**: When a consumer requests CORS origins, the system splits the configured string, trims each value, and removes empty values before returning the list.\n",
+      "point_of_truth": {
+        "node_id": "backend_app_core_config",
+        "file": "backend/app/core/config.py",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "\"\"\"Load application configuration from the environment.\"\"\""
+      }
+    },
+    {
+      "id": "backend_app_core_config_settings_resolved_database_url",
+      "title": "Database URL Resolution for Runtime Storage",
+      "kind": "function",
+      "business_requirement": "The system shall resolve a database connection URL from runtime configuration so that deployments can supply their own storage endpoint while local execution remains operational without explicit database configuration. When no database URL is configured, the system shall provide a deterministic file-backed SQLite location for the catalog service.",
+      "functional_requirements": [
+        {
+          "id": "FR-7.1",
+          "name": "Prefer Configured Database URL",
+          "priority": "Critical",
+          "description": "The system shall return the configured database URL without modification when the database_url setting has a value. backend/app/core/config.py:27"
+        },
+        {
+          "id": "FR-7.2",
+          "name": "Provide Local Storage Fallback",
+          "priority": "Critical",
+          "description": "The system shall resolve a local file-backed SQLite database URL when no database_url setting is configured, ensuring that runtime storage is available by default. backend/app/core/config.py:27"
+        },
+        {
+          "id": "FR-7.3",
+          "name": "Locate Fallback Under Runtime Directory",
+          "priority": "High",
+          "description": "The system shall construct the fallback database file location beneath the application .runtime directory using the catalog.db filename. backend/app/core/config.py:27"
+        },
+        {
+          "id": "FR-7.4",
+          "name": "Use Async SQLite Connection Format",
+          "priority": "High",
+          "description": "The system shall format the fallback connection string with the sqlite+aiosqlite scheme so that consumers can use the local SQLite database through the asynchronous SQLite driver. backend/app/core/config.py:27"
+        },
+        {
+          "id": "FR-7.5",
+          "name": "Resolve an Absolute Fallback Location",
+          "priority": "Medium",
+          "description": "The system shall derive the fallback database location from the resolved configuration-file path rather than the process working directory, so runtime storage selection remains stable across launch locations. backend/app/core/config.py:27"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-7.1",
+          "description": "A non-empty configured database_url takes precedence over the local SQLite fallback."
+        },
+        {
+          "id": "BR-7.2",
+          "description": "When database_url is absent or empty, the fallback database filename is catalog.db under the application .runtime directory."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Read Runtime Database Configuration",
+          "description": "The system reads the database_url setting from the runtime configuration instance."
+        },
+        {
+          "title": "Return Configured Connection URL",
+          "description": "When database_url has a value, the system returns that value as the resolved database URL."
+        },
+        {
+          "title": "Derive Local Database Location",
+          "description": "When database_url is not configured, the system resolves the configuration file location and derives the .runtime/catalog.db location beneath the application directory."
+        },
+        {
+          "title": "Format SQLite Connection URL",
+          "description": "The system formats the derived local path as a sqlite+aiosqlite URL and returns it for runtime storage initialization."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall resolve a database connection URL from runtime configuration so that deployments can supply their own storage endpoint while local execution remains operational without explicit database configuration. When no database URL is configured, the system shall provide a deterministic file-backed SQLite location for the catalog service.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall return the configured database URL without modification when the database_url setting has a value. backend/app/core/config.py:27 | Critical |\n| FR-7.2 | The system shall resolve a local file-backed SQLite database URL when no database_url setting is configured, ensuring that runtime storage is available by default. backend/app/core/config.py:27 | Critical |\n| FR-7.3 | The system shall construct the fallback database file location beneath the application .runtime directory using the catalog.db filename. backend/app/core/config.py:27 | High |\n| FR-7.4 | The system shall format the fallback connection string with the sqlite+aiosqlite scheme so that consumers can use the local SQLite database through the asynchronous SQLite driver. backend/app/core/config.py:27 | High |\n| FR-7.5 | The system shall derive the fallback database location from the resolved configuration-file path rather than the process working directory, so runtime storage selection remains stable across launch locations. backend/app/core/config.py:27 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A non-empty configured database_url takes precedence over the local SQLite fallback. |\n| BR-7.2 | When database_url is absent or empty, the fallback database filename is catalog.db under the application .runtime directory. |\n\n### Process Flow\n\n1. **Read Runtime Database Configuration**: The system reads the database_url setting from the runtime configuration instance.\n2. **Return Configured Connection URL**: When database_url has a value, the system returns that value as the resolved database URL.\n3. **Derive Local Database Location**: When database_url is not configured, the system resolves the configuration file location and derives the .runtime/catalog.db location beneath the application directory.\n4. **Format SQLite Connection URL**: The system formats the derived local path as a sqlite+aiosqlite URL and returns it for runtime storage initialization.\n",
+      "point_of_truth": {
+        "node_id": "backend_app_core_config_settings_resolved_database_url",
+        "file": "backend/app/core/config.py",
+        "line_start": 27,
+        "line_end": 27,
+        "snippet": "def resolved_database_url(self) -> str:"
+      }
+    },
+    {
+      "id": "backend_app_core_database_prepare_sqlite_path",
+      "title": "SQLite Storage Path Preparation",
+      "kind": "function",
+      "business_requirement": "The system shall prepare the filesystem location required by a file-backed SQLite database before database resources are initialized, so that configured SQLite storage can be created without failing because its parent directory does not exist. It shall limit this preparation to applicable SQLite URLs and shall not create directories for in-memory database connections.",
+      "functional_requirements": [
+        {
+          "id": "FR-7.1",
+          "name": "Parse the configured database URL",
+          "priority": "Critical",
+          "description": "The system shall parse the supplied database connection URL through SQLAlchemy URL parsing before evaluating its driver or database location. backend/app/core/database.py:18"
+        },
+        {
+          "id": "FR-7.2",
+          "name": "Restrict preparation to SQLite drivers",
+          "priority": "Critical",
+          "description": "The system shall prepare a storage path only when the parsed URL driver name begins with \"sqlite\", preventing filesystem preparation for non-SQLite database URLs. backend/app/core/database.py:19"
+        },
+        {
+          "id": "FR-7.3",
+          "name": "Exclude absent and in-memory database locations",
+          "priority": "High",
+          "description": "The system shall not create a directory when the parsed SQLite URL has no database location or when its database location is \":memory:\", because neither condition represents a file-backed SQLite database. backend/app/core/database.py:19"
+        },
+        {
+          "id": "FR-7.4",
+          "name": "Create missing parent directories",
+          "priority": "Critical",
+          "description": "The system shall create the parent directory of an eligible SQLite database file path, including any missing ancestor directories, before the SQLite database is used. backend/app/core/database.py:20"
+        },
+        {
+          "id": "FR-7.5",
+          "name": "Allow existing storage directories",
+          "priority": "High",
+          "description": "The system shall treat an already existing parent directory as acceptable and shall not fail solely because that directory is already present. backend/app/core/database.py:20"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-7.1",
+          "description": "Filesystem preparation applies only to file-backed SQLite database URLs."
+        },
+        {
+          "id": "BR-7.2",
+          "description": "The in-memory SQLite database identifier \":memory:\" shall not result in directory creation."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive Database URL",
+          "description": "The capability receives the configured database URL for inspection before database resources are initialized."
+        },
+        {
+          "title": "Parse and Qualify SQLite Storage",
+          "description": "The capability parses the URL and determines whether it identifies a SQLite driver with a non-empty, non-memory database location."
+        },
+        {
+          "title": "Prepare Parent Directory",
+          "description": "For a qualified file-backed SQLite location, the capability creates the database file's parent directory and any required ancestors while accepting directories that already exist."
+        },
+        {
+          "title": "Continue Database Initialization",
+          "description": "After path preparation completes or is correctly skipped, database engine initialization can proceed using the configured database URL."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall prepare the filesystem location required by a file-backed SQLite database before database resources are initialized, so that configured SQLite storage can be created without failing because its parent directory does not exist. It shall limit this preparation to applicable SQLite URLs and shall not create directories for in-memory database connections.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall parse the supplied database connection URL through SQLAlchemy URL parsing before evaluating its driver or database location. backend/app/core/database.py:18 | Critical |\n| FR-7.2 | The system shall prepare a storage path only when the parsed URL driver name begins with \"sqlite\", preventing filesystem preparation for non-SQLite database URLs. backend/app/core/database.py:19 | Critical |\n| FR-7.3 | The system shall not create a directory when the parsed SQLite URL has no database location or when its database location is \":memory:\", because neither condition represents a file-backed SQLite database. backend/app/core/database.py:19 | High |\n| FR-7.4 | The system shall create the parent directory of an eligible SQLite database file path, including any missing ancestor directories, before the SQLite database is used. backend/app/core/database.py:20 | Critical |\n| FR-7.5 | The system shall treat an already existing parent directory as acceptable and shall not fail solely because that directory is already present. backend/app/core/database.py:20 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | Filesystem preparation applies only to file-backed SQLite database URLs. |\n| BR-7.2 | The in-memory SQLite database identifier \":memory:\" shall not result in directory creation. |\n\n### Process Flow\n\n1. **Receive Database URL**: The capability receives the configured database URL for inspection before database resources are initialized.\n2. **Parse and Qualify SQLite Storage**: The capability parses the URL and determines whether it identifies a SQLite driver with a non-empty, non-memory database location.\n3. **Prepare Parent Directory**: For a qualified file-backed SQLite location, the capability creates the database file's parent directory and any required ancestors while accepting directories that already exist.\n4. **Continue Database Initialization**: After path preparation completes or is correctly skipped, database engine initialization can proceed using the configured database URL.\n",
+      "point_of_truth": {
+        "node_id": "backend_app_core_database_prepare_sqlite_path",
+        "file": "backend/app/core/database.py",
+        "line_start": 13,
+        "line_end": 13,
+        "snippet": "def _prepare_sqlite_path(database_url: str) -> None:"
+      }
+    },
+    {
+      "id": "backend_app_core_init",
+      "title": "Core Configuration Resource Exposure",
+      "kind": "file",
+      "business_requirement": "The system shall provide a stable public package interface for core configuration resources so that application components can obtain the Settings type and shared settings instance through a single core import location, reducing coupling to the configuration module’s internal location and supporting consistent configuration access across the application.",
+      "functional_requirements": [
+        {
+          "id": "FR-7.1",
+          "name": "Expose the Settings Type",
+          "priority": "High",
+          "description": "The system shall import and expose the Settings type from the core configuration module through the app.core package interface so consumers can reference the configuration type without importing app.core.config directly. backend/app/core/__init__.py:3"
+        },
+        {
+          "id": "FR-7.2",
+          "name": "Expose Shared Settings Instance",
+          "priority": "Critical",
+          "description": "The system shall import and expose the shared settings instance from the core configuration module through the app.core package interface so consumers use the configured application settings resource. backend/app/core/__init__.py:3"
+        },
+        {
+          "id": "FR-7.3",
+          "name": "Define Explicit Public Exports",
+          "priority": "High",
+          "description": "The system shall define Settings and settings as the only public names exported by wildcard package imports, preventing unspecified package-level names from becoming part of the public interface. backend/app/core/__init__.py:5"
+        },
+        {
+          "id": "FR-7.4",
+          "name": "Preserve Configuration Import Compatibility",
+          "priority": "Medium",
+          "description": "The system shall retain the app.core configuration exposure contract for consumers in Community 0, Community 1, and Community 4 that depend on core configuration resources. backend/app/core/__init__.py:3"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-7.1",
+          "description": "Only Settings and settings are public exports of the app.core package interface."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Load Core Package",
+          "description": "When the app.core package is imported, the package initialization module is evaluated."
+        },
+        {
+          "title": "Resolve Configuration Resources",
+          "description": "The package initialization module imports Settings and settings from app.core.config. backend/app/core/__init__.py:3"
+        },
+        {
+          "title": "Publish Public Interface",
+          "description": "The package initialization module publishes Settings and settings through its explicit __all__ declaration. backend/app/core/__init__.py:5"
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall provide a stable public package interface for core configuration resources so that application components can obtain the Settings type and shared settings instance through a single core import location, reducing coupling to the configuration module’s internal location and supporting consistent configuration access across the application.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall import and expose the Settings type from the core configuration module through the app.core package interface so consumers can reference the configuration type without importing app.core.config directly. backend/app/core/__init__.py:3 | High |\n| FR-7.2 | The system shall import and expose the shared settings instance from the core configuration module through the app.core package interface so consumers use the configured application settings resource. backend/app/core/__init__.py:3 | Critical |\n| FR-7.3 | The system shall define Settings and settings as the only public names exported by wildcard package imports, preventing unspecified package-level names from becoming part of the public interface. backend/app/core/__init__.py:5 | High |\n| FR-7.4 | The system shall retain the app.core configuration exposure contract for consumers in Community 0, Community 1, and Community 4 that depend on core configuration resources. backend/app/core/__init__.py:3 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | Only Settings and settings are public exports of the app.core package interface. |\n\n### Process Flow\n\n1. **Load Core Package**: When the app.core package is imported, the package initialization module is evaluated.\n2. **Resolve Configuration Resources**: The package initialization module imports Settings and settings from app.core.config. backend/app/core/__init__.py:3\n3. **Publish Public Interface**: The package initialization module publishes Settings and settings through its explicit __all__ declaration. backend/app/core/__init__.py:5\n",
+      "point_of_truth": {
+        "node_id": "backend_app_core_init",
+        "file": "backend/app/core/__init__.py",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "\"\"\"Expose core configuration and persistence resources.\"\"\""
+      }
+    },
+    {
+      "id": "backend_app_core_config_settings_cors_origin_list",
+      "title": "CORS Origin List Normalization",
+      "kind": "function",
+      "business_requirement": "The system shall convert the configured comma-separated CORS origin setting into a normalized list of usable origin values so that runtime CORS policy consumers can apply each configured origin consistently and exclude blank configuration entries.",
+      "functional_requirements": [
+        {
+          "id": "FR-7.1",
+          "name": "Read Configured CORS Origins",
+          "priority": "High",
+          "description": "The system shall derive the CORS origin list from the configured `cors_origins` setting when the `cors_origin_list` property is evaluated. backend/app/core/config.py:35"
+        },
+        {
+          "id": "FR-7.2",
+          "name": "Split Comma-Separated Origins",
+          "priority": "High",
+          "description": "The system shall split the configured CORS origins string on commas so that each comma-delimited origin is returned as an individual list candidate. backend/app/core/config.py:35"
+        },
+        {
+          "id": "FR-7.3",
+          "name": "Trim Origin Whitespace",
+          "priority": "High",
+          "description": "The system shall remove leading and trailing whitespace from every comma-delimited CORS origin candidate before including it in the returned list. backend/app/core/config.py:35"
+        },
+        {
+          "id": "FR-7.4",
+          "name": "Exclude Blank Origin Entries",
+          "priority": "Critical",
+          "description": "The system shall exclude empty origin candidates, including candidates made empty by whitespace trimming, from the returned CORS origin list. backend/app/core/config.py:35"
+        },
+        {
+          "id": "FR-7.5",
+          "name": "Return Origin Values as a List",
+          "priority": "Medium",
+          "description": "The system shall return the normalized configured origins as a list of strings for runtime consumers of application settings. backend/app/core/config.py:35"
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-7.1",
+          "description": "A configured origin is eligible for inclusion only when its trimmed value is non-empty."
+        },
+        {
+          "id": "BR-7.2",
+          "description": "Comma characters delimit configured origin values; surrounding whitespace does not form part of an origin value."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Read CORS Origin Configuration",
+          "description": "The settings property reads the current comma-separated `cors_origins` configuration value when an origin list is requested."
+        },
+        {
+          "title": "Separate Origin Candidates",
+          "description": "The property separates the configured string into individual candidates at each comma."
+        },
+        {
+          "title": "Normalize Candidate Values",
+          "description": "The property trims surrounding whitespace from each candidate."
+        },
+        {
+          "title": "Return Usable Origins",
+          "description": "The property filters blank normalized candidates and returns the remaining origin strings as a list."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall convert the configured comma-separated CORS origin setting into a normalized list of usable origin values so that runtime CORS policy consumers can apply each configured origin consistently and exclude blank configuration entries.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall derive the CORS origin list from the configured `cors_origins` setting when the `cors_origin_list` property is evaluated. backend/app/core/config.py:35 | High |\n| FR-7.2 | The system shall split the configured CORS origins string on commas so that each comma-delimited origin is returned as an individual list candidate. backend/app/core/config.py:35 | High |\n| FR-7.3 | The system shall remove leading and trailing whitespace from every comma-delimited CORS origin candidate before including it in the returned list. backend/app/core/config.py:35 | High |\n| FR-7.4 | The system shall exclude empty origin candidates, including candidates made empty by whitespace trimming, from the returned CORS origin list. backend/app/core/config.py:35 | Critical |\n| FR-7.5 | The system shall return the normalized configured origins as a list of strings for runtime consumers of application settings. backend/app/core/config.py:35 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A configured origin is eligible for inclusion only when its trimmed value is non-empty. |\n| BR-7.2 | Comma characters delimit configured origin values; surrounding whitespace does not form part of an origin value. |\n\n### Process Flow\n\n1. **Read CORS Origin Configuration**: The settings property reads the current comma-separated `cors_origins` configuration value when an origin list is requested.\n2. **Separate Origin Candidates**: The property separates the configured string into individual candidates at each comma.\n3. **Normalize Candidate Values**: The property trims surrounding whitespace from each candidate.\n4. **Return Usable Origins**: The property filters blank normalized candidates and returns the remaining origin strings as a list.\n",
+      "point_of_truth": {
+        "node_id": "backend_app_core_config_settings_cors_origin_list",
+        "file": "backend/app/core/config.py",
+        "line_start": 35,
+        "line_end": 35,
+        "snippet": "def cors_origin_list(self) -> list[str]:"
+      }
+    }
+  ],
+  "related": [
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_tests_test_playback_additional",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_tests_test_playback_additional",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "uses",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_app_services_playback_service_playbackservice",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_app_routers_playback",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_tests_test_playback_service",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_tests_test_playback_service",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_app_services_playback_service",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_app_services_playback_service",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "uses",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_app_services_playback_service_playbackdomainerror",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_tests_test_playback_initialize_api",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_4",
+      "title": "Community 4",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_app_core_database",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_4",
+      "title": "Community 4",
+      "relation": "contains",
+      "source_node_id": "backend_app_core_database",
+      "target_node_id": "backend_app_core_database_prepare_sqlite_path",
+      "file": "backend/app/core/database.py",
+      "line_start": 13
+    },
+    {
+      "topic_id": "topic_1",
+      "title": "Community 1",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_app_core_seed",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_4",
+      "title": "Community 4",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_app_main",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "imports_from",
+      "source_node_id": "backend_app_core_config",
+      "target_node_id": "backend_tests_test_playback_heartbeat_api",
+      "file": "backend/app/core/config.py",
+      "line_start": 1
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "calls",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_tests_test_playback_additional_test_service_marks_movies_without_intro_and_rejects_invalid_resume_and_heartbeat",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "calls",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_tests_test_playback_additional_test_service_rejects_foreign_profile_inactive_subscription_and_missing_content",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "calls",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_tests_test_playback_service_test_initialize_rejects_maturity_above_profile_ceiling",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    },
+    {
+      "topic_id": "topic_1",
+      "title": "Community 1",
+      "relation": "references",
+      "source_node_id": "backend_tests_conftest_session_factory",
+      "target_node_id": "path",
+      "file": "",
+      "line_start": 0
+    },
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "calls",
+      "source_node_id": "backend_app_core_config_settings",
+      "target_node_id": "backend_tests_test_playback_service_test_initialize_rejects_when_stream_allowance_is_full",
+      "file": "backend/app/core/config.py",
+      "line_start": 8
+    }
+  ],
+  "markdown": "# Community 7\n\n## Contents\n\n- [1. Environment-Based Application Settings](#1-environment-based-application-settings)\n- [2. Application Configuration Loading](#2-application-configuration-loading)\n- [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage)\n- [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation)\n- [5. Core Configuration Resource Exposure](#5-core-configuration-resource-exposure)\n- [6. CORS Origin List Normalization](#6-cors-origin-list-normalization)\n- [Related topics](#related-topics)\n- [Slice relationships](#slice-relationships)\n- [Area flow](#area-flow)\n- [Appendix A — Requirement ID index](#appendix-a-requirement-id-index)\n- [Appendix B — Source citations](#appendix-b-source-citations)\n\nThis area owns application configuration loading, environment-derived settings, database URL resolution, and CORS origin normalization. It also exposes core configuration resources for consumers and prepares filesystem paths required by SQLite database URLs. These capabilities provide consistent startup configuration to the application areas documented in Community 0, Community 1, and Community 4.\n\n### Slice relationships\n\n```mermaid\nflowchart TD\n  backend_app_core_init[\"core/__init__.py\"] -->|re_exports| backend_app_core_config[\"config.py\"]\n  backend_app_core_init[\"core/__init__.py\"] -->|imports| backend_app_core_config_settings[\"Settings\"]\n  backend_app_core_init[\"core/__init__.py\"] -->|rationale_for| backend_app_core_init_rationale_1[\"backend_app_core_init_rationale_1\"]\n  backend_app_core_config[\"config.py\"] -->|contains| backend_app_core_config_settings[\"Settings\"]\n  backend_app_core_config[\"config.py\"] -->|rationale_for| backend_app_core_config_rationale_1[\"backend_app_core_config_rationale_1\"]\n  backend_app_core_config_settings[\"Settings\"] -->|rationale_for| backend_app_core_config_rationale_9[\"backend_app_core_config_rationale_9\"]\n  backend_app_core_config_settings[\"Settings\"] -->|method| backend_app_core_config_settings_cors_origin_list[\".cors_origin_list#40;#41;\"]\n  backend_app_core_config_settings[\"Settings\"] -->|method| backend_app_core_config_settings_resolved_database_url[\".resolved_database_url#40;#41;\"]\n  backend_app_core_config_settings[\"Settings\"] -->|inherits| basesettings[\"basesettings\"]\n  backend_app_core_config_settings_resolved_database_url[\".resolved_database_url#40;#41;\"] -->|calls| path[\"path\"]\n  backend_app_core_database_prepare_sqlite_path[\"_prepare_sqlite_path#40;#41;\"] -->|calls| path[\"path\"]\n  backend_app_core_database_prepare_sqlite_path[\"_prepare_sqlite_path#40;#41;\"] -->|rationale_for| backend_app_core_database_rationale_14[\"backend_app_core_database_rationale_14\"]\n```\n\n### Area flow\n\n```mermaid\nflowchart TD\n  backend_app_core_init --> backend_app_core_config\n  backend_app_core_init --> backend_app_core_config_settings\n  backend_app_core_config --> backend_app_core_config_settings\n  backend_app_core_config_settings --> backend_app_core_config_settings_resolved_database_url\n  backend_app_core_config_settings --> backend_app_core_config_settings_cors_origin_list\n```\n\n## 1. Environment-Based Application Settings\n\n### Business Requirement\n\nThe system shall load runtime configuration for the catalog service from environment-backed settings so that deployments can supply infrastructure, access, media, and session values without source changes, while providing local development defaults where configuration is absent. The system shall derive a usable database location and normalized CORS origins so dependent application areas, including Community 0 and Community 4, receive consistent runtime settings.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall load settings through Pydantic settings support, read values from a .env file, and ignore unrecognized configuration entries as configured in backend/app/core/config.py:24. | Critical |\n| FR-7.2 | The system shall provide defaults for CORS origins, startup seeding, service port, demonstration access values, media endpoints, manifest signing, DRM licensing, and session lifetime when corresponding environment values are not supplied, as defined in backend/app/core/config.py:12-22. | High |\n| FR-7.3 | The system shall return the configured database URL when database_url is set, as implemented by the configured-value branch in backend/app/core/config.py:29-30. | Critical |\n| FR-7.4 | The system shall construct a local file-backed SQLite URL under .runtime/catalog.db when no database URL is configured, as implemented in backend/app/core/config.py:31-32. | High |\n| FR-7.5 | The system shall split the configured comma-separated CORS origins into a list, trim whitespace from each origin, and omit empty entries, as implemented in backend/app/core/config.py:37. | High |\n| FR-7.6 | The system shall instantiate a shared Settings object for application consumers so that runtime configuration is available through a consistent settings instance, as implemented in backend/app/core/config.py:40. | Medium |\n\n### Security Gaps & Considerations (Identified in Code)\n\n- **Predictable Default Demonstration Access Token** (FR-7.2): The configuration provides a literal default demonstration access token. If an environment does not override this value, callers can rely on a source-visible token value for access behavior that consumes this setting. (`backend/app/core/config.py:15`)\n- **Source-Visible Default Manifest Signing Secret** (FR-7.2): The configuration provides a literal default manifest signing secret. If this value is used outside development without an environment override, signed manifests can be produced or validated with a source-visible secret. (`backend/app/core/config.py:20`)\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Session Lifetime | The system shall support a configurable session lifetime expressed in seconds, with a default of 15 seconds. | backend/app/core/config.py:22 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A configured database URL takes precedence over the local SQLite fallback. |\n| BR-7.2 | Blank CORS origin segments shall not appear in the resolved CORS origin list. |\n| BR-7.3 | When no database URL is configured, the local database file shall be located at .runtime/catalog.db relative to the application source hierarchy. |\n\n### Process Flow\n\n1. **Initialize Runtime Settings**: At application configuration initialization, the system creates the shared Settings instance and loads available environment-backed values, including values from .env.\n2. **Resolve Database Location**: When a consumer requests the resolved database URL, the system returns the configured database URL when present; otherwise, it constructs the local SQLite URL for .runtime/catalog.db.\n3. **Prepare CORS Origins**: When a consumer requests CORS origins, the system splits the configured comma-separated value, trims each entry, and removes blank values before returning the list.\n4. **Supply Operational Defaults**: When environment values are absent, the system supplies configured defaults for service startup, media integration, demonstration access, and session behavior.\n\n## 2. Application Configuration Loading\n\n### Business Requirement\n\nThe system shall load runtime configuration for the catalog service from environment-backed settings, provide documented development defaults where configuration is absent, and derive normalized values needed by startup, database, and playback-related operations. This capability ensures that deployment-specific values can be supplied without source changes while dependent areas, including Community 0, Community 1, and Community 4, receive consistent configuration.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall construct application settings from environment values and the .env file, while ignoring unrecognized configuration entries, as configured by SettingsConfigDict(env_file=\".env\", extra=\"ignore\") in backend/app/core/config.py:23. | Critical |\n| FR-7.2 | The system shall provide defaults for CORS origins, startup seeding, service port, manifest and DRM endpoints, and session lifetime when corresponding environment values are not supplied, as defined in backend/app/core/config.py:11-21. | High |\n| FR-7.3 | The system shall use the configured database_url when present and shall otherwise return an asynchronous SQLite URL targeting .runtime/catalog.db beneath the application root, as implemented by resolved_database_url in backend/app/core/config.py:28-31. | Critical |\n| FR-7.4 | The system shall split the configured comma-separated CORS origins value, trim whitespace from each origin, and exclude empty entries before exposing the origin list, as implemented by cors_origin_list in backend/app/core/config.py:34-36. | High |\n| FR-7.5 | The system shall instantiate and expose a shared Settings object for consumers that require application configuration, including the dependent functionality in Community 0 and Community 4, as declared in backend/app/core/config.py:38. | High |\n| FR-7.6 | The system shall make the session time-to-live configurable through session_ttl_seconds and shall default that value to 15 seconds when no environment value is supplied, as defined in backend/app/core/config.py:21. | High |\n\n### Security Gaps & Considerations (Identified in Code)\n\n- **Hard-Coded Demonstration Access Token** (FR-7.2): The configuration provides a fixed default demo_access_token of \"lantern-demo-token\". If this default is active in a deployed environment and accepted for access, the token is predictable and available to anyone with source access. (`backend/app/core/config.py:14`)\n- **Hard-Coded Manifest Signing Secret** (FR-7.2): The configuration provides a fixed default manifest_signing_secret of \"development-manifest-signing-secret\". If the deployment does not override it, signatures created with this known secret may be reproducible by an unauthorized party. (`backend/app/core/config.py:19`)\n\n### Non-Functional Requirements\n\n| Category | Constraint | Source |\n|:---|:---|:---|\n| Session Timeout | The default session time-to-live shall be 15 seconds unless overridden through configuration. | backend/app/core/config.py:21 |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A configured database URL takes precedence over the local SQLite fallback. |\n| BR-7.2 | Blank CORS-origin segments are excluded after comma splitting and whitespace trimming. |\n| BR-7.3 | Unrecognized entries in the environment configuration source are ignored. |\n\n### Process Flow\n\n1. **Create Settings**: At module initialization, the system creates a Settings instance that reads supported values from the environment and the .env file.\n2. **Apply Defaults and Overrides**: The system uses supplied environment values where present and retains declared defaults for values that are absent.\n3. **Resolve Derived Values**: When a consumer requests the database URL, the system returns the configured URL or derives a local asynchronous SQLite URL for .runtime/catalog.db.\n4. **Prepare CORS Origins**: When a consumer requests CORS origins, the system splits the configured string, trims each value, and removes empty values before returning the list.\n\n## 3. Database URL Resolution for Runtime Storage\n\n### Business Requirement\n\nThe system shall resolve a database connection URL from runtime configuration so that deployments can supply their own storage endpoint while local execution remains operational without explicit database configuration. When no database URL is configured, the system shall provide a deterministic file-backed SQLite location for the catalog service.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall return the configured database URL without modification when the database_url setting has a value. backend/app/core/config.py:27 | Critical |\n| FR-7.2 | The system shall resolve a local file-backed SQLite database URL when no database_url setting is configured, ensuring that runtime storage is available by default. backend/app/core/config.py:27 | Critical |\n| FR-7.3 | The system shall construct the fallback database file location beneath the application .runtime directory using the catalog.db filename. backend/app/core/config.py:27 | High |\n| FR-7.4 | The system shall format the fallback connection string with the sqlite+aiosqlite scheme so that consumers can use the local SQLite database through the asynchronous SQLite driver. backend/app/core/config.py:27 | High |\n| FR-7.5 | The system shall derive the fallback database location from the resolved configuration-file path rather than the process working directory, so runtime storage selection remains stable across launch locations. backend/app/core/config.py:27 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A non-empty configured database_url takes precedence over the local SQLite fallback. |\n| BR-7.2 | When database_url is absent or empty, the fallback database filename is catalog.db under the application .runtime directory. |\n\n### Process Flow\n\n1. **Read Runtime Database Configuration**: The system reads the database_url setting from the runtime configuration instance.\n2. **Return Configured Connection URL**: When database_url has a value, the system returns that value as the resolved database URL.\n3. **Derive Local Database Location**: When database_url is not configured, the system resolves the configuration file location and derives the .runtime/catalog.db location beneath the application directory.\n4. **Format SQLite Connection URL**: The system formats the derived local path as a sqlite+aiosqlite URL and returns it for runtime storage initialization.\n\n## 4. SQLite Storage Path Preparation\n\n### Business Requirement\n\nThe system shall prepare the filesystem location required by a file-backed SQLite database before database resources are initialized, so that configured SQLite storage can be created without failing because its parent directory does not exist. It shall limit this preparation to applicable SQLite URLs and shall not create directories for in-memory database connections.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall parse the supplied database connection URL through SQLAlchemy URL parsing before evaluating its driver or database location. backend/app/core/database.py:18 | Critical |\n| FR-7.2 | The system shall prepare a storage path only when the parsed URL driver name begins with \"sqlite\", preventing filesystem preparation for non-SQLite database URLs. backend/app/core/database.py:19 | Critical |\n| FR-7.3 | The system shall not create a directory when the parsed SQLite URL has no database location or when its database location is \":memory:\", because neither condition represents a file-backed SQLite database. backend/app/core/database.py:19 | High |\n| FR-7.4 | The system shall create the parent directory of an eligible SQLite database file path, including any missing ancestor directories, before the SQLite database is used. backend/app/core/database.py:20 | Critical |\n| FR-7.5 | The system shall treat an already existing parent directory as acceptable and shall not fail solely because that directory is already present. backend/app/core/database.py:20 | High |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | Filesystem preparation applies only to file-backed SQLite database URLs. |\n| BR-7.2 | The in-memory SQLite database identifier \":memory:\" shall not result in directory creation. |\n\n### Process Flow\n\n1. **Receive Database URL**: The capability receives the configured database URL for inspection before database resources are initialized.\n2. **Parse and Qualify SQLite Storage**: The capability parses the URL and determines whether it identifies a SQLite driver with a non-empty, non-memory database location.\n3. **Prepare Parent Directory**: For a qualified file-backed SQLite location, the capability creates the database file's parent directory and any required ancestors while accepting directories that already exist.\n4. **Continue Database Initialization**: After path preparation completes or is correctly skipped, database engine initialization can proceed using the configured database URL.\n\n## 5. Core Configuration Resource Exposure\n\n### Business Requirement\n\nThe system shall provide a stable public package interface for core configuration resources so that application components can obtain the Settings type and shared settings instance through a single core import location, reducing coupling to the configuration module’s internal location and supporting consistent configuration access across the application.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall import and expose the Settings type from the core configuration module through the app.core package interface so consumers can reference the configuration type without importing app.core.config directly. backend/app/core/__init__.py:3 | High |\n| FR-7.2 | The system shall import and expose the shared settings instance from the core configuration module through the app.core package interface so consumers use the configured application settings resource. backend/app/core/__init__.py:3 | Critical |\n| FR-7.3 | The system shall define Settings and settings as the only public names exported by wildcard package imports, preventing unspecified package-level names from becoming part of the public interface. backend/app/core/__init__.py:5 | High |\n| FR-7.4 | The system shall retain the app.core configuration exposure contract for consumers in Community 0, Community 1, and Community 4 that depend on core configuration resources. backend/app/core/__init__.py:3 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | Only Settings and settings are public exports of the app.core package interface. |\n\n### Process Flow\n\n1. **Load Core Package**: When the app.core package is imported, the package initialization module is evaluated.\n2. **Resolve Configuration Resources**: The package initialization module imports Settings and settings from app.core.config. backend/app/core/__init__.py:3\n3. **Publish Public Interface**: The package initialization module publishes Settings and settings through its explicit __all__ declaration. backend/app/core/__init__.py:5\n\n## 6. CORS Origin List Normalization\n\n### Business Requirement\n\nThe system shall convert the configured comma-separated CORS origin setting into a normalized list of usable origin values so that runtime CORS policy consumers can apply each configured origin consistently and exclude blank configuration entries.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-7.1 | The system shall derive the CORS origin list from the configured `cors_origins` setting when the `cors_origin_list` property is evaluated. backend/app/core/config.py:35 | High |\n| FR-7.2 | The system shall split the configured CORS origins string on commas so that each comma-delimited origin is returned as an individual list candidate. backend/app/core/config.py:35 | High |\n| FR-7.3 | The system shall remove leading and trailing whitespace from every comma-delimited CORS origin candidate before including it in the returned list. backend/app/core/config.py:35 | High |\n| FR-7.4 | The system shall exclude empty origin candidates, including candidates made empty by whitespace trimming, from the returned CORS origin list. backend/app/core/config.py:35 | Critical |\n| FR-7.5 | The system shall return the normalized configured origins as a list of strings for runtime consumers of application settings. backend/app/core/config.py:35 | Medium |\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-7.1 | A configured origin is eligible for inclusion only when its trimmed value is non-empty. |\n| BR-7.2 | Comma characters delimit configured origin values; surrounding whitespace does not form part of an origin value. |\n\n### Process Flow\n\n1. **Read CORS Origin Configuration**: The settings property reads the current comma-separated `cors_origins` configuration value when an origin list is requested.\n2. **Separate Origin Candidates**: The property separates the configured string into individual candidates at each comma.\n3. **Normalize Candidate Values**: The property trims surrounding whitespace from each candidate.\n4. **Return Usable Origins**: The property filters blank normalized candidates and returns the remaining origin strings as a list.\n\n## Related topics\n\n| Other topic | Relation | This symbol | Other symbol | Path |\n|:---|:---|:---|:---|:---|\n| Community 0 | imports_from | backend_app_core_config | backend_tests_test_playback_additional | backend/app/core/config.py:1 |\n| Community 0 | imports | backend_app_core_config_settings | backend_tests_test_playback_additional | backend/app/core/config.py:8 |\n| Community 0 | uses | backend_app_core_config_settings | backend_app_services_playback_service_playbackservice | backend/app/core/config.py:8 |\n| Community 0 | imports_from | backend_app_core_config | backend_app_routers_playback | backend/app/core/config.py:1 |\n| Community 0 | imports_from | backend_app_core_config | backend_tests_test_playback_service | backend/app/core/config.py:1 |\n| Community 0 | imports | backend_app_core_config_settings | backend_tests_test_playback_service | backend/app/core/config.py:8 |\n| Community 0 | imports_from | backend_app_core_config | backend_app_services_playback_service | backend/app/core/config.py:1 |\n| Community 0 | imports | backend_app_core_config_settings | backend_app_services_playback_service | backend/app/core/config.py:8 |\n| Community 0 | uses | backend_app_core_config_settings | backend_app_services_playback_service_playbackdomainerror | backend/app/core/config.py:8 |\n| Community 0 | imports_from | backend_app_core_config | backend_tests_test_playback_initialize_api | backend/app/core/config.py:1 |\n| Community 4 | imports_from | backend_app_core_config | backend_app_core_database | backend/app/core/config.py:1 |\n| Community 4 | contains | backend_app_core_database | backend_app_core_database_prepare_sqlite_path | backend/app/core/database.py:13 |\n| Community 1 | imports_from | backend_app_core_config | backend_app_core_seed | backend/app/core/config.py:1 |\n| Community 4 | imports_from | backend_app_core_config | backend_app_main | backend/app/core/config.py:1 |\n| Community 0 | imports_from | backend_app_core_config | backend_tests_test_playback_heartbeat_api | backend/app/core/config.py:1 |\n| Community 0 | calls | backend_app_core_config_settings | backend_tests_test_playback_additional_test_service_marks_movies_without_intro_and_rejects_invalid_resume_and_heartbeat | backend/app/core/config.py:8 |\n| Community 0 | calls | backend_app_core_config_settings | backend_tests_test_playback_additional_test_service_rejects_foreign_profile_inactive_subscription_and_missing_content | backend/app/core/config.py:8 |\n| Community 0 | calls | backend_app_core_config_settings | backend_tests_test_playback_service_test_initialize_rejects_maturity_above_profile_ceiling | backend/app/core/config.py:8 |\n| Community 1 | references | backend_tests_conftest_session_factory | path |  |\n| Community 0 | calls | backend_app_core_config_settings | backend_tests_test_playback_service_test_initialize_rejects_when_stream_allowance_is_full | backend/app/core/config.py:8 |\n\n## Appendix A — Requirement ID index\n\n| ID | Name | Priority | Section |\n|:---|:---|:---|:---|\n| FR-7.1 | Load Environment-Backed Settings | Critical | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| FR-7.2 | Provide Runtime Service Defaults | High | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| FR-7.3 | Resolve Database Connection URL | Critical | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| FR-7.4 | Provide Local SQLite Database Fallback | High | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| FR-7.5 | Normalize CORS Origin Values | High | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| FR-7.6 | Expose Shared Settings Instance | Medium | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| BR-7.1 | A configured database URL takes precedence over the local SQLite fallback. |  | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| BR-7.2 | Blank CORS origin segments shall not appear in the resolved CORS origin list. |  | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| BR-7.3 | When no database URL is configured, the local database file shall be located at .runtime/catalog.db relative to the application source hierarchy. |  | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| FR-7.1 | Load Environment-Backed Settings | Critical | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| FR-7.2 | Provide Runtime Configuration Defaults | High | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| FR-7.3 | Resolve the Database Connection URL | Critical | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| FR-7.4 | Normalize CORS Origins | High | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| FR-7.5 | Expose a Shared Settings Instance | High | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| FR-7.6 | Configure Session Expiration | High | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| BR-7.1 | A configured database URL takes precedence over the local SQLite fallback. |  | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| BR-7.2 | Blank CORS-origin segments are excluded after comma splitting and whitespace trimming. |  | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| BR-7.3 | Unrecognized entries in the environment configuration source are ignored. |  | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| FR-7.1 | Prefer Configured Database URL | Critical | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| FR-7.2 | Provide Local Storage Fallback | Critical | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| FR-7.3 | Locate Fallback Under Runtime Directory | High | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| FR-7.4 | Use Async SQLite Connection Format | High | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| FR-7.5 | Resolve an Absolute Fallback Location | Medium | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| BR-7.1 | A non-empty configured database_url takes precedence over the local SQLite fallback. |  | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| BR-7.2 | When database_url is absent or empty, the fallback database filename is catalog.db under the application .runtime directory. |  | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| FR-7.1 | Parse the configured database URL | Critical | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| FR-7.2 | Restrict preparation to SQLite drivers | Critical | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| FR-7.3 | Exclude absent and in-memory database locations | High | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| FR-7.4 | Create missing parent directories | Critical | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| FR-7.5 | Allow existing storage directories | High | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| BR-7.1 | Filesystem preparation applies only to file-backed SQLite database URLs. |  | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| BR-7.2 | The in-memory SQLite database identifier \":memory:\" shall not result in directory creation. |  | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| FR-7.1 | Expose the Settings Type | High | [5. Core Configuration Resource Exposure](#5-core-configuration-resource-exposure) |\n| FR-7.2 | Expose Shared Settings Instance | Critical | [5. Core Configuration Resource Exposure](#5-core-configuration-resource-exposure) |\n| FR-7.3 | Define Explicit Public Exports | High | [5. Core Configuration Resource Exposure](#5-core-configuration-resource-exposure) |\n| FR-7.4 | Preserve Configuration Import Compatibility | Medium | [5. Core Configuration Resource Exposure](#5-core-configuration-resource-exposure) |\n| BR-7.1 | Only Settings and settings are public exports of the app.core package interface. |  | [5. Core Configuration Resource Exposure](#5-core-configuration-resource-exposure) |\n| FR-7.1 | Read Configured CORS Origins | High | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n| FR-7.2 | Split Comma-Separated Origins | High | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n| FR-7.3 | Trim Origin Whitespace | High | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n| FR-7.4 | Exclude Blank Origin Entries | Critical | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n| FR-7.5 | Return Origin Values as a List | Medium | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n| BR-7.1 | A configured origin is eligible for inclusion only when its trimmed value is non-empty. |  | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n| BR-7.2 | Comma characters delimit configured origin values; surrounding whitespace does not form part of an origin value. |  | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n\n## Appendix B — Source citations\n\n| Symbol / node | Path | Lines | Section |\n|:---|:---|:---|:---|\n| backend_app_core_config_settings | backend/app/core/config.py | 8 | [1. Environment-Based Application Settings](#1-environment-based-application-settings) |\n| backend_app_core_config | backend/app/core/config.py | 1 | [2. Application Configuration Loading](#2-application-configuration-loading) |\n| backend_app_core_config_settings_resolved_database_url | backend/app/core/config.py | 27 | [3. Database URL Resolution for Runtime Storage](#3-database-url-resolution-for-runtime-storage) |\n| backend_app_core_database_prepare_sqlite_path | backend/app/core/database.py | 13 | [4. SQLite Storage Path Preparation](#4-sqlite-storage-path-preparation) |\n| backend_app_core_init | backend/app/core/__init__.py | 1 | [5. Core Configuration Resource Exposure](#5-core-configuration-resource-exposure) |\n| backend_app_core_config_settings_cors_origin_list | backend/app/core/config.py | 35 | [6. CORS Origin List Normalization](#6-cors-origin-list-normalization) |\n",
+  "generation": "llm"
+}

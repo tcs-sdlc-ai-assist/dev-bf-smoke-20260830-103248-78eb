@@ -57,7 +57,7 @@ The Vite development proxy forwards `/api` to `VITE_PROXY_TARGET`; the shipped f
 docker compose up --build
 ```
 
-Services are available at frontend `http://localhost:8080` and backend health `http://localhost:8000/api/health`.
+Services are available at frontend `http://localhost:8080` and backend health `http://localhost:8000/api/health`. The frontend nginx service reverse-proxies same-origin `/api/` requests to the backend service, including `http://localhost:8080/api/health`.
 
 ## Test commands
 

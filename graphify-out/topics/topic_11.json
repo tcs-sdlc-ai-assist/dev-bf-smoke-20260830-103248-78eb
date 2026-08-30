@@ -1,0 +1,105 @@
+{
+  "id": "topic_11",
+  "title": "Community 11",
+  "community_id": 11,
+  "summary": "This area owns asynchronous retrieval of catalog titles by title identifier. The system provides a catalog-title lookup that can return a matching title or no result when no title is available.",
+  "narrative": "",
+  "diagrams": [
+    {
+      "title": "Slice relationships",
+      "mermaid": "flowchart TD\n  backend_app_services_catalog_service_catalogservice_get_title[\".get_title#40;#41;\"] -->|references| backend_app_services_catalog_service_py_catalogtitle[\"backend_app_services_catalog_service_py_catalogtitle\"]\n  backend_app_services_catalog_service_catalogservice_get_title[\".get_title#40;#41;\"] -->|rationale_for| backend_app_services_catalog_service_rationale_31[\"backend_app_services_catalog_service_rationale_31\"]"
+    }
+  ],
+  "subtopics": [
+    {
+      "id": "backend_app_services_catalog_service_catalogservice_get_title",
+      "title": "Catalog Title Lookup",
+      "kind": "function",
+      "business_requirement": "The system shall retrieve catalog metadata for a requested public title identifier only when that title is published, so that consumers receive public catalog information without exposing unavailable or unpublished titles.",
+      "functional_requirements": [
+        {
+          "id": "FR-11.1",
+          "name": "Accept Public Title Identifier",
+          "priority": "High",
+          "description": "The system shall accept a public title UUID string as the lookup identifier when retrieving a catalog title. Cite backend/app/services/catalog_service.py:30."
+        },
+        {
+          "id": "FR-11.2",
+          "name": "Retrieve Published Title Only",
+          "priority": "Critical",
+          "description": "The system shall request title data through the repository's published-title lookup operation, ensuring that the lookup is limited to published titles. Cite backend/app/services/catalog_service.py:36."
+        },
+        {
+          "id": "FR-11.3",
+          "name": "Return Validated Catalog Metadata",
+          "priority": "High",
+          "description": "The system shall validate a retrieved title against the CatalogTitle schema before returning it to the caller. Cite backend/app/services/catalog_service.py:37."
+        },
+        {
+          "id": "FR-11.4",
+          "name": "Represent Unavailable Titles as No Result",
+          "priority": "High",
+          "description": "The system shall return no result when the published-title repository lookup does not return a title. Cite backend/app/services/catalog_service.py:37."
+        }
+      ],
+      "security_gaps": [],
+      "data_contracts": [
+        {
+          "name": "Catalog Title Lookup Result",
+          "language": "python",
+          "body": "CatalogTitle | None"
+        }
+      ],
+      "non_functional_requirements": [],
+      "business_rules": [
+        {
+          "id": "BR-11.1",
+          "description": "Only published catalog titles are eligible for retrieval."
+        },
+        {
+          "id": "BR-11.2",
+          "description": "A title that is unavailable from the published-title lookup shall be represented as no result rather than as catalog metadata."
+        }
+      ],
+      "process_flow": [
+        {
+          "title": "Receive Title Identifier",
+          "description": "The service receives the public title UUID string supplied for the catalog title lookup."
+        },
+        {
+          "title": "Look Up Published Title",
+          "description": "The service awaits the repository published-title lookup using the supplied identifier."
+        },
+        {
+          "title": "Validate Retrieved Metadata",
+          "description": "When the repository returns a title, the service validates the title as a CatalogTitle model."
+        },
+        {
+          "title": "Return Lookup Result",
+          "description": "The service returns the validated CatalogTitle when available; otherwise, it returns no result."
+        }
+      ],
+      "markdown": "### Business Requirement\n\nThe system shall retrieve catalog metadata for a requested public title identifier only when that title is published, so that consumers receive public catalog information without exposing unavailable or unpublished titles.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-11.1 | The system shall accept a public title UUID string as the lookup identifier when retrieving a catalog title. Cite backend/app/services/catalog_service.py:30. | High |\n| FR-11.2 | The system shall request title data through the repository's published-title lookup operation, ensuring that the lookup is limited to published titles. Cite backend/app/services/catalog_service.py:36. | Critical |\n| FR-11.3 | The system shall validate a retrieved title against the CatalogTitle schema before returning it to the caller. Cite backend/app/services/catalog_service.py:37. | High |\n| FR-11.4 | The system shall return no result when the published-title repository lookup does not return a title. Cite backend/app/services/catalog_service.py:37. | High |\n\n### Data Contract Examples\n\n**Catalog Title Lookup Result:**\n\n```python\nCatalogTitle | None\n```\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-11.1 | Only published catalog titles are eligible for retrieval. |\n| BR-11.2 | A title that is unavailable from the published-title lookup shall be represented as no result rather than as catalog metadata. |\n\n### Process Flow\n\n1. **Receive Title Identifier**: The service receives the public title UUID string supplied for the catalog title lookup.\n2. **Look Up Published Title**: The service awaits the repository published-title lookup using the supplied identifier.\n3. **Validate Retrieved Metadata**: When the repository returns a title, the service validates the title as a CatalogTitle model.\n4. **Return Lookup Result**: The service returns the validated CatalogTitle when available; otherwise, it returns no result.\n",
+      "point_of_truth": {
+        "node_id": "backend_app_services_catalog_service_catalogservice_get_title",
+        "file": "backend/app/services/catalog_service.py",
+        "line_start": 30,
+        "line_end": 30,
+        "snippet": "async def get_title(self, title_id: str) -> CatalogTitle | None:"
+      }
+    }
+  ],
+  "related": [
+    {
+      "topic_id": "topic_0",
+      "title": "Community 0",
+      "relation": "method",
+      "source_node_id": "backend_app_services_catalog_service_catalogservice",
+      "target_node_id": "backend_app_services_catalog_service_catalogservice_get_title",
+      "file": "backend/app/services/catalog_service.py",
+      "line_start": 30
+    }
+  ],
+  "markdown": "# Community 11\n\n## Contents\n\n- [1. Catalog Title Lookup](#1-catalog-title-lookup)\n- [Related topics](#related-topics)\n- [Slice relationships](#slice-relationships)\n- [Appendix A — Requirement ID index](#appendix-a-requirement-id-index)\n- [Appendix B — Source citations](#appendix-b-source-citations)\n\nThis area owns asynchronous retrieval of catalog titles by title identifier. The system provides a catalog-title lookup that can return a matching title or no result when no title is available.\n\n### Slice relationships\n\n```mermaid\nflowchart TD\n  backend_app_services_catalog_service_catalogservice_get_title[\".get_title#40;#41;\"] -->|references| backend_app_services_catalog_service_py_catalogtitle[\"backend_app_services_catalog_service_py_catalogtitle\"]\n  backend_app_services_catalog_service_catalogservice_get_title[\".get_title#40;#41;\"] -->|rationale_for| backend_app_services_catalog_service_rationale_31[\"backend_app_services_catalog_service_rationale_31\"]\n```\n\n## 1. Catalog Title Lookup\n\n### Business Requirement\n\nThe system shall retrieve catalog metadata for a requested public title identifier only when that title is published, so that consumers receive public catalog information without exposing unavailable or unpublished titles.\n\n### Functional Requirements\n\n| ID | Requirement | Priority |\n|:---|:---|:---|\n| FR-11.1 | The system shall accept a public title UUID string as the lookup identifier when retrieving a catalog title. Cite backend/app/services/catalog_service.py:30. | High |\n| FR-11.2 | The system shall request title data through the repository's published-title lookup operation, ensuring that the lookup is limited to published titles. Cite backend/app/services/catalog_service.py:36. | Critical |\n| FR-11.3 | The system shall validate a retrieved title against the CatalogTitle schema before returning it to the caller. Cite backend/app/services/catalog_service.py:37. | High |\n| FR-11.4 | The system shall return no result when the published-title repository lookup does not return a title. Cite backend/app/services/catalog_service.py:37. | High |\n\n### Data Contract Examples\n\n**Catalog Title Lookup Result:**\n\n```python\nCatalogTitle | None\n```\n\n### Business Rules\n\n| Rule ID | Description |\n|:---|:---|\n| BR-11.1 | Only published catalog titles are eligible for retrieval. |\n| BR-11.2 | A title that is unavailable from the published-title lookup shall be represented as no result rather than as catalog metadata. |\n\n### Process Flow\n\n1. **Receive Title Identifier**: The service receives the public title UUID string supplied for the catalog title lookup.\n2. **Look Up Published Title**: The service awaits the repository published-title lookup using the supplied identifier.\n3. **Validate Retrieved Metadata**: When the repository returns a title, the service validates the title as a CatalogTitle model.\n4. **Return Lookup Result**: The service returns the validated CatalogTitle when available; otherwise, it returns no result.\n\n## Related topics\n\n| Other topic | Relation | This symbol | Other symbol | Path |\n|:---|:---|:---|:---|:---|\n| Community 0 | method | backend_app_services_catalog_service_catalogservice | backend_app_services_catalog_service_catalogservice_get_title | backend/app/services/catalog_service.py:30 |\n\n## Appendix A — Requirement ID index\n\n| ID | Name | Priority | Section |\n|:---|:---|:---|:---|\n| FR-11.1 | Accept Public Title Identifier | High | [1. Catalog Title Lookup](#1-catalog-title-lookup) |\n| FR-11.2 | Retrieve Published Title Only | Critical | [1. Catalog Title Lookup](#1-catalog-title-lookup) |\n| FR-11.3 | Return Validated Catalog Metadata | High | [1. Catalog Title Lookup](#1-catalog-title-lookup) |\n| FR-11.4 | Represent Unavailable Titles as No Result | High | [1. Catalog Title Lookup](#1-catalog-title-lookup) |\n| BR-11.1 | Only published catalog titles are eligible for retrieval. |  | [1. Catalog Title Lookup](#1-catalog-title-lookup) |\n| BR-11.2 | A title that is unavailable from the published-title lookup shall be represented as no result rather than as catalog metadata. |  | [1. Catalog Title Lookup](#1-catalog-title-lookup) |\n\n## Appendix B — Source citations\n\n| Symbol / node | Path | Lines | Section |\n|:---|:---|:---|:---|\n| backend_app_services_catalog_service_catalogservice_get_title | backend/app/services/catalog_service.py | 30 | [1. Catalog Title Lookup](#1-catalog-title-lookup) |\n",
+  "generation": "llm"
+}
