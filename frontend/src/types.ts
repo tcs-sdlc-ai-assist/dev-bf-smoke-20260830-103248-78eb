@@ -43,3 +43,19 @@ export interface PlaybackSession {
   credits_marker: { start_sec: number };
   heartbeat_interval_sec: number;
 }
+
+export interface PlaybackHeartbeatRequest {
+  session_id: string;
+  profile_id: string;
+  content_id: string;
+  current_position_sec: number;
+  buffered_duration_sec: number;
+  current_bitrate_kbps: number;
+  dropped_frames_delta: number;
+  rebuffer_events_delta: number;
+}
+
+export interface PlaybackHeartbeatResponse {
+  status: 'ACK';
+  terminate_stream: boolean;
+}

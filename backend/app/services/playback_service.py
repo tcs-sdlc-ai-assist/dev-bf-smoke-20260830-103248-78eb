@@ -11,7 +11,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import Settings
 from app.models.account import Profile, Subscription, SubscriptionStatus
 from app.models.catalog import ContentType, Title
-from app.schemas.playback import CreditsMarker, IntroMarkers, PlaybackInitializeRequest, PlaybackInitializeResponse
+from app.schemas.playback import (
+    CreditsMarker,
+    IntroMarkers,
+    PlaybackHeartbeatRequest,
+    PlaybackHeartbeatResponse,
+    PlaybackInitializeRequest,
+    PlaybackInitializeResponse,
+)
 from app.services.resume_store import ResumeStore
 from app.services.session_store import ConcurrentStreamsExceededError, SessionStore
 
@@ -77,7 +84,12 @@ class PlaybackService:
             raise PlaybackDomainError("CONTENT_UNAVAILABLE", "Title is not available for playback.", 404)
         if not self._is_maturity_allowed(profile.maturity_rating_ceiling, title.maturity_rating):
             raise PlaybackDomainError("MATURITY_RESTRICTED", "Profile PIN required for TV-MA content.", 403)
-        session_id = await self._session_store.create(account_id, subscription.max_concurrent_streams)
+        session_id = await self._session_store.create(
+            account_id,
+            subscription.max_concurrent_streams,
+            profile.profile_id,
+            title.title_id,
+        )
         resume_offset = await self._resume_store.get_offset(account_id, profile.profile_id, title.title_id)
         intro_markers = IntroMarkers(skip_available=title.content_type == ContentType.SERIES, start_sec=120 if title.content_type == ContentType.SERIES else None, end_sec=195 if title.content_type == ContentType.SERIES else None)
         return PlaybackInitializeResponse(
@@ -89,6 +101,46 @@ class PlaybackService:
             credits_marker=CreditsMarker(start_sec=3120),
             heartbeat_interval_sec=5,
         )
+
+    async def heartbeat(
+        self, account_id: UUID, request: PlaybackHeartbeatRequest
+    ) -> PlaybackHeartbeatResponse:
+        """Refresh a matching session lock and persist the reported resume position.
+
+        Args:
+            account_id: Authenticated account identifier.
+            request: Session-bound telemetry pulse.
+
+        Returns:
+            The LLD acknowledgement response.
+
+        Raises:
+            PlaybackDomainError: If the session is missing or does not match its profile/content.
+        """
+        active = await self._session_store.refresh(request.session_id)
+        if active is None:
+            raise PlaybackDomainError(
+                "SESSION_NOT_FOUND",
+                "Playback session was not found or has expired.",
+                404,
+            )
+        if (
+            active.account_id != account_id
+            or active.profile_id != request.profile_id
+            or active.content_id != request.content_id
+        ):
+            raise PlaybackDomainError(
+                "SESSION_MISMATCH",
+                "Playback session does not match the requested profile or content.",
+                403,
+            )
+        await self._resume_store.set_offset(
+            account_id,
+            request.profile_id,
+            request.content_id,
+            request.current_position_sec,
+        )
+        return PlaybackHeartbeatResponse()
 
     def _manifest_url(self, content_id: UUID, session_id: UUID) -> str:
         """Build an opaque signed manifest URL from configured media infrastructure.

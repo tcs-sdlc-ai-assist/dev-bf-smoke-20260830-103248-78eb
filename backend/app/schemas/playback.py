@@ -47,3 +47,23 @@ class PlaybackInitializeResponse(BaseModel):
     intro_markers: IntroMarkers
     credits_marker: CreditsMarker
     heartbeat_interval_sec: int = 5
+
+
+class PlaybackHeartbeatRequest(BaseModel):
+    """Represent a telemetry pulse for an already initialized session."""
+
+    session_id: UUID
+    profile_id: UUID
+    content_id: UUID
+    current_position_sec: int = Field(ge=0)
+    buffered_duration_sec: float = Field(ge=0)
+    current_bitrate_kbps: int = Field(ge=0)
+    dropped_frames_delta: int = Field(ge=0)
+    rebuffer_events_delta: int = Field(ge=0)
+
+
+class PlaybackHeartbeatResponse(BaseModel):
+    """Represent the acknowledgement for an accepted telemetry pulse."""
+
+    status: str = "ACK"
+    terminate_stream: bool = False

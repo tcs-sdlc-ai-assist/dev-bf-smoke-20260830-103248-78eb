@@ -42,3 +42,8 @@ class ResumeStore:
             raise ValueError("Resume offset must be non-negative.")
         async with self._lock:
             self._offsets[(account_id, profile_id, content_id)] = offset_sec
+
+    async def clear(self) -> None:
+        """Remove all saved resume positions for test or process-reset use."""
+        async with self._lock:
+            self._offsets.clear()

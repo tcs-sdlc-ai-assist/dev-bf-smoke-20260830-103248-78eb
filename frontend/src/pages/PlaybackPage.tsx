@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 
+import { HeartbeatControls } from '../components/playback/HeartbeatControls';
 import { PlaybackPanel } from '../components/playback/PlaybackPanel';
 import { useCatalog } from '../hooks/useCatalog';
 import { usePlaybackSession } from '../hooks/usePlaybackSession';
@@ -24,7 +25,25 @@ export default function PlaybackPage(): JSX.Element {
         <h1>{title.name}</h1>
         <p className="playback-page__synopsis">{title.synopsis}</p>
         <p className="detail-page__meta">{title.maturity_rating} · {title.genres.join(' / ')}</p>
-        <PlaybackPanel title={title} profileId={demoProfileId} loading={sessionLoading} error={sessionError} session={session} onInitialize={(deviceInfo) => initialize({ profile_id: demoProfileId, content_id: title.title_id, device_info: deviceInfo })} />
+        <PlaybackPanel
+          title={title}
+          profileId={demoProfileId}
+          loading={sessionLoading}
+          error={sessionError}
+          session={session}
+          onInitialize={(deviceInfo) => initialize({
+            profile_id: demoProfileId,
+            content_id: title.title_id,
+            device_info: deviceInfo,
+          })}
+        />
+        {session && (
+          <HeartbeatControls
+            session={session}
+            profileId={demoProfileId}
+            contentId={title.title_id}
+          />
+        )}
         <Link className="back-link" to="/">Return to collection</Link>
       </div>
     </main>
