@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     manifest_base_url: str = "https://media.example.invalid"
     manifest_signing_secret: str = "development-manifest-signing-secret"
     drm_license_server_base_url: str = "https://drm.example.invalid"
+    session_ttl_seconds: int = 15
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

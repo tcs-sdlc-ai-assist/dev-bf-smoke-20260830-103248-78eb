@@ -1,0 +1,64 @@
+run_date: 2026-08-30
+app_type: fullstack
+tech_stack: FastAPI + React/Vite TypeScript + PostgreSQL
+critic:
+  rounds: 5
+  final_verdict: FAIL
+  final_score: 0.0
+  continuation: Human approved final verification after round limit because the only remaining critic item was the temporally dependent test report.
+  substantive_coverage: Round 4 critic passed all coverage items except the report that required post-critic execution results.
+results:
+  backend_unit_and_api:
+    command: TEST_DATABASE_URL='postgresql+asyncpg://cloneflix:cloneflix@127.0.0.1:55432/cloneflix_test' PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests -q
+    result: pass
+    count: 26
+    database: PostgreSQL 16 disposable Docker container
+    notes: Includes catalog, initialization, heartbeat, malformed input, auth, state transition, integration support, and relational constraint tests.
+  frontend_components:
+    command: node node_modules/vitest/vitest.mjs run
+    result: pass
+    files: 3
+    count: 10
+  todo_verifies:
+    - todo: catalog-discovery
+      command: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_catalog_api.py -q
+      result: pass
+      count: 4
+    - todo: playback-initialize
+      command: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_playback_initialize_api.py -q
+      result: pass
+      count: 4
+    - todo: playback-heartbeat
+      command: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_playback_heartbeat_api.py -q
+      result: pass
+      count: 3
+  integration:
+    command: TEST_DATABASE_URL='postgresql+asyncpg://cloneflix:cloneflix@127.0.0.1:55432/cloneflix_test' PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_playback_integration.py -q
+    result: pass
+    count: 2
+    coverage: Catalog discovery to initialize to heartbeat to persisted resume offset, plus unavailable-content failure with no session or resume leakage.
+  e2e_browser_install:
+    command: node node_modules/@playwright/test/cli.js install chromium
+    result: pass
+  e2e:
+    command: node node_modules/@playwright/test/cli.js test
+    result: pass
+    count: 6
+    coverage: Real catalog response and navigation, authenticated initialization, heartbeat acknowledgement and resume persistence, mobile catalog, loading/empty state, and UI-visible unauthorized rejection.
+    console_errors: Captured and asserted absent except for the deliberately intercepted 401 response in its negative test.
+  visual_preflight:
+    result: pass
+    screenshots:
+      - frontend/e2e-artifacts/catalog-mobile.png
+      - frontend/e2e-artifacts/playback-desktop.png
+    review: Dark teal-and-amber consumer media hierarchy is responsive, has one media focal surface per view, and contains no material generic-template or accessibility issue requiring revision.
+  frontend_build:
+    command: node node_modules/vite/bin/vite.js build
+    result: pass
+  compose:
+    command: docker compose up --build -d; curl -fsS http://127.0.0.1:8000/api/health
+    result: pass
+    health_response: '{"status":"ok"}'
+notes:
+  - FastAPI/pytest emitted Python 3.14 deprecation warnings for asyncio inspection and event-loop policy; they did not fail tests.
+  - Container npm audit reported dependency advisories during image build; no automated force upgrade was applied because it could change pinned application behavior.

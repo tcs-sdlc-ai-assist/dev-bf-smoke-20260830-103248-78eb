@@ -22,4 +22,17 @@ describe('CatalogPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Offline');
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
+
+  it('shows the archive loading status before a catalog response resolves', () => {
+    vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise(() => {}) as Promise<Response>);
+    render(<BrowserRouter><CatalogPage /></BrowserRouter>);
+    expect(screen.getByText('Opening the archive')).toBeInTheDocument();
+  });
+
+  it('renders an intentional empty collection state', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ items: [], total: 0 }), { status: 200 }));
+    render(<BrowserRouter><CatalogPage /></BrowserRouter>);
+    expect(await screen.findByText('The collection is taking a breath.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /View / })).not.toBeInTheDocument();
+  });
 });

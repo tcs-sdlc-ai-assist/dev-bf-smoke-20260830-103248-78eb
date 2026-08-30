@@ -1,6 +1,7 @@
 """Provide a real file-backed SQLite application fixture."""
 
 from collections.abc import AsyncGenerator
+import os
 from pathlib import Path
 
 import pytest
@@ -14,16 +15,20 @@ from app.models.catalog import ContentType, Title
 
 @pytest.fixture
 async def session_factory(tmp_path: Path) -> AsyncGenerator[async_sessionmaker[AsyncSession], None]:
-    """Yield a session factory backed by a temporary SQLite file.
+    """Yield a session factory using PostgreSQL when explicitly configured.
 
     Args:
-        tmp_path: Pytest temporary directory.
+        tmp_path: Pytest temporary directory for the default SQLite fallback.
     """
-    engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'catalog-test.db'}")
+    database_url = os.getenv("TEST_DATABASE_URL", f"sqlite+aiosqlite:///{tmp_path / 'catalog-test.db'}")
+    engine = create_async_engine(database_url)
     async with engine.begin() as connection:
         await connection.run_sync(Base.metadata.create_all)
     factory = async_sessionmaker(engine, expire_on_commit=False)
     yield factory
+    async with engine.begin() as connection:
+        for table in reversed(Base.metadata.sorted_tables):
+            await connection.execute(table.delete())
     await engine.dispose()
 
 

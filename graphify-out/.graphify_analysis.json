@@ -1,0 +1,413 @@
+{
+  "communities": {
+    "0": [
+      "backend_app_core_database_get_session",
+      "backend_app_core_database_py_asyncsession",
+      "backend_app_core_database_rationale_37",
+      "backend_app_repositories_catalog_repository",
+      "backend_app_repositories_catalog_repository_catalogrepository",
+      "backend_app_repositories_catalog_repository_rationale_1",
+      "backend_app_repositories_catalog_repository_rationale_12",
+      "backend_app_repositories_init",
+      "backend_app_repositories_init_rationale_1",
+      "backend_app_routers_catalog",
+      "backend_app_routers_catalog_get_catalog_service",
+      "backend_app_routers_catalog_get_title",
+      "backend_app_routers_catalog_list_titles",
+      "backend_app_routers_catalog_py_asyncsession",
+      "backend_app_routers_catalog_py_catalogtitle",
+      "backend_app_routers_catalog_py_catalogtitlepage",
+      "backend_app_routers_catalog_py_get",
+      "backend_app_routers_catalog_rationale_1",
+      "backend_app_routers_catalog_rationale_17",
+      "backend_app_routers_catalog_rationale_34",
+      "backend_app_routers_catalog_rationale_48",
+      "backend_app_routers_init",
+      "backend_app_services_catalog_service",
+      "backend_app_services_catalog_service_catalogservice",
+      "backend_app_services_catalog_service_catalogservice_init",
+      "backend_app_services_catalog_service_rationale_1",
+      "backend_app_services_catalog_service_rationale_11",
+      "backend_app_services_catalog_service_rationale_8",
+      "backend_app_services_init",
+      "backend_app_services_init_rationale_1",
+      "backend_tests_test_catalog_service",
+      "backend_tests_test_catalog_service_py_asyncsession",
+      "backend_tests_test_catalog_service_rationale_1",
+      "backend_tests_test_catalog_service_rationale_10",
+      "backend_tests_test_catalog_service_rationale_17",
+      "backend_tests_test_catalog_service_rationale_24",
+      "backend_tests_test_catalog_service_test_get_title_returns_none_for_unpublished_or_missing_records",
+      "backend_tests_test_catalog_service_test_list_titles_honors_offset_and_limit",
+      "backend_tests_test_catalog_service_test_list_titles_returns_only_published_records",
+      "depends",
+      "ge",
+      "le",
+      "query"
+    ],
+    "1": [
+      "async_sessionmaker",
+      "backend_app_core_database_base",
+      "backend_app_core_database_rationale_25",
+      "backend_app_core_seed",
+      "backend_app_core_seed_rationale_1",
+      "backend_app_models_catalog",
+      "backend_app_models_catalog_contenttype",
+      "backend_app_models_catalog_rationale_1",
+      "backend_app_models_catalog_rationale_15",
+      "backend_app_models_catalog_rationale_22",
+      "backend_app_models_catalog_title",
+      "backend_app_models_init",
+      "backend_app_models_init_rationale_1",
+      "backend_app_repositories_catalog_repository_catalogrepository_get_published",
+      "backend_app_repositories_catalog_repository_catalogrepository_list_published",
+      "backend_app_repositories_catalog_repository_rationale_23",
+      "backend_app_repositories_catalog_repository_rationale_37",
+      "backend_tests_conftest",
+      "backend_tests_conftest_client",
+      "backend_tests_conftest_py_asyncclient",
+      "backend_tests_conftest_py_asyncsession",
+      "backend_tests_conftest_rationale_1",
+      "backend_tests_conftest_rationale_17",
+      "backend_tests_conftest_rationale_32",
+      "backend_tests_conftest_rationale_45",
+      "backend_tests_conftest_seeded_session",
+      "backend_tests_conftest_session_factory",
+      "declarativebase",
+      "fixture",
+      "str"
+    ],
+    "2": [
+      "frontend_src_api_catalog",
+      "frontend_src_api_catalog_fetchcatalogtitle",
+      "frontend_src_api_catalog_fetchcatalogtitles",
+      "frontend_src_api_catalog_request",
+      "frontend_src_app",
+      "frontend_src_app_app",
+      "frontend_src_app_routedapp",
+      "frontend_src_components_catalog_catalograil",
+      "frontend_src_components_catalog_catalograil_catalograil",
+      "frontend_src_components_catalog_catalograil_catalograilprops",
+      "frontend_src_components_catalog_titlecard",
+      "frontend_src_components_catalog_titlecard_titlecard",
+      "frontend_src_components_catalog_titlecard_titlecardprops",
+      "frontend_src_hooks_usecatalog",
+      "frontend_src_hooks_usecatalog_usecatalog",
+      "frontend_src_hooks_usecatalog_usecatalogresult",
+      "frontend_src_main",
+      "frontend_src_pages_catalogpage",
+      "frontend_src_pages_catalogpage_catalogpage",
+      "frontend_src_pages_catalogpage_test",
+      "frontend_src_pages_catalogpage_test_title",
+      "frontend_src_routes",
+      "frontend_src_routes_routes",
+      "frontend_src_routes_titledetailpage",
+      "frontend_src_types",
+      "frontend_src_types_catalogtitle",
+      "frontend_src_types_catalogtitlepage",
+      "frontend_src_types_contenttype"
+    ],
+    "3": [
+      "frontend_tsconfig",
+      "frontend_tsconfig_compileroptions",
+      "frontend_tsconfig_compileroptions_allowjs",
+      "frontend_tsconfig_compileroptions_allowsyntheticdefaultimports",
+      "frontend_tsconfig_compileroptions_esmoduleinterop",
+      "frontend_tsconfig_compileroptions_forceconsistentcasinginfilenames",
+      "frontend_tsconfig_compileroptions_isolatedmodules",
+      "frontend_tsconfig_compileroptions_jsx",
+      "frontend_tsconfig_compileroptions_lib",
+      "frontend_tsconfig_compileroptions_module",
+      "frontend_tsconfig_compileroptions_moduleresolution",
+      "frontend_tsconfig_compileroptions_noemit",
+      "frontend_tsconfig_compileroptions_nounusedlocals",
+      "frontend_tsconfig_compileroptions_nounusedparameters",
+      "frontend_tsconfig_compileroptions_resolvejsonmodule",
+      "frontend_tsconfig_compileroptions_skiplibcheck",
+      "frontend_tsconfig_compileroptions_strict",
+      "frontend_tsconfig_compileroptions_target",
+      "frontend_tsconfig_compileroptions_usedefineforclassfields",
+      "frontend_tsconfig_include",
+      "ref_dom",
+      "ref_dom_iterable",
+      "ref_es2020",
+      "ref_src",
+      "ref_vite_config_ts"
+    ],
+    "4": [
+      "backend_app_core_auth",
+      "backend_app_core_auth_playback_not_available",
+      "backend_app_core_auth_rationale_1",
+      "backend_app_core_auth_rationale_7",
+      "backend_app_core_database",
+      "backend_app_core_database_create_development_schema",
+      "backend_app_core_database_dispose_engine",
+      "backend_app_core_database_rationale_1",
+      "backend_app_core_database_rationale_43",
+      "backend_app_core_database_rationale_49",
+      "backend_app_core_seed_py_asyncsession",
+      "backend_app_core_seed_rationale_14",
+      "backend_app_core_seed_seed_database",
+      "backend_app_main",
+      "backend_app_main_health",
+      "backend_app_main_lifespan",
+      "backend_app_main_py_get",
+      "backend_app_main_rationale_1",
+      "backend_app_main_rationale_17",
+      "backend_app_main_rationale_33",
+      "fastapi"
+    ],
+    "5": [
+      "frontend_package",
+      "frontend_package_dependencies",
+      "frontend_package_dependencies_react",
+      "frontend_package_dependencies_react_dom",
+      "frontend_package_dependencies_react_router_dom",
+      "frontend_package_dependencies_vite",
+      "frontend_package_dependencies_vitejs_plugin_react",
+      "frontend_package_name",
+      "frontend_package_private",
+      "frontend_package_scripts",
+      "frontend_package_scripts_build",
+      "frontend_package_scripts_dev",
+      "frontend_package_scripts_test",
+      "frontend_package_type",
+      "frontend_package_version",
+      "react",
+      "react_dom",
+      "react_router_dom",
+      "vite",
+      "vitejs_plugin_react"
+    ],
+    "6": [
+      "frontend_package_devdependencies",
+      "frontend_package_devdependencies_jsdom",
+      "frontend_package_devdependencies_playwright_test",
+      "frontend_package_devdependencies_testing_library_jest_dom",
+      "frontend_package_devdependencies_testing_library_react",
+      "frontend_package_devdependencies_testing_library_user_event",
+      "frontend_package_devdependencies_types_react",
+      "frontend_package_devdependencies_types_react_dom",
+      "frontend_package_devdependencies_typescript",
+      "frontend_package_devdependencies_vitest",
+      "jsdom",
+      "playwright_test",
+      "testing_library_jest_dom",
+      "testing_library_react",
+      "testing_library_user_event",
+      "types_react",
+      "types_react_dom",
+      "typescript",
+      "vitest"
+    ],
+    "7": [
+      "backend_app_core_config",
+      "backend_app_core_config_rationale_1",
+      "backend_app_core_config_rationale_20",
+      "backend_app_core_config_rationale_28",
+      "backend_app_core_config_rationale_9",
+      "backend_app_core_config_settings",
+      "backend_app_core_config_settings_cors_origin_list",
+      "backend_app_core_config_settings_resolved_database_url",
+      "backend_app_core_database_prepare_sqlite_path",
+      "backend_app_core_database_rationale_14",
+      "backend_app_core_init",
+      "backend_app_core_init_rationale_1",
+      "basesettings",
+      "path"
+    ],
+    "8": [
+      "backend_tests_test_catalog_api",
+      "backend_tests_test_catalog_api_py_asyncclient",
+      "backend_tests_test_catalog_api_rationale_1",
+      "backend_tests_test_catalog_api_rationale_14",
+      "backend_tests_test_catalog_api_rationale_24",
+      "backend_tests_test_catalog_api_rationale_31",
+      "backend_tests_test_catalog_api_rationale_7",
+      "backend_tests_test_catalog_api_test_catalog_lists_only_published_titles_with_pagination",
+      "backend_tests_test_catalog_api_test_catalog_rejects_invalid_pagination_bounds",
+      "backend_tests_test_catalog_api_test_catalog_returns_404_for_missing_title",
+      "backend_tests_test_catalog_api_test_health_is_database_independent"
+    ],
+    "9": [
+      "backend_app_schemas_catalog",
+      "backend_app_schemas_catalog_catalogtitle",
+      "backend_app_schemas_catalog_catalogtitlepage",
+      "backend_app_schemas_catalog_rationale_1",
+      "backend_app_schemas_catalog_rationale_11",
+      "backend_app_schemas_catalog_rationale_30",
+      "backend_app_schemas_init",
+      "backend_app_schemas_init_rationale_1",
+      "basemodel"
+    ],
+    "10": [
+      "backend_app_repositories_catalog_repository_catalogrepository_init",
+      "backend_app_repositories_catalog_repository_py_asyncsession",
+      "backend_app_repositories_catalog_repository_rationale_15"
+    ],
+    "11": [
+      "backend_app_services_catalog_service_catalogservice_get_title",
+      "backend_app_services_catalog_service_py_catalogtitle",
+      "backend_app_services_catalog_service_rationale_31"
+    ],
+    "12": [
+      "backend_app_services_catalog_service_catalogservice_list_titles",
+      "backend_app_services_catalog_service_py_catalogtitlepage",
+      "backend_app_services_catalog_service_rationale_19"
+    ],
+    "13": [
+      "backend_app_init",
+      "backend_app_init_rationale_1"
+    ],
+    "14": [
+      "backend_tests_init",
+      "backend_tests_init_rationale_1"
+    ],
+    "15": [
+      "frontend_src_test_setup"
+    ],
+    "16": [
+      "frontend_src_vite_env_d"
+    ],
+    "17": [
+      "frontend_vite_config"
+    ],
+    "18": [
+      "frontend_vitest_config"
+    ]
+  },
+  "cohesion": {
+    "0": 0.07862679955703211,
+    "1": 0.10574712643678161,
+    "2": 0.1402116402116402,
+    "3": 0.08,
+    "4": 0.12380952380952381,
+    "5": 0.1,
+    "6": 0.10526315789473684,
+    "7": 0.15384615384615385,
+    "8": 0.23636363636363636,
+    "9": 0.3055555555555556,
+    "10": 0.6666666666666666,
+    "11": 0.6666666666666666,
+    "12": 0.6666666666666666,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0
+  },
+  "gods": [
+    {
+      "id": "frontend_tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "degree": 18
+    },
+    {
+      "id": "backend_app_repositories_catalog_repository_catalogrepository",
+      "label": "CatalogRepository",
+      "degree": 16
+    },
+    {
+      "id": "backend_app_services_catalog_service_catalogservice",
+      "label": "CatalogService",
+      "degree": 15
+    },
+    {
+      "id": "backend_app_models_catalog_title",
+      "label": "Title",
+      "degree": 12
+    },
+    {
+      "id": "backend_app_models_catalog_contenttype",
+      "label": "ContentType",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_routers_catalog_list_titles",
+      "label": "list_titles()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_routers_catalog_get_catalog_service",
+      "label": "get_catalog_service()",
+      "degree": 9
+    },
+    {
+      "id": "frontend_src_types_catalogtitle",
+      "label": "CatalogTitle",
+      "degree": 8
+    },
+    {
+      "id": "backend_app_core_database_base",
+      "label": "Base",
+      "degree": 7
+    },
+    {
+      "id": "backend_app_routers_catalog_get_title",
+      "label": "get_title()",
+      "degree": 7
+    }
+  ],
+  "surprises": [
+    {
+      "source": "CatalogTitle",
+      "target": "ContentType",
+      "source_files": [
+        "backend/app/schemas/catalog.py",
+        "backend/app/models/catalog.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "CatalogTitlePage",
+      "target": "ContentType",
+      "source_files": [
+        "backend/app/schemas/catalog.py",
+        "backend/app/models/catalog.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "CatalogRepository",
+      "target": "Title",
+      "source_files": [
+        "backend/app/repositories/catalog_repository.py",
+        "backend/app/models/catalog.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "ContentType",
+      "target": "Base",
+      "source_files": [
+        "backend/app/models/catalog.py",
+        "backend/app/core/database.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "Title",
+      "target": "Base",
+      "source_files": [
+        "backend/app/models/catalog.py",
+        "backend/app/core/database.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

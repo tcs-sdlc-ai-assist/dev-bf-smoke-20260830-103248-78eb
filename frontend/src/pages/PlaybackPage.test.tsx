@@ -31,4 +31,19 @@ describe('PlaybackPage', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Initialize playback' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Profile PIN required for TV-MA content.');
   });
+
+  it('shows a title loading status while the catalog request is pending', () => {
+    vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise(() => {}) as Promise<Response>);
+    window.history.pushState({}, '', '/titles/title-1');
+    render(<BrowserRouter><Routes><Route path="/titles/:titleId" element={<PlaybackPage />} /></Routes></BrowserRouter>);
+    expect(screen.getByText('Loading title…')).toBeInTheDocument();
+  });
+
+  it('renders a recoverable title-unavailable error when catalog loading fails', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ detail: 'Catalog unavailable' }), { status: 503 }));
+    window.history.pushState({}, '', '/titles/title-1');
+    render(<BrowserRouter><Routes><Route path="/titles/:titleId" element={<PlaybackPage />} /></Routes></BrowserRouter>);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Catalog unavailable');
+    expect(screen.getByRole('link', { name: 'Return to collection' })).toBeInTheDocument();
+  });
 });

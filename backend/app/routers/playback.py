@@ -20,7 +20,7 @@ from app.services.resume_store import ResumeStore
 from app.services.session_store import ConcurrentStreamsExceededError, SessionStore
 
 router = APIRouter(prefix="/api/v1/playback", tags=["playback"])
-session_store = SessionStore()
+session_store = SessionStore(ttl_seconds=settings.session_ttl_seconds)
 resume_store = ResumeStore()
 
 

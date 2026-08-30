@@ -4,5 +4,10 @@ import react from '@vitejs/plugin-react';
 /** Configure component tests in a browser-like environment. */
 export default defineConfig({
   plugins: [react()],
-  test: { environment: 'jsdom', setupFiles: ['./src/test-setup.ts'] },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test-setup.ts'],
+    include: ['src/**/*.test.tsx'],
+    exclude: ['e2e/**'],
+  },
 });
