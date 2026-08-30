@@ -19,4 +19,4 @@ todos:
     files: [backend/app/services/playback_service.py, backend/app/routers/playback.py, backend/tests/test_playback_heartbeat_api.py, backend/tests/test_playback_integration.py, frontend/src/components/playback/HeartbeatControls.tsx, frontend/src/pages/PlaybackPage.tsx, frontend/src/pages/HeartbeatControls.test.tsx, e2e/heartbeat.spec.ts]
     acceptance: [Heartbeat returns ACK and persists resume state, Unknown session returns 404, Viewer can send heartbeat and view acknowledgement]
     verify: PYTHONPATH=. "$HOME/venvs/cloneflix/bin/python" -m pytest tests/test_playback_heartbeat_api.py -q
-    status: pending
+    status: done
