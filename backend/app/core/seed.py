@@ -1,10 +1,14 @@
 """Seed credible development catalog data idempotently."""
 
+import datetime
 import logging
+from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
+from app.models.account import Account, Profile, Subscription, SubscriptionStatus, SubscriptionTier
 from app.models.catalog import ContentType, Title
 
 logger = logging.getLogger(__name__)
@@ -17,8 +21,18 @@ async def seed_database(session: AsyncSession) -> None:
         session: Session used to seed development data.
     """
     try:
+        account_id = UUID(settings.demo_account_id)
+        if await session.get(Account, account_id) is None:
+            account = Account(account_id=account_id, email="demo@lantern.example", password_hash="demo-token-authenticated", is_email_verified=True)
+            account.subscriptions.append(Subscription(tier=SubscriptionTier.STANDARD, status=SubscriptionStatus.ACTIVE, current_period_start=datetime.datetime.now(datetime.UTC), current_period_end=datetime.datetime.now(datetime.UTC) + datetime.timedelta(days=30), max_concurrent_streams=2, max_resolution="1080p"))
+            account.profiles.extend([
+                Profile(profile_id=UUID(settings.demo_adult_profile_id), profile_name="Demo Adult", avatar_url="https://example.invalid/avatars/adult.png", is_kids_profile=False, maturity_rating_ceiling="TV-MA"),
+                Profile(profile_id=UUID(settings.demo_kids_profile_id), profile_name="Demo Kids", avatar_url="https://example.invalid/avatars/kids.png", is_kids_profile=True, maturity_rating_ceiling="PG"),
+            ])
+            session.add(account)
         existing = await session.scalar(select(Title.title_id).limit(1))
         if existing:
+            await session.commit()
             return
         session.add_all([
             Title(content_type=ContentType.MOVIE, name="Tide Country", synopsis="A marine cartographer returns to a storm-worn island to map a vanishing coastline and confront a family secret.", release_year=2024, maturity_rating="PG-13", poster_portrait_url="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=720&q=85", poster_landscape_url="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=85", trailer_manifest_url="https://example.com/tide-country/master.m3u8", genres=["Drama", "Adventure"], cast_members=["Mara Iqbal", "Theo Vance"], directors=["Elena Price"], is_published=True),

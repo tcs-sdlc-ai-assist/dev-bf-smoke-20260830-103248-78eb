@@ -12,6 +12,13 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     seed_on_startup: bool = True
     port: int = 8000
+    demo_access_token: str = "lantern-demo-token"
+    demo_account_id: str = "11111111-1111-1111-1111-111111111111"
+    demo_adult_profile_id: str = "22222222-2222-2222-2222-222222222222"
+    demo_kids_profile_id: str = "33333333-3333-3333-3333-333333333333"
+    manifest_base_url: str = "https://media.example.invalid"
+    manifest_signing_secret: str = "development-manifest-signing-secret"
+    drm_license_server_base_url: str = "https://drm.example.invalid"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

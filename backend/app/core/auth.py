@@ -1,12 +1,33 @@
-"""Reserve authentication boundaries for later protected features."""
+"""Validate the configured demo bearer token for protected playback."""
 
-from fastapi import HTTPException, status
+from dataclasses import dataclass
+from uuid import UUID
+
+from fastapi import Header, HTTPException, status
+
+from app.core.config import settings
 
 
-def playback_not_available() -> None:
-    """Reject playback access until the playback feature is implemented.
+@dataclass(frozen=True)
+class DemoIdentity:
+    """Represent the typed account identity associated with the demo token."""
+
+    account_id: UUID
+
+
+async def get_demo_identity(authorization: str | None = Header(default=None)) -> DemoIdentity:
+    """Validate the configured bearer token and return the mapped demo identity.
+
+    Args:
+        authorization: Raw Authorization request header.
+
+    Returns:
+        Authenticated demo account identity.
 
     Raises:
-        HTTPException: Always, with a feature-unavailable response.
+        HTTPException: If the bearer scheme or configured token is absent or invalid.
     """
-    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Playback is not available.")
+    expected = f"Bearer {settings.demo_access_token}"
+    if authorization != expected:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or missing bearer token.")
+    return DemoIdentity(account_id=UUID(settings.demo_account_id))
