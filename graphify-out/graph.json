@@ -2875,6 +2875,54 @@
       "_origin": "ast"
     },
     {
+      "id": "changelog",
+      "label": "CHANGELOG.md",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_changelog",
+      "label": "Changelog",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_brownfield_revision_2026_08_30",
+      "label": "Brownfield revision \u2014 2026-08-30",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_fixed",
+      "label": "Fixed",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_added",
+      "label": "Added",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_compatibility_and_migration_notes",
+      "label": "Compatibility and migration notes",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_e2e_catalog_spec",
       "label": "catalog.spec.ts",
       "file_type": "code",
@@ -4158,7 +4206,7 @@
       "label": "Ordered work",
       "file_type": "document",
       "source_file": "PLAN.md",
-      "source_location": "L96",
+      "source_location": "L97",
       "_origin": "ast"
     },
     {
@@ -4166,7 +4214,7 @@
       "label": "Verification",
       "file_type": "document",
       "source_file": "PLAN.md",
-      "source_location": "L102",
+      "source_location": "L103",
       "_origin": "ast"
     },
     {
@@ -9788,6 +9836,56 @@
       "_origin": "ast"
     },
     {
+      "source": "changelog",
+      "target": "changelog_changelog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_changelog",
+      "target": "changelog_brownfield_revision_2026_08_30",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_brownfield_revision_2026_08_30",
+      "target": "changelog_fixed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_brownfield_revision_2026_08_30",
+      "target": "changelog_added",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_brownfield_revision_2026_08_30",
+      "target": "changelog_compatibility_and_migration_notes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_e2e_catalog_spec",
       "target": "frontend_e2e_catalog_spec_observeconsole",
       "relation": "contains",
@@ -11536,7 +11634,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "PLAN.md",
-      "source_location": "L96",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11546,7 +11644,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "PLAN.md",
-      "source_location": "L102",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14599,6 +14697,19 @@
     },
     {
       "source": "backend_app_core_auth_demoidentity",
+      "target": "backend_app_routers_playback_heartbeat_session",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/playback.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_core_auth_demoidentity",
+      "_tgt": "backend_app_routers_playback_heartbeat_session"
+    },
+    {
+      "source": "backend_app_core_auth_demoidentity",
       "target": "backend_app_routers_playback_initialize_session",
       "relation": "references",
       "context": "generic_arg",
@@ -14611,7 +14722,7 @@
       "_tgt": "backend_app_routers_playback_initialize_session"
     },
     {
-      "source": "backend_app_core_auth_demoidentity",
+      "source": "backend_app_core_auth_get_demo_identity",
       "target": "backend_app_routers_playback_heartbeat_session",
       "relation": "references",
       "context": "generic_arg",
@@ -14620,8 +14731,8 @@
       "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_routers_playback_heartbeat_session",
-      "_tgt": "backend_app_core_auth_demoidentity"
+      "_src": "backend_app_core_auth_get_demo_identity",
+      "_tgt": "backend_app_routers_playback_heartbeat_session"
     },
     {
       "source": "backend_app_core_auth_get_demo_identity",
@@ -14635,19 +14746,6 @@
       "_origin": "ast",
       "_src": "backend_app_core_auth_get_demo_identity",
       "_tgt": "backend_app_routers_playback_initialize_session"
-    },
-    {
-      "source": "backend_app_core_auth_get_demo_identity",
-      "target": "backend_app_routers_playback_heartbeat_session",
-      "relation": "references",
-      "context": "generic_arg",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/routers/playback.py",
-      "source_location": "L68",
-      "weight": 1.0,
-      "_origin": "ast",
-      "_src": "backend_app_routers_playback_heartbeat_session",
-      "_tgt": "backend_app_core_auth_get_demo_identity"
     },
     {
       "source": "backend_app_core_config_settings",
@@ -14701,6 +14799,19 @@
       "_origin": "ast",
       "_src": "backend_app_main_health",
       "_tgt": "backend_app_main_py_get"
+    },
+    {
+      "source": "backend_app_models_account_subscriptionstatus",
+      "target": "backend_tests_test_playback_additional_active_account",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_additional.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_additional_active_account",
+      "_tgt": "backend_app_models_account_subscriptionstatus"
     },
     {
       "source": "backend_app_models_catalog_title",
@@ -14826,6 +14937,19 @@
     },
     {
       "source": "backend_app_routers_playback_get_playback_service",
+      "target": "backend_app_routers_playback_heartbeat_session",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/playback.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_playback_get_playback_service",
+      "_tgt": "backend_app_routers_playback_heartbeat_session"
+    },
+    {
+      "source": "backend_app_routers_playback_get_playback_service",
       "target": "backend_app_routers_playback_initialize_session",
       "relation": "references",
       "context": "generic_arg",
@@ -14836,19 +14960,6 @@
       "_origin": "ast",
       "_src": "backend_app_routers_playback_get_playback_service",
       "_tgt": "backend_app_routers_playback_initialize_session"
-    },
-    {
-      "source": "backend_app_routers_playback_get_playback_service",
-      "target": "backend_app_routers_playback_heartbeat_session",
-      "relation": "references",
-      "context": "generic_arg",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/routers/playback.py",
-      "source_location": "L68",
-      "weight": 1.0,
-      "_origin": "ast",
-      "_src": "backend_app_routers_playback_heartbeat_session",
-      "_tgt": "backend_app_routers_playback_get_playback_service"
     },
     {
       "source": "backend_app_routers_playback_py_depends",
@@ -15003,8 +15114,8 @@
       "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_services_session_store_sessionstore_refresh",
-      "_tgt": "backend_app_services_session_store_py_uuid"
+      "_src": "backend_app_services_session_store_py_uuid",
+      "_tgt": "backend_app_services_session_store_sessionstore_refresh"
     },
     {
       "source": "fixture",
@@ -15012,7 +15123,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/conftest.py",
-      "source_location": "L43",
+      "source_location": "L48",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
@@ -15025,7 +15136,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/conftest.py",
-      "source_location": "L30",
+      "source_location": "L35",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
@@ -15038,7 +15149,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/conftest.py",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
@@ -15080,7 +15191,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/conftest.py",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast",
       "_src": "backend_tests_conftest_client",
@@ -15171,6 +15282,84 @@
       "_tgt": "backend_tests_test_catalog_service_test_list_titles_honors_offset_and_limit"
     },
     {
+      "source": "backend_tests_test_playback_additional_py_asyncsession",
+      "target": "backend_tests_test_playback_additional_test_initialize_returns_404_for_missing_or_unpublished_content",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_additional.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_additional_test_initialize_returns_404_for_missing_or_unpublished_content",
+      "_tgt": "backend_tests_test_playback_additional_py_asyncsession"
+    },
+    {
+      "source": "backend_tests_test_playback_additional_py_asyncsession",
+      "target": "backend_tests_test_playback_additional_test_playback_api_rejects_malformed_initialize_and_heartbeat_payloads",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_additional.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_additional_test_playback_api_rejects_malformed_initialize_and_heartbeat_payloads",
+      "_tgt": "backend_tests_test_playback_additional_py_asyncsession"
+    },
+    {
+      "source": "backend_tests_test_playback_additional_py_asyncsession",
+      "target": "backend_tests_test_playback_additional_test_service_marks_movies_without_intro_and_rejects_invalid_resume_and_heartbeat",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_additional.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_additional_test_service_marks_movies_without_intro_and_rejects_invalid_resume_and_heartbeat",
+      "_tgt": "backend_tests_test_playback_additional_py_asyncsession"
+    },
+    {
+      "source": "backend_tests_test_playback_additional_py_asyncsession",
+      "target": "backend_tests_test_playback_additional_test_service_rejects_foreign_profile_inactive_subscription_and_missing_content",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_additional.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_additional_test_service_rejects_foreign_profile_inactive_subscription_and_missing_content",
+      "_tgt": "backend_tests_test_playback_additional_py_asyncsession"
+    },
+    {
+      "source": "backend_tests_test_playback_additional_py_asyncclient",
+      "target": "backend_tests_test_playback_additional_test_catalog_rejects_injection_like_input_without_server_error",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_additional.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_additional_test_catalog_rejects_injection_like_input_without_server_error",
+      "_tgt": "backend_tests_test_playback_additional_py_asyncclient"
+    },
+    {
+      "source": "backend_tests_test_playback_additional_py_asyncclient",
+      "target": "backend_tests_test_playback_additional_test_initialize_returns_404_for_missing_or_unpublished_content",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_additional.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_additional_test_initialize_returns_404_for_missing_or_unpublished_content",
+      "_tgt": "backend_tests_test_playback_additional_py_asyncclient"
+    },
+    {
       "source": "backend_tests_test_playback_heartbeat_api_py_asyncclient",
       "target": "backend_tests_test_playback_heartbeat_api_test_heartbeat_rejects_session_content_mismatch",
       "relation": "references",
@@ -15180,8 +15369,8 @@
       "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_tests_test_playback_heartbeat_api_test_heartbeat_rejects_session_content_mismatch",
-      "_tgt": "backend_tests_test_playback_heartbeat_api_py_asyncclient"
+      "_src": "backend_tests_test_playback_heartbeat_api_py_asyncclient",
+      "_tgt": "backend_tests_test_playback_heartbeat_api_test_heartbeat_rejects_session_content_mismatch"
     },
     {
       "source": "backend_tests_test_playback_heartbeat_api_py_asyncclient",
@@ -15193,8 +15382,8 @@
       "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_exact_ack_and_validates_position",
-      "_tgt": "backend_tests_test_playback_heartbeat_api_py_asyncclient"
+      "_src": "backend_tests_test_playback_heartbeat_api_py_asyncclient",
+      "_tgt": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_exact_ack_and_validates_position"
     },
     {
       "source": "backend_tests_test_playback_heartbeat_api_py_asyncclient",
@@ -15206,8 +15395,8 @@
       "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_structured_404_for_unknown_session",
-      "_tgt": "backend_tests_test_playback_heartbeat_api_py_asyncclient"
+      "_src": "backend_tests_test_playback_heartbeat_api_py_asyncclient",
+      "_tgt": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_structured_404_for_unknown_session"
     },
     {
       "source": "backend_tests_test_playback_heartbeat_api_py_asyncsession",
@@ -15219,8 +15408,8 @@
       "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_tests_test_playback_heartbeat_api_test_heartbeat_rejects_session_content_mismatch",
-      "_tgt": "backend_tests_test_playback_heartbeat_api_py_asyncsession"
+      "_src": "backend_tests_test_playback_heartbeat_api_py_asyncsession",
+      "_tgt": "backend_tests_test_playback_heartbeat_api_test_heartbeat_rejects_session_content_mismatch"
     },
     {
       "source": "backend_tests_test_playback_heartbeat_api_py_asyncsession",
@@ -15232,8 +15421,8 @@
       "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_exact_ack_and_validates_position",
-      "_tgt": "backend_tests_test_playback_heartbeat_api_py_asyncsession"
+      "_src": "backend_tests_test_playback_heartbeat_api_py_asyncsession",
+      "_tgt": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_exact_ack_and_validates_position"
     },
     {
       "source": "backend_tests_test_playback_heartbeat_api_py_asyncsession",
@@ -15245,8 +15434,8 @@
       "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_structured_404_for_unknown_session",
-      "_tgt": "backend_tests_test_playback_heartbeat_api_py_asyncsession"
+      "_src": "backend_tests_test_playback_heartbeat_api_py_asyncsession",
+      "_tgt": "backend_tests_test_playback_heartbeat_api_test_heartbeat_returns_structured_404_for_unknown_session"
     },
     {
       "source": "backend_tests_test_playback_initialize_api_py_asyncsession",
@@ -15353,6 +15542,19 @@
       "_tgt": "backend_tests_test_playback_initialize_api_test_initialize_returns_exact_maturity_error"
     },
     {
+      "source": "backend_tests_test_playback_integration_py_asyncclient",
+      "target": "backend_tests_test_playback_integration_test_catalog_unavailable_content_stops_downstream_session_and_resume_writes",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_playback_integration.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_tests_test_playback_integration_test_catalog_unavailable_content_stops_downstream_session_and_resume_writes",
+      "_tgt": "backend_tests_test_playback_integration_py_asyncclient"
+    },
+    {
       "source": "backend_tests_test_playback_service_py_asyncsession",
       "target": "backend_tests_test_playback_service_test_initialize_rejects_maturity_above_profile_ceiling",
       "relation": "references",
@@ -15406,10 +15608,10 @@
     }
   ],
   "metadata": {
-    "built_at": "2026-08-30T09:23:56.692387+00:00",
+    "built_at": "2026-08-30T10:37:32.315374+00:00",
     "version": "graph_update-v1",
-    "codebase_root": "C:\\Users\\Radheya\\Desktop\\sdlc_core\\mkt-nxs-project\\sdlc-api\\scripts\\developer_smoke_out\\developer_smoke\\dev-smoke-20260830-075959-ccda\\developer",
+    "codebase_root": "C:\\Users\\Radheya\\Desktop\\sdlc_core\\mkt-nxs-project\\sdlc-api\\scripts\\developer_brownfield_smoke_out\\developer_brownfield_smoke\\dev-bf-smoke-20260830-103248-78eb\\developer",
     "force": true,
-    "files_scanned": 66
+    "files_scanned": 68
   }
 }
